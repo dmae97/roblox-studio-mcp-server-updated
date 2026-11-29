@@ -1,11 +1,11 @@
 {
-  "name": "roblox-mcp",
-  "version": "1.0.0",
-  "description": "Simple MCP server",
+  "name": "roblox-studio-mcp",
+  "version": "2.0.0",
+  "description": "100% free, zero-dependency Roblox Studio MCP server for Luau scripting, validation, Rojo projects, and live Studio bridge.",
   "mcpServers": [
     {
       "command": "node",
       "args": ["index.js"]
     }
   ]
-} 
+}

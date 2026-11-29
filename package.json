@@ -1,5 +1,33 @@
 {
-  "name": "roblox-mcp",
-  "version": "1.0.0",
-  "main": "index.js"
+  "name": "roblox-studio-mcp",
+  "version": "2.0.0",
+  "description": "100% free, zero-dependency Roblox Studio MCP server for Luau scripting, static validation, Rojo scaffolding, and live Studio control.",
+  "license": "MIT",
+  "main": "index.js",
+  "bin": {
+    "roblox-studio-mcp": "./index.js",
+    "roblox-studio-mcp-setup": "./setup.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "start:readonly": "node index.js --readonly",
+    "setup": "node setup.js",
+    "setup:all": "node setup.js --write detected",
+    "setup:adaptorch": "node setup.js --write detected --with-adaptorch",
+    "harnesses": "node setup.js --list-harnesses",
+    "doctor": "node setup.js --doctor",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "roblox",
+    "roblox-studio",
+    "luau",
+    "lua",
+    "mcp",
+    "model-context-protocol",
+    "free"
+  ]
 }

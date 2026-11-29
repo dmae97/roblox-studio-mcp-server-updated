@@ -3,11 +3,29 @@
 startCommand:
   type: stdio
   commandFunction:
-    # A JS function that produces the CLI command based on the given config to start the MCP on stdio.
+    # Produces the CLI command based on optional config (100% free, zero API keys required).
     |-
-    (config) => ({ command: 'node', args: ['index.js'], env: {} })
+    (config) => {
+      const env = {};
+      if (config && config.workspaceDir) env.ROBLOX_WORKSPACE = String(config.workspaceDir);
+      if (config && config.bridgePort) env.ROBLOX_BRIDGE_PORT = String(config.bridgePort);
+      if (config && config.disableBridge) env.ROBLOX_BRIDGE_DISABLED = '1';
+      return { command: 'node', args: ['index.js'], env };
+    }
   configSchema:
-    # JSON Schema defining the configuration options for the MCP.
     type: object
-    properties: {}
-  exampleConfig: {}
+    properties:
+      workspaceDir:
+        type: string
+        description: Optional local workspace directory for .luau script files.
+      bridgePort:
+        type: number
+        default: 38890
+        description: Optional localhost port for the free Roblox Studio plugin bridge.
+      disableBridge:
+        type: boolean
+        default: false
+        description: Run offline Luau tools only without binding a localhost HTTP port.
+  exampleConfig:
+    bridgePort: 38890
+    disableBridge: false
