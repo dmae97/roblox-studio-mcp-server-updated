@@ -1,0 +1,150 @@
+{
+  "schema": "roblox-rbxlx-bootstrap-bundle/v1",
+  "gameName": "DDD Dopamine Surge",
+  "outFileName": "DDD_Dopamine_Surge.rbxlx",
+  "xmlSha256": "b233cb93e83688b89dd2c6a79eb5e89ef49833862027a89e36f8e06ba62bd457",
+  "expectedScripts": [
+    {
+      "sourcePath": "src/shared/DomainKernel.luau",
+      "dmPath": "ReplicatedStorage/Shared/DomainKernel",
+      "className": "ModuleScript",
+      "name": "DomainKernel",
+      "sha256": "47f3e1fb54ff08ca8ffb101fa8896949d6267021ee7fb9a9c198d40a1bca99fd"
+    },
+    {
+      "sourcePath": "src/shared/ArenaLayout.luau",
+      "dmPath": "ReplicatedStorage/Shared/ArenaLayout",
+      "className": "ModuleScript",
+      "name": "ArenaLayout",
+      "sha256": "d46d7c901cf8780d60755d453f9226ab90b9e8da1ef4e4b273c80848aafbf891"
+    },
+    {
+      "sourcePath": "src/server/DopamineGame.server.luau",
+      "dmPath": "ServerScriptService/Server/DopamineGame",
+      "className": "Script",
+      "name": "DopamineGame",
+      "sha256": "878d53d1507f909e2aa67c44866127a9ffb00f707b4bc632c132b7555fd57032"
+    },
+    {
+      "sourcePath": "src/client/DopamineJuice.client.luau",
+      "dmPath": "StarterPlayer/StarterPlayerScripts/Client/DopamineJuice",
+      "className": "LocalScript",
+      "name": "DopamineJuice",
+      "sha256": "eba0a8905ea554dcfcce255d7c306321d14418b5809b6c9171a4694c306ddfae"
+    }
+  ],
+  "certificate": {
+    "ok": true,
+    "schema": "roblox-mcp-cert/v1",
+    "kind": "rbxlx_bootstrap",
+    "status": "CERTIFIED",
+    "verificationTier": "T0_DUAL_KERNEL_PROVED",
+    "obligations": [
+      {
+        "id": "RBXLX_XML_WELL_FORMED",
+        "status": "PASS",
+        "metric": {
+          "rootVersion": "4",
+          "itemCount": 17,
+          "errors": 0
+        },
+        "threshold": "root=<roblox version=\"4\">, 0 XML errors",
+        "detail": "Generated .rbxlx parses strictly with balanced tags, valid CDATA, and Roblox XML v4 root.",
+        "counterexample": null
+      },
+      {
+        "id": "RBXLX_REFERENTS_UNIQUE",
+        "status": "PASS",
+        "metric": {
+          "referentCount": 17,
+          "duplicates": 0
+        },
+        "threshold": "unique non-empty referent on every Item",
+        "detail": "Every DataModel Item carries a deterministic, unique referent identifier.",
+        "counterexample": null
+      },
+      {
+        "id": "RBXLX_SETTINGS_PRECONFIGURED",
+        "status": "PASS",
+        "metric": {
+          "httpEnabled": true,
+          "streamingEnabled": true
+        },
+        "threshold": "HttpEnabled == true && StreamingEnabled == true",
+        "detail": "Pre-enables HttpService.HttpEnabled and Workspace.StreamingEnabled inside the place file.",
+        "counterexample": null
+      },
+      {
+        "id": "RBXLX_SPAWN_CLEAR_OF_SPIRE",
+        "status": "PASS",
+        "metric": {
+          "hasBaseplate": true,
+          "spawnDistFromOrigin": 10.5
+        },
+        "threshold": "Baseplate present && hypot(x, z) >= 9",
+        "detail": "SpawnLocation ArenaSpawn is anchored clear of the central spire.",
+        "counterexample": null
+      },
+      {
+        "id": "RBXLX_SCRIPT_SHA256_PARITY",
+        "status": "PASS",
+        "metric": {
+          "expectedCount": 4,
+          "passedCount": 4
+        },
+        "threshold": "byte-for-byte SHA-256 parity across all embedded scripts",
+        "detail": "Every embedded ModuleScript/Script/LocalScript decodes to its exact certified source bytes.",
+        "counterexample": null
+      },
+      {
+        "id": "RBXLX_OPENCLOUD_BUFFER_VALID",
+        "status": "PASS",
+        "metric": {
+          "bytes": 44117,
+          "headerOk": true,
+          "bufferValidated": true
+        },
+        "threshold": "valid .rbxlx header compatible with validatePlaceFileBuffer",
+        "detail": "Output place buffer passes Open Cloud .rbxlx header validation without XML prolog mismatch.",
+        "counterexample": null
+      },
+      {
+        "id": "RBXLX_DUAL_KERNEL_PARITY",
+        "status": "PASS",
+        "metric": {
+          "primaryCoreOk": true,
+          "secondaryOk": true,
+          "secondaryItems": 17
+        },
+        "threshold": "primary == secondary (zero-import)",
+        "detail": "Zero-import secondary XML/SHA-256 verifier agrees with primary bootstrap compiler.",
+        "counterexample": null
+      }
+    ],
+    "failedCount": 0,
+    "passedCount": 7,
+    "axioms": [
+      "kernel:rbxlx_xml_compiler_v1",
+      "secondary_kernel:independent_rbxlx_v1"
+    ],
+    "assumptions": [
+      {
+        "id": "kernel:rbxlx_xml_compiler_v1",
+        "tier": "primary_kernel",
+        "scope": "mathematical_check",
+        "description": "Primary deterministic kernel obligation check."
+      },
+      {
+        "id": "secondary_kernel:independent_rbxlx_v1",
+        "tier": "independent_kernel",
+        "scope": "cross_check",
+        "description": "Zero-shared-import secondary checker agreed with primary kernel."
+      }
+    ],
+    "xmlSha256": "b233cb93e83688b89dd2c6a79eb5e89ef49833862027a89e36f8e06ba62bd457",
+    "scriptManifestSha256": "91a92cdf8040de441ff3072172d91db30fc4c2ba7bb800cf08f780685adf2fa9",
+    "itemCount": 17,
+    "scriptCount": 4,
+    "digestSha256": "397eee40e6b1d9c759ee92d9c67d9cf8758ab5fb2b588ece412bfc4d43df06bc"
+  }
+}

@@ -1,0 +1,1394 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+	<Meta name="ExplicitAutoJoints">true</Meta>
+	<External>null</External>
+	<External>nil</External>
+	<Item class="Workspace" referent="RBX87BB59BA2F92F2A5">
+		<Properties>
+			<string name="Name">Workspace</string>
+			<bool name="FilteringEnabled">true</bool>
+			<bool name="StreamingEnabled">true</bool>
+		</Properties>
+		<Item class="Part" referent="RBXD2A8CFB9B0361E1D">
+			<Properties>
+				<string name="Name">Baseplate</string>
+				<bool name="Anchored">true</bool>
+				<bool name="CanCollide">true</bool>
+				<bool name="Locked">true</bool>
+				<Color3uint8 name="Color3uint8">4281546039</Color3uint8>
+				<token name="TopSurface">0</token>
+				<CoordinateFrame name="CFrame">
+					<X>0</X>
+					<Y>-8</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>256</X>
+					<Y>16</Y>
+					<Z>256</Z>
+				</Vector3>
+			</Properties>
+		</Item>
+		<Item class="SpawnLocation" referent="RBXB0BD623A0A2CC31E">
+			<Properties>
+				<string name="Name">ArenaSpawn</string>
+				<bool name="Anchored">true</bool>
+				<bool name="CanCollide">true</bool>
+				<bool name="Enabled">true</bool>
+				<bool name="Neutral">true</bool>
+				<int name="Duration">0</int>
+				<CoordinateFrame name="CFrame">
+					<X>0</X>
+					<Y>0.5</Y>
+					<Z>10.5</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>6</X>
+					<Y>1</Y>
+					<Z>6</Z>
+				</Vector3>
+			</Properties>
+		</Item>
+	</Item>
+	<Item class="HttpService" referent="RBX7AE63C203A32EFBB">
+		<Properties>
+			<string name="Name">HttpService</string>
+			<bool name="HttpEnabled">true</bool>
+		</Properties>
+	</Item>
+	<Item class="Lighting" referent="RBX07607D609F9A3592">
+		<Properties>
+			<string name="Name">Lighting</string>
+			<float name="Brightness">2.2</float>
+			<float name="ClockTime">17.6</float>
+			<bool name="GlobalShadows">true</bool>
+			<token name="Technology">4</token>
+		</Properties>
+	</Item>
+	<Item class="ReplicatedStorage" referent="RBX015C69F4ED8851E2">
+		<Properties>
+			<string name="Name">ReplicatedStorage</string>
+		</Properties>
+		<Item class="Folder" referent="RBX6B7009AA69F979F4">
+			<Properties>
+				<string name="Name">Shared</string>
+			</Properties>
+			<Item class="ModuleScript" referent="RBX601D912AB8DFB0BC">
+				<Properties>
+					<string name="Name">DomainKernel</string>
+					<ProtectedString name="Source"><![CDATA[--!strict
+export type TierDef = {
+	id: string,
+	weightBps: number,
+	coinMult: number,
+	color: Color3,
+}
+
+export type PlayerState = {
+	coins: number,
+	totalEarned: number,
+	combo: number,
+	pityCount: number,
+	rebirths: number,
+	feverUntil: number,
+	lastCollectAt: number,
+	lastDashAt: number,
+	orbsCollected: number,
+	bestCombo: number,
+	jackpots: number,
+	funnelStage: number,
+}
+
+export type CollectionResult = {
+	tier: TierDef,
+	coinsGained: number,
+	combo: number,
+	multiplier: number,
+	pityTriggered: boolean,
+	feverTriggered: boolean,
+	newPityCount: number,
+}
+
+local Config = {
+	TOTAL_BPS = 10000,
+	BASE_ORB_COINS = 10,
+	PITY_HARD_CAP = 12,
+	PITY_SLOPE_BPS = 250,
+	MAX_COMBO = 20,
+	COMBO_STEP_BONUS = 0.25,
+	FEVER_MULTIPLIER = 2,
+	FEVER_THRESHOLD_COMBO = 10,
+	FEVER_DURATION_SEC = 8,
+	MAX_MULTIPLIER = 16,
+	COMBO_WINDOW_SEC = 3.5,
+	COLLECT_COOLDOWN_SEC = 0.25,
+	REBIRTH_BASE_COST = 3000,
+	REBIRTH_GROWTH = 1.85,
+	REBIRTH_BONUS_STEP = 0.5,
+	MAX_REBIRTH_BONUS = 5,
+	MAX_COLLECT_DISTANCE = 16,
+	DATA_VERSION = 1,
+}
+
+local Tiers: { TierDef } = {
+	{ id = "Standard", weightBps = 7200, coinMult = 1, color = Color3.fromRGB(0, 229, 255) },
+	{ id = "Spark", weightBps = 2000, coinMult = 2, color = Color3.fromRGB(168, 85, 247) },
+	{ id = "Mega", weightBps = 650, coinMult = 5, color = Color3.fromRGB(255, 110, 199) },
+	{ id = "Jackpot", weightBps = 150, coinMult = 15, color = Color3.fromRGB(255, 208, 64) },
+}
+
+local DomainKernel = {}
+DomainKernel.Config = Config
+DomainKernel.Tiers = Tiers
+
+function DomainKernel.newPlayerState(): PlayerState
+	return {
+		coins = 0,
+		totalEarned = 0,
+		combo = 0,
+		pityCount = 0,
+		rebirths = 0,
+		feverUntil = 0,
+		lastCollectAt = -100,
+		lastDashAt = -100,
+		orbsCollected = 0,
+		bestCombo = 0,
+		jackpots = 0,
+		funnelStage = 0,
+	}
+end
+
+function DomainKernel.computeRebirthCost(rebirths: number): number
+	local clamped = math.max(0, math.floor(rebirths))
+	return math.floor(Config.REBIRTH_BASE_COST * (Config.REBIRTH_GROWTH ^ clamped))
+end
+
+function DomainKernel.computeRebirthBonus(rebirths: number): number
+	local bonus = 1 + math.max(0, rebirths) * Config.REBIRTH_BONUS_STEP
+	return math.min(Config.MAX_REBIRTH_BONUS, bonus)
+end
+
+function DomainKernel.computeEffectiveMultiplier(combo: number, isFever: boolean): number
+	local c = math.max(1, math.min(Config.MAX_COMBO, combo))
+	local comboMult = math.min(8, 1 + (c - 1) * Config.COMBO_STEP_BONUS)
+	local feverMult = if isFever then Config.FEVER_MULTIPLIER else 1
+	return math.min(Config.MAX_MULTIPLIER, comboMult * feverMult)
+end
+
+function DomainKernel.rollTierBps(rollBps: number, pityCount: number): (TierDef, boolean)
+	local jackpot = Tiers[#Tiers]
+	if pityCount >= Config.PITY_HARD_CAP - 1 then
+		return jackpot, true
+	end
+	local safeRoll = math.max(0, math.min(Config.TOTAL_BPS - 1, math.floor(rollBps)))
+	local boostedJackpot = math.min(Config.TOTAL_BPS, jackpot.weightBps + math.max(0, pityCount) * Config.PITY_SLOPE_BPS)
+	if safeRoll < boostedJackpot then
+		return jackpot, false
+	end
+	local remainingBps = Config.TOTAL_BPS - boostedJackpot
+	local nonJackpotSum = Config.TOTAL_BPS - jackpot.weightBps
+	if remainingBps <= 0 or nonJackpotSum <= 0 then
+		return Tiers[1], false
+	end
+	local scaled = ((safeRoll - boostedJackpot) * nonJackpotSum) // remainingBps
+	local acc = 0
+	for i = 1, #Tiers - 1 do
+		acc += Tiers[i].weightBps
+		if scaled < acc then
+			return Tiers[i], false
+		end
+	end
+	return Tiers[1], false
+end
+
+function DomainKernel.applyOrbCollection(state: PlayerState, nowSec: number, rollBps: number): CollectionResult
+	local withinCombo = (nowSec - state.lastCollectAt) <= Config.COMBO_WINDOW_SEC
+	local nextCombo = if withinCombo then math.min(Config.MAX_COMBO, state.combo + 1) else 1
+	local feverTriggered = false
+	if nextCombo >= Config.FEVER_THRESHOLD_COMBO and nowSec >= state.feverUntil then
+		state.feverUntil = nowSec + Config.FEVER_DURATION_SEC
+		feverTriggered = true
+	end
+	local isFever = nowSec < state.feverUntil
+	local tier, pityTriggered = DomainKernel.rollTierBps(rollBps, state.pityCount)
+	local mult = DomainKernel.computeEffectiveMultiplier(nextCombo, isFever)
+	local rebirthBonus = DomainKernel.computeRebirthBonus(state.rebirths)
+	local coinsGained = math.floor(Config.BASE_ORB_COINS * tier.coinMult * mult * rebirthBonus + 0.5)
+
+	state.coins += coinsGained
+	state.totalEarned += coinsGained
+	state.combo = nextCombo
+	state.lastCollectAt = nowSec
+	state.orbsCollected += 1
+	if nextCombo > state.bestCombo then
+		state.bestCombo = nextCombo
+	end
+	if tier.id == "Jackpot" then
+		state.pityCount = 0
+		state.jackpots += 1
+	else
+		state.pityCount = math.min(Config.PITY_HARD_CAP - 1, state.pityCount + 1)
+	end
+
+	return {
+		tier = tier,
+		coinsGained = coinsGained,
+		combo = nextCombo,
+		multiplier = mult,
+		pityTriggered = pityTriggered,
+		feverTriggered = feverTriggered,
+		newPityCount = state.pityCount,
+	}
+end
+
+function DomainKernel.tryRebirth(state: PlayerState): (boolean, number)
+	local cost = DomainKernel.computeRebirthCost(state.rebirths)
+	if state.coins < cost then
+		return false, cost
+	end
+	state.coins = 0
+	state.combo = 0
+	state.pityCount = 0
+	state.feverUntil = 0
+	state.rebirths += 1
+	return true, DomainKernel.computeRebirthCost(state.rebirths)
+end
+
+function DomainKernel.validateOrbIndex(raw: any, maxOrbs: number): number?
+	if typeof(raw) ~= "number" then
+		return nil
+	end
+	if raw ~= raw or raw == math.huge or raw == -math.huge then
+		return nil
+	end
+	local idx = math.floor(raw)
+	if idx < 1 or idx > maxOrbs then
+		return nil
+	end
+	return idx
+end
+
+function DomainKernel.validateDashDir(raw: any): Vector3?
+	if typeof(raw) ~= "Vector3" then
+		return nil
+	end
+	local flat = Vector3.new(raw.X, 0, raw.Z)
+	local mag = flat.Magnitude
+	if mag ~= mag or mag < 0.05 or mag > 100 then
+		return nil
+	end
+	return flat.Unit
+end
+
+return DomainKernel
+]]></ProtectedString>
+				</Properties>
+			</Item>
+			<Item class="ModuleScript" referent="RBXA7035111E794933A">
+				<Properties>
+					<string name="Name">ArenaLayout</string>
+					<ProtectedString name="Source"><![CDATA[--!strict
+export type JumpPadDef = {
+	id: number,
+	name: string,
+	x: number,
+	y: number,
+	z: number,
+	radius: number,
+}
+
+export type OrbDef = {
+	id: number,
+	x: number,
+	y: number,
+	z: number,
+	radius: number,
+	visualTier: string,
+}
+
+export type MstEdge = {
+	from: number,
+	to: number,
+	dist: number,
+}
+
+local ArenaLayout = {}
+
+ArenaLayout.ArenaConfig = {
+	ARENA_RADIUS = 72,
+	SPIRE_CLEAR_RADIUS = 13,
+	ORB_COUNT = 24,
+	ORB_RADIUS = 2,
+	MIN_SEPARATION = 4,
+	MAX_CHAIN_STEP = 26,
+	GROUND_Y = 0,
+}
+
+ArenaLayout.Spire = {
+	x = 0,
+	y = 0,
+	z = 0,
+	radius = 7.5,
+}
+
+ArenaLayout.JumpPads = {
+	{ id = 1, name = "JumpPad_1", x = 29.6985, y = 0.5, z = 29.6985, radius = 4.5 },
+	{ id = 2, name = "JumpPad_2", x = -29.6985, y = 0.5, z = 29.6985, radius = 4.5 },
+	{ id = 3, name = "JumpPad_3", x = -29.6985, y = 0.5, z = -29.6985, radius = 4.5 },
+	{ id = 4, name = "JumpPad_4", x = 29.6985, y = 0.5, z = -29.6985, radius = 4.5 },
+} :: { JumpPadDef }
+
+ArenaLayout.Orbs = {
+	{ id = 1, x = 19.7947, y = 3.5, z = -3.5626, radius = 2, visualTier = "Standard" },
+	{ id = 2, x = 36.2003, y = 3.8997, z = 13.5245, radius = 2, visualTier = "Standard" },
+	{ id = 3, x = 57.5581, y = 3.8145, z = 23.9041, radius = 2, visualTier = "Spark" },
+	{ id = 4, x = 11.5834, y = 3.2351, z = 18.1218, radius = 2, visualTier = "Standard" },
+	{ id = 5, x = 13.6769, y = 3.5731, z = 40.8324, radius = 2, visualTier = "Mega" },
+	{ id = 6, x = 52.7279, y = 3.3257, z = 44.9597, radius = 2, visualTier = "Spark" },
+	{ id = 7, x = -10.7128, y = 3.6326, z = 14.3172, radius = 2, visualTier = "Standard" },
+	{ id = 8, x = -8.8138, y = 3.4749, z = 41.5401, radius = 2, visualTier = "Standard" },
+	{ id = 9, x = 3.3823, y = 3.176, z = 60.9998, radius = 2, visualTier = "Spark" },
+	{ id = 10, x = -27.147, y = 3.9, z = -2.3404, radius = 2, visualTier = "Standard" },
+	{ id = 11, x = 56.1112, y = 3.5609, z = 5.0095, radius = 2, visualTier = "Mega" },
+	{ id = 12, x = -43.6613, y = 3.1005, z = 13.3683, radius = 2, visualTier = "Spark" },
+	{ id = 13, x = 31.948, y = 3.1229, z = -20.7523, radius = 2, visualTier = "Standard" },
+	{ id = 14, x = 64.2616, y = 3.2337, z = -16.3715, radius = 2, visualTier = "Standard" },
+	{ id = 15, x = 32.3281, y = 3.8665, z = 53.0364, radius = 2, visualTier = "Spark" },
+	{ id = 16, x = -61.045, y = 3.8961, z = -1.7511, radius = 2, visualTier = "Standard" },
+	{ id = 17, x = -25.786, y = 3.4012, z = 43.6685, radius = 2, visualTier = "Mega" },
+	{ id = 18, x = -63.4679, y = 3.4127, z = 20.1769, radius = 2, visualTier = "Spark" },
+	{ id = 19, x = 15.2266, y = 3.878, z = -32.6628, radius = 2, visualTier = "Standard" },
+	{ id = 20, x = -44.5161, y = 3.865, z = -13.5849, radius = 2, visualTier = "Standard" },
+	{ id = 21, x = -20.7768, y = 3.2861, z = -24.3194, radius = 2, visualTier = "Spark" },
+	{ id = 22, x = -1.0847, y = 3.1749, z = -24.2878, radius = 2, visualTier = "Standard" },
+	{ id = 23, x = -26.0504, y = 3.7141, z = -42.492, radius = 2, visualTier = "Mega" },
+	{ id = 24, x = -60.694, y = 3.8994, z = -30.6641, radius = 2, visualTier = "Spark" },
+} :: { OrbDef }
+
+ArenaLayout.ReachabilityMST = {
+	{ from = 1, to = 13, dist = 21.0554 },
+	{ from = 13, to = 19, dist = 20.5435 },
+	{ from = 19, to = 22, dist = 18.3492 },
+	{ from = 22, to = 21, dist = 19.6924 },
+	{ from = 21, to = 23, dist = 18.9272 },
+	{ from = 21, to = 10, dist = 22.8918 },
+	{ from = 10, to = 20, dist = 20.6912 },
+	{ from = 20, to = 16, dist = 20.3284 },
+	{ from = 16, to = 18, dist = 22.0667 },
+	{ from = 18, to = 12, dist = 20.9465 },
+	{ from = 1, to = 4, dist = 23.1885 },
+	{ from = 4, to = 7, dist = 22.622 },
+	{ from = 4, to = 5, dist = 22.8094 },
+	{ from = 5, to = 15, dist = 22.2911 },
+	{ from = 15, to = 6, dist = 21.9471 },
+	{ from = 6, to = 3, dist = 21.6081 },
+	{ from = 3, to = 11, dist = 18.9516 },
+	{ from = 11, to = 2, dist = 21.6579 },
+	{ from = 5, to = 8, dist = 22.502 },
+	{ from = 8, to = 17, dist = 17.1053 },
+	{ from = 5, to = 9, dist = 22.6464 },
+	{ from = 11, to = 14, dist = 22.8841 },
+	{ from = 20, to = 24, dist = 23.525 },
+} :: { MstEdge }
+
+return ArenaLayout
+]]></ProtectedString>
+				</Properties>
+			</Item>
+		</Item>
+	</Item>
+	<Item class="ServerScriptService" referent="RBX22473C051FC46D3F">
+		<Properties>
+			<string name="Name">ServerScriptService</string>
+		</Properties>
+		<Item class="Folder" referent="RBXE148C803E09688C6">
+			<Properties>
+				<string name="Name">Server</string>
+			</Properties>
+			<Item class="Script" referent="RBX1913B49AB711068B">
+				<Properties>
+					<string name="Name">DopamineGame</string>
+					<bool name="Disabled">false</bool>
+					<token name="RunContext">0</token>
+					<ProtectedString name="Source"><![CDATA[--!strict
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local CollectionService = game:GetService("CollectionService")
+local DataStoreService = game:GetService("DataStoreService")
+local PolicyService = game:GetService("PolicyService")
+local AnalyticsService = game:GetService("AnalyticsService")
+local Lighting = game:GetService("Lighting")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local DomainKernel = require(Shared:WaitForChild("DomainKernel"))
+local ArenaLayout = require(Shared:WaitForChild("ArenaLayout"))
+
+local DATA_STORE = DataStoreService:GetDataStore("DopamineSurge_V1")
+local RNG = Random.new(20261226)
+local ORB_RESPAWN_SEC = 5.5
+local DASH_COOLDOWN_SEC = 2.0
+
+local playerStates: { [number]: DomainKernel.PlayerState } = {}
+local sessionLoaded: { [number]: boolean } = {}
+local paidRandomRestricted: { [number]: boolean } = {}
+local orbParts: { [number]: BasePart } = {}
+local orbReadyAt: { [number]: number } = {}
+local padCooldowns: { [number]: number } = {}
+
+local function ensureFolder(parent: Instance, name: string): Folder
+	local existing = parent:FindFirstChild(name)
+	if existing and existing:IsA("Folder") then
+		return existing
+	end
+	local folder = Instance.new("Folder")
+	folder.Name = name
+	folder.Parent = parent
+	return folder
+end
+
+local function ensureRemoteEvent(parent: Instance, name: string): RemoteEvent
+	local existing = parent:FindFirstChild(name)
+	if existing and existing:IsA("RemoteEvent") then
+		return existing
+	end
+	local ev = Instance.new("RemoteEvent")
+	ev.Name = name
+	ev.Parent = parent
+	return ev
+end
+
+local remotes = ensureFolder(ReplicatedStorage, "DDDRemotes")
+local requestCollect = remotes:FindFirstChild("RequestCollect") :: RemoteEvent?
+if not requestCollect then
+	local ev = Instance.new("RemoteEvent")
+	ev.Name = "RequestCollect"
+	ev.Parent = remotes
+	requestCollect = ev
+end
+local requestDash = remotes:FindFirstChild("RequestDash") :: RemoteEvent?
+if not requestDash then
+	local ev = Instance.new("RemoteEvent")
+	ev.Name = "RequestDash"
+	ev.Parent = remotes
+	requestDash = ev
+end
+local requestRebirth = remotes:FindFirstChild("RequestRebirth") :: RemoteEvent?
+if not requestRebirth then
+	local ev = Instance.new("RemoteEvent")
+	ev.Name = "RequestRebirth"
+	ev.Parent = remotes
+	requestRebirth = ev
+end
+local stateSync = ensureRemoteEvent(remotes, "StateSync")
+local juiceEvent = ensureRemoteEvent(remotes, "JuiceEvent")
+
+local function logFunnelStep(player: Player, state: DomainKernel.PlayerState, step: number, stepName: string)
+	if state.funnelStage >= step then
+		return
+	end
+	state.funnelStage = step
+	pcall(function()
+		AnalyticsService:LogOnboardingFunnelStepEvent(player, step, stepName)
+	end)
+end
+
+local function updateLeaderstats(player: Player, state: DomainKernel.PlayerState)
+	local ls = player:FindFirstChild("leaderstats")
+	if not ls then
+		return
+	end
+	local coinsVal = ls:FindFirstChild("Coins")
+	if coinsVal and coinsVal:IsA("IntValue") then
+		coinsVal.Value = state.coins
+	end
+	local rebirthsVal = ls:FindFirstChild("Rebirths")
+	if rebirthsVal and rebirthsVal:IsA("IntValue") then
+		rebirthsVal.Value = state.rebirths
+	end
+	local bestComboVal = ls:FindFirstChild("BestCombo")
+	if bestComboVal and bestComboVal:IsA("IntValue") then
+		bestComboVal.Value = state.bestCombo
+	end
+end
+
+local function pushState(player: Player)
+	local state = playerStates[player.UserId]
+	if not state then
+		return
+	end
+	updateLeaderstats(player, state)
+	local now = os.clock()
+	local isFever = now < state.feverUntil
+	local payload = {
+		coins = state.coins,
+		combo = state.combo,
+		bestCombo = state.bestCombo,
+		pityCount = state.pityCount,
+		pityHardCap = DomainKernel.Config.PITY_HARD_CAP,
+		rebirths = state.rebirths,
+		rebirthCost = DomainKernel.computeRebirthCost(state.rebirths),
+		rebirthBonus = DomainKernel.computeRebirthBonus(state.rebirths),
+		feverRemaining = math.max(0, state.feverUntil - now),
+		feverDuration = DomainKernel.Config.FEVER_DURATION_SEC,
+		multiplier = DomainKernel.computeEffectiveMultiplier(math.max(1, state.combo), isFever),
+		comboWindowRemaining = math.max(0, DomainKernel.Config.COMBO_WINDOW_SEC - (now - state.lastCollectAt)),
+		comboWindowSec = DomainKernel.Config.COMBO_WINDOW_SEC,
+		jackpots = state.jackpots,
+		policyRestricted = paidRandomRestricted[player.UserId] == true,
+	}
+	stateSync:FireClient(player, payload)
+end
+
+local function buildArena()
+	local old = workspace:FindFirstChild("SurgeArena")
+	if old then
+		old:Destroy()
+	end
+	local arenaFolder = Instance.new("Folder")
+	arenaFolder.Name = "SurgeArena"
+	arenaFolder.Parent = workspace
+
+	Lighting.ClockTime = 0.5
+	Lighting.Brightness = 2.0
+	Lighting.Ambient = Color3.fromRGB(28, 32, 58)
+	Lighting.OutdoorAmbient = Color3.fromRGB(36, 44, 78)
+
+	local floor = Instance.new("Part")
+	floor.Name = "ArenaFloor"
+	floor.Shape = Enum.PartType.Cylinder
+	floor.Size = Vector3.new(2, ArenaLayout.ArenaConfig.ARENA_RADIUS * 2, ArenaLayout.ArenaConfig.ARENA_RADIUS * 2)
+	floor.CFrame = CFrame.new(0, ArenaLayout.ArenaConfig.GROUND_Y - 1, 0) * CFrame.Angles(0, 0, math.pi / 2)
+	floor.Material = Enum.Material.Basalt
+	floor.Color = Color3.fromRGB(20, 24, 38)
+	floor.Anchored = true
+	floor.Parent = arenaFolder
+
+	local ringRadii = { 26, 48, 70 }
+	local ringColors = {
+		Color3.fromRGB(0, 229, 255),
+		Color3.fromRGB(168, 85, 247),
+		Color3.fromRGB(255, 110, 199),
+	}
+	for i, r in ringRadii do
+		local ring = Instance.new("Part")
+		ring.Name = "NeonRing_" .. tostring(i)
+		ring.Shape = Enum.PartType.Cylinder
+		ring.Size = Vector3.new(0.25, r * 2, r * 2)
+		ring.CFrame = CFrame.new(0, ArenaLayout.ArenaConfig.GROUND_Y + 0.02 + i * 0.01, 0) * CFrame.Angles(0, 0, math.pi / 2)
+		ring.Material = Enum.Material.Neon
+		ring.Color = ringColors[i]
+		ring.Transparency = 0.85
+		ring.CanCollide = false
+		ring.Anchored = true
+		ring.Parent = arenaFolder
+	end
+
+	local spireBase = Instance.new("Part")
+	spireBase.Name = "JackpotSpireBase"
+	spireBase.Shape = Enum.PartType.Cylinder
+	spireBase.Size = Vector3.new(2.5, 15, 15)
+	spireBase.CFrame = CFrame.new(0, 1.25, 0) * CFrame.Angles(0, 0, math.pi / 2)
+	spireBase.Material = Enum.Material.Slate
+	spireBase.Color = Color3.fromRGB(36, 40, 64)
+	spireBase.Anchored = true
+	spireBase.Parent = arenaFolder
+
+	local spireCore = Instance.new("Part")
+	spireCore.Name = "JackpotSpireCore"
+	spireCore.Shape = Enum.PartType.Ball
+	spireCore.Size = Vector3.new(7, 7, 7)
+	spireCore.Position = Vector3.new(0, 10, 0)
+	spireCore.Material = Enum.Material.Neon
+	spireCore.Color = Color3.fromRGB(255, 208, 64)
+	spireCore.Anchored = true
+	spireCore.Parent = arenaFolder
+
+	local spireLight = Instance.new("PointLight")
+	spireLight.Color = Color3.fromRGB(255, 208, 64)
+	spireLight.Brightness = 3.0
+	spireLight.Range = 42
+	spireLight.Parent = spireCore
+
+	for _, existing in workspace:GetChildren() do
+		if existing:IsA("SpawnLocation") then
+			if Vector3.new(existing.Position.X, 0, existing.Position.Z).Magnitude < 9 then
+				existing.Neutral = false
+				existing.Enabled = false
+			end
+		end
+	end
+
+	local spawnPad = Instance.new("SpawnLocation")
+	spawnPad.Name = "ArenaSpawn"
+	spawnPad.Size = Vector3.new(6, 1, 6)
+	spawnPad.Position = Vector3.new(0, ArenaLayout.ArenaConfig.GROUND_Y + 0.5, 10.5)
+	spawnPad.Anchored = true
+	spawnPad.Material = Enum.Material.Neon
+	spawnPad.Color = Color3.fromRGB(0, 229, 255)
+	spawnPad.Neutral = true
+	spawnPad.Duration = 0
+	spawnPad.Parent = arenaFolder
+
+	for _, padDef in ArenaLayout.JumpPads do
+		local pad = Instance.new("Part")
+		pad.Name = padDef.name
+		pad.Shape = Enum.PartType.Cylinder
+		pad.Size = Vector3.new(1.0, padDef.radius * 2, padDef.radius * 2)
+		pad.CFrame = CFrame.new(padDef.x, padDef.y, padDef.z) * CFrame.Angles(0, 0, math.pi / 2)
+		pad.Material = Enum.Material.Neon
+		pad.Color = Color3.fromRGB(0, 255, 170)
+		pad.Anchored = true
+		pad.Parent = arenaFolder
+
+		local light = Instance.new("PointLight")
+		light.Color = Color3.fromRGB(0, 255, 170)
+		light.Brightness = 2.0
+		light.Range = 18
+		light.Parent = pad
+
+		pad.Touched:Connect(function(hit: BasePart)
+			local char = hit.Parent
+			if not char then
+				return
+			end
+			local plr = Players:GetPlayerFromCharacter(char)
+			if not plr then
+				return
+			end
+			local now = os.clock()
+			if now - (padCooldowns[plr.UserId] or 0) < 0.75 then
+				return
+			end
+			padCooldowns[plr.UserId] = now
+			local hrp = char:FindFirstChild("HumanoidRootPart")
+			if hrp and hrp:IsA("BasePart") then
+				local att = hrp:FindFirstChild("JumpBoostAtt")
+				if not att then
+					att = Instance.new("Attachment")
+					att.Name = "JumpBoostAtt"
+					att.Parent = hrp
+				end
+				local lv = Instance.new("LinearVelocity")
+				lv.Attachment0 = att :: Attachment
+				lv.MaxForce = 120000
+				local inward = Vector3.new(-padDef.x, 0, -padDef.z)
+				local horiz = if inward.Magnitude > 0.1 then inward.Unit * 32 else Vector3.zero
+				lv.VectorVelocity = horiz + Vector3.new(0, 68, 0)
+				lv.Parent = hrp
+				task.delay(0.18, function()
+					if lv.Parent then
+						lv:Destroy()
+					end
+				end)
+			end
+		end)
+	end
+
+	local tierColorById: { [string]: Color3 } = {}
+	for _, t in DomainKernel.Tiers do
+		tierColorById[t.id] = t.color
+	end
+
+	for _, orbDef in ArenaLayout.Orbs do
+		local orb = Instance.new("Part")
+		orb.Name = "SurgeOrb_" .. tostring(orbDef.id)
+		orb.Shape = Enum.PartType.Ball
+		local d = orbDef.radius * 2
+		orb.Size = Vector3.new(d, d, d)
+		orb.Position = Vector3.new(orbDef.x, orbDef.y, orbDef.z)
+		orb.Material = Enum.Material.Neon
+		orb.Color = tierColorById[orbDef.visualTier] or Color3.fromRGB(0, 229, 255)
+		orb.Anchored = true
+		orb.CanCollide = false
+		orb:SetAttribute("OrbId", orbDef.id)
+		orb:SetAttribute("BaseY", orbDef.y)
+		orb.Parent = arenaFolder
+		CollectionService:AddTag(orb, "SurgeOrb")
+
+		local light = Instance.new("PointLight")
+		light.Color = orb.Color
+		light.Brightness = 1.8
+		light.Range = 14
+		light.Parent = orb
+
+		local sparks = Instance.new("ParticleEmitter")
+		sparks.Rate = 8
+		sparks.Lifetime = NumberRange.new(0.4, 0.8)
+		sparks.Speed = NumberRange.new(1, 3)
+		sparks.LightEmission = 1
+		sparks.Color = ColorSequence.new(orb.Color)
+		sparks.Parent = orb
+
+		orbParts[orbDef.id] = orb
+		orbReadyAt[orbDef.id] = 0
+	end
+end
+
+local function handleCollectOrb(player: Player, orbId: number)
+	local state = playerStates[player.UserId]
+	local orb = orbParts[orbId]
+	if not state or not orb then
+		return
+	end
+	local now = os.clock()
+	if now < (orbReadyAt[orbId] or 0) then
+		return
+	end
+	if now - state.lastCollectAt < DomainKernel.Config.COLLECT_COOLDOWN_SEC then
+		return
+	end
+	local char = player.Character
+	local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+	if not hrp or not hrp:IsA("BasePart") then
+		return
+	end
+	if (hrp.Position - orb.Position).Magnitude > DomainKernel.Config.MAX_COLLECT_DISTANCE then
+		return
+	end
+
+	orbReadyAt[orbId] = now + ORB_RESPAWN_SEC
+	orb.Transparency = 0.88
+	local light = orb:FindFirstChildOfClass("PointLight")
+	if light then
+		light.Enabled = false
+	end
+	local pos = orb.Position
+
+	local rollBps = RNG:NextInteger(0, DomainKernel.Config.TOTAL_BPS - 1)
+	local res = DomainKernel.applyOrbCollection(state, now, rollBps)
+
+	logFunnelStep(player, state, 2, "FirstOrbCollected")
+	if res.feverTriggered then
+		logFunnelStep(player, state, 3, "FirstFeverTriggered")
+	end
+
+	juiceEvent:FireClient(player, {
+		kind = "collect",
+		position = pos,
+		tierId = res.tier.id,
+		coinsGained = res.coinsGained,
+		combo = res.combo,
+		multiplier = res.multiplier,
+		pityTriggered = res.pityTriggered,
+		feverTriggered = res.feverTriggered,
+		color = res.tier.color,
+	})
+	pushState(player)
+
+	task.delay(ORB_RESPAWN_SEC, function()
+		if orb.Parent then
+			orb.Transparency = 0
+			if light then
+				light.Enabled = true
+			end
+		end
+	end)
+end
+
+(requestCollect :: RemoteEvent).OnServerEvent:Connect(function(player: Player, rawOrbId: any)
+	if typeof(rawOrbId) ~= "number" then
+		return
+	end
+	local orbId = DomainKernel.validateOrbIndex(rawOrbId, #ArenaLayout.Orbs)
+	if not orbId then
+		return
+	end
+	handleCollectOrb(player, orbId)
+end)
+
+(requestDash :: RemoteEvent).OnServerEvent:Connect(function(player: Player, rawDir: any)
+	if typeof(rawDir) ~= "Vector3" then
+		return
+	end
+	local state = playerStates[player.UserId]
+	if not state then
+		return
+	end
+	local now = os.clock()
+	if now - state.lastDashAt < DASH_COOLDOWN_SEC then
+		return
+	end
+	local dir = DomainKernel.validateDashDir(rawDir)
+	if not dir then
+		return
+	end
+	local char = player.Character
+	local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+	if not hrp or not hrp:IsA("BasePart") then
+		return
+	end
+	state.lastDashAt = now
+	juiceEvent:FireClient(player, {
+		kind = "dash",
+		direction = dir,
+		cooldownSec = DASH_COOLDOWN_SEC,
+	})
+end)
+
+(requestRebirth :: RemoteEvent).OnServerEvent:Connect(function(player: Player, confirmFlag: any)
+	if typeof(confirmFlag) ~= "boolean" or confirmFlag ~= true then
+		return
+	end
+	local state = playerStates[player.UserId]
+	if not state then
+		return
+	end
+	local ok, _nextCost = DomainKernel.tryRebirth(state)
+	if not ok then
+		return
+	end
+	logFunnelStep(player, state, 4, "FirstRebirthCompleted")
+	juiceEvent:FireClient(player, {
+		kind = "rebirth",
+		rebirths = state.rebirths,
+		bonus = DomainKernel.computeRebirthBonus(state.rebirths),
+	})
+	pushState(player)
+end)
+
+local function savePlayerData(player: Player)
+	local userId = player.UserId
+	local state = playerStates[userId]
+	if not state or sessionLoaded[userId] ~= true then
+		return
+	end
+	local key = "player_" .. tostring(userId)
+	local ok, err = pcall(function()
+		DATA_STORE:UpdateAsync(key, function(existing: any)
+			local data = if typeof(existing) == "table" then existing else {}
+			data.DataVersion = DomainKernel.Config.DATA_VERSION
+			data.coins = state.coins
+			data.totalEarned = state.totalEarned
+			data.rebirths = state.rebirths
+			data.bestCombo = state.bestCombo
+			data.jackpots = state.jackpots
+			data.orbsCollected = state.orbsCollected
+			data.funnelStage = state.funnelStage
+			return data
+		end)
+	end)
+	if not ok then
+		warn("[DopamineSurge] Save failed for " .. tostring(userId) .. ": " .. tostring(err))
+	end
+end
+
+local function onPlayerAdded(player: Player)
+	local state = DomainKernel.newPlayerState()
+	playerStates[player.UserId] = state
+	sessionLoaded[player.UserId] = false
+
+	local ls = Instance.new("Folder")
+	ls.Name = "leaderstats"
+	local coinsVal = Instance.new("IntValue")
+	coinsVal.Name = "Coins"
+	coinsVal.Value = 0
+	coinsVal.Parent = ls
+	local rebirthsVal = Instance.new("IntValue")
+	rebirthsVal.Name = "Rebirths"
+	rebirthsVal.Value = 0
+	rebirthsVal.Parent = ls
+	local bestComboVal = Instance.new("IntValue")
+	bestComboVal.Name = "BestCombo"
+	bestComboVal.Value = 0
+	bestComboVal.Parent = ls
+	ls.Parent = player
+
+	local policyOk, policyInfo = pcall(function()
+		return PolicyService:GetPolicyInfoForPlayerAsync(player)
+	end)
+	if policyOk and typeof(policyInfo) == "table" then
+		paidRandomRestricted[player.UserId] = policyInfo.ArePaidRandomItemsRestricted == true
+	else
+		paidRandomRestricted[player.UserId] = true
+	end
+
+	local key = "player_" .. tostring(player.UserId)
+	local loadOk, saved = pcall(function()
+		return DATA_STORE:GetAsync(key)
+	end)
+	if loadOk then
+		sessionLoaded[player.UserId] = true
+		if typeof(saved) == "table" then
+			state.coins = if typeof(saved.coins) == "number" then saved.coins else 0
+			state.totalEarned = if typeof(saved.totalEarned) == "number" then saved.totalEarned else 0
+			state.rebirths = if typeof(saved.rebirths) == "number" then saved.rebirths else 0
+			state.bestCombo = if typeof(saved.bestCombo) == "number" then saved.bestCombo else 0
+			state.jackpots = if typeof(saved.jackpots) == "number" then saved.jackpots else 0
+			state.orbsCollected = if typeof(saved.orbsCollected) == "number" then saved.orbsCollected else 0
+			state.funnelStage = if typeof(saved.funnelStage) == "number" then saved.funnelStage else 0
+		end
+	end
+
+	logFunnelStep(player, state, 1, "JoinedArena")
+	pushState(player)
+end
+
+Players.PlayerAdded:Connect(onPlayerAdded)
+Players.PlayerRemoving:Connect(function(player: Player)
+	savePlayerData(player)
+	playerStates[player.UserId] = nil
+	sessionLoaded[player.UserId] = nil
+	paidRandomRestricted[player.UserId] = nil
+	padCooldowns[player.UserId] = nil
+end)
+
+for _, plr in Players:GetPlayers() do
+	task.spawn(onPlayerAdded, plr)
+end
+
+game:BindToClose(function()
+	for _, plr in Players:GetPlayers() do
+		savePlayerData(plr)
+	end
+end)
+
+buildArena()
+
+for orbId, orb in orbParts do
+	orb.Touched:Connect(function(hit: BasePart)
+		local char = hit.Parent
+		if not char then
+			return
+		end
+		local plr = Players:GetPlayerFromCharacter(char)
+		if plr then
+			handleCollectOrb(plr, orbId)
+		end
+	end)
+end
+
+task.spawn(function()
+	while true do
+		task.wait(0.05)
+		local t = os.clock()
+		for orbId, orb in orbParts do
+			if orb.Parent then
+				local baseY = (orb:GetAttribute("BaseY") :: number?) or 3.5
+				local bob = math.sin(t * 2.8 + orbId * 0.7) * 0.45
+				orb.Position = Vector3.new(orb.Position.X, baseY + bob, orb.Position.Z)
+			end
+		end
+	end
+end)
+]]></ProtectedString>
+				</Properties>
+			</Item>
+		</Item>
+	</Item>
+	<Item class="StarterPlayer" referent="RBX4F61D8E730FA3C6C">
+		<Properties>
+			<string name="Name">StarterPlayer</string>
+		</Properties>
+		<Item class="StarterPlayerScripts" referent="RBX2F0075E2C0F05DB3">
+			<Properties>
+				<string name="Name">StarterPlayerScripts</string>
+			</Properties>
+			<Item class="Folder" referent="RBXAE0F6227309375BD">
+				<Properties>
+					<string name="Name">Client</string>
+				</Properties>
+				<Item class="LocalScript" referent="RBX86C8CD294A5811BA">
+					<Properties>
+						<string name="Name">DopamineJuice</string>
+						<bool name="Disabled">false</bool>
+						<token name="RunContext">0</token>
+						<ProtectedString name="Source"><![CDATA[--!strict
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local SoundService = game:GetService("SoundService")
+local CollectionService = game:GetService("CollectionService")
+
+local player = Players.LocalPlayer
+local camera = workspace.CurrentCamera
+
+local remotes = ReplicatedStorage:WaitForChild("DDDRemotes")
+local requestCollect = remotes:WaitForChild("RequestCollect") :: RemoteEvent
+local requestDash = remotes:WaitForChild("RequestDash") :: RemoteEvent
+local requestRebirth = remotes:WaitForChild("RequestRebirth") :: RemoteEvent
+local stateSync = remotes:WaitForChild("StateSync") :: RemoteEvent
+local juiceEvent = remotes:WaitForChild("JuiceEvent") :: RemoteEvent
+
+local PENTATONIC = { 1.0, 1.122, 1.26, 1.498, 1.682, 2.0, 2.245, 2.52 }
+
+local ui = Instance.new("ScreenGui")
+ui.Name = "DopamineSurgeHUD"
+ui.ResetOnSpawn = false
+ui.IgnoreGuiInset = true
+
+local topCard = Instance.new("Frame")
+topCard.Name = "TopCard"
+topCard.Size = UDim2.new(0, 320, 0, 118)
+topCard.Position = UDim2.new(0, 20, 0, 20)
+topCard.BackgroundColor3 = Color3.fromRGB(16, 20, 34)
+topCard.BackgroundTransparency = 0.16
+topCard.BorderSizePixel = 0
+topCard.Parent = ui
+
+local cardCorner = Instance.new("UICorner")
+cardCorner.CornerRadius = UDim.new(0, 14)
+cardCorner.Parent = topCard
+
+local cardStroke = Instance.new("UIStroke")
+cardStroke.Color = Color3.fromRGB(0, 229, 255)
+cardStroke.Thickness = 2
+cardStroke.Parent = topCard
+
+local coinsLabel = Instance.new("TextLabel")
+coinsLabel.Name = "CoinsLabel"
+coinsLabel.Size = UDim2.new(1, -24, 0, 34)
+coinsLabel.Position = UDim2.new(0, 12, 0, 8)
+coinsLabel.BackgroundTransparency = 1
+coinsLabel.Font = Enum.Font.GothamBlack
+coinsLabel.TextSize = 24
+coinsLabel.TextXAlignment = Enum.TextXAlignment.Left
+coinsLabel.TextColor3 = Color3.fromRGB(255, 220, 96)
+coinsLabel.Text = "COINS: 0"
+coinsLabel.Parent = topCard
+
+local comboLabel = Instance.new("TextLabel")
+comboLabel.Name = "ComboLabel"
+comboLabel.Size = UDim2.new(1, -24, 0, 24)
+comboLabel.Position = UDim2.new(0, 12, 0, 44)
+comboLabel.BackgroundTransparency = 1
+comboLabel.Font = Enum.Font.GothamBold
+comboLabel.TextSize = 16
+comboLabel.TextXAlignment = Enum.TextXAlignment.Left
+comboLabel.TextColor3 = Color3.fromRGB(0, 229, 255)
+comboLabel.Text = "COMBO x1.0  |  PITY 0/12"
+comboLabel.Parent = topCard
+
+local comboScale = Instance.new("UIScale")
+comboScale.Scale = 1
+comboScale.Parent = comboLabel
+
+local feverBg = Instance.new("Frame")
+feverBg.Name = "FeverBarBg"
+feverBg.Size = UDim2.new(1, -24, 0, 12)
+feverBg.Position = UDim2.new(0, 12, 0, 74)
+feverBg.BackgroundColor3 = Color3.fromRGB(36, 42, 68)
+feverBg.BorderSizePixel = 0
+feverBg.Parent = topCard
+
+local feverFill = Instance.new("Frame")
+feverFill.Name = "FeverFill"
+feverFill.Size = UDim2.new(0, 0, 1, 0)
+feverFill.BackgroundColor3 = Color3.fromRGB(255, 110, 199)
+feverFill.BorderSizePixel = 0
+feverFill.Parent = feverBg
+
+local pityBg = Instance.new("Frame")
+pityBg.Name = "PityBarBg"
+pityBg.Size = UDim2.new(1, -24, 0, 8)
+pityBg.Position = UDim2.new(0, 12, 0, 94)
+pityBg.BackgroundColor3 = Color3.fromRGB(36, 42, 68)
+pityBg.BorderSizePixel = 0
+pityBg.Parent = topCard
+
+local pityFill = Instance.new("Frame")
+pityFill.Name = "PityFill"
+pityFill.Size = UDim2.new(0, 0, 1, 0)
+pityFill.BackgroundColor3 = Color3.fromRGB(255, 208, 64)
+pityFill.BorderSizePixel = 0
+pityFill.Parent = pityBg
+
+local rebirthBtn = Instance.new("TextButton")
+rebirthBtn.Name = "RebirthButton"
+rebirthBtn.Size = UDim2.new(0, 196, 0, 44)
+rebirthBtn.Position = UDim2.new(1, -216, 1, -66)
+rebirthBtn.BackgroundColor3 = Color3.fromRGB(168, 85, 247)
+rebirthBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+rebirthBtn.Font = Enum.Font.GothamBlack
+rebirthBtn.TextSize = 15
+rebirthBtn.Text = "REBIRTH (3000)"
+rebirthBtn.BorderSizePixel = 0
+rebirthBtn.Parent = ui
+
+local rbCorner = Instance.new("UICorner")
+rbCorner.CornerRadius = UDim.new(0, 12)
+rbCorner.Parent = rebirthBtn
+
+local dashPill = Instance.new("TextLabel")
+dashPill.Name = "DashPill"
+dashPill.Size = UDim2.new(0, 150, 0, 36)
+dashPill.Position = UDim2.new(0, 20, 1, -58)
+dashPill.BackgroundColor3 = Color3.fromRGB(0, 196, 224)
+dashPill.TextColor3 = Color3.fromRGB(12, 16, 28)
+dashPill.Font = Enum.Font.GothamBlack
+dashPill.TextSize = 14
+dashPill.Text = "[Q] DASH READY"
+dashPill.BorderSizePixel = 0
+dashPill.Parent = ui
+
+local dpCorner = Instance.new("UICorner")
+dpCorner.CornerRadius = UDim.new(0, 10)
+dpCorner.Parent = dashPill
+
+local playerGui = player:WaitForChild("PlayerGui")
+ui.Parent = playerGui
+
+local chime = Instance.new("Sound")
+chime.Name = "OrbChime"
+chime.SoundId = "rbxassetid://9114488953"
+chime.Volume = 0.45
+chime.Parent = SoundService
+
+local trauma = 0
+local targetFov = 70
+local lastDashTrigger = -10
+local lastStateCoins = 0
+local lastRebirthCost = 3000
+local localCollectDebounce: { [number]: number } = {}
+
+local function popComboBadge()
+	comboScale.Scale = 1.24
+	local tw = TweenService:Create(comboScale, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		Scale = 1.0,
+	})
+	tw:Play()
+end
+
+local function spawnFloatingPopup(worldPos: Vector3, text: string, color: Color3)
+	local anchor = Instance.new("Part")
+	anchor.Name = "PopupAnchor"
+	anchor.Size = Vector3.new(0.2, 0.2, 0.2)
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.Transparency = 1
+	anchor.Position = worldPos + Vector3.new(0, 2.2, 0)
+	anchor.Parent = workspace
+
+	local bb = Instance.new("BillboardGui")
+	bb.Size = UDim2.new(0, 180, 0, 48)
+	bb.AlwaysOnTop = true
+	bb.Adornee = anchor
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.new(1, 0, 1, 0)
+	lbl.BackgroundTransparency = 1
+	lbl.Font = Enum.Font.GothamBlack
+	lbl.TextSize = 24
+	lbl.TextColor3 = color
+	lbl.TextStrokeTransparency = 0.2
+	lbl.Text = text
+	lbl.Parent = bb
+	bb.Parent = anchor
+
+	local rise = TweenService:Create(anchor, TweenInfo.new(0.75, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Position = anchor.Position + Vector3.new(0, 4.5, 0),
+	})
+	local fade = TweenService:Create(lbl, TweenInfo.new(0.75, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+		TextTransparency = 1,
+		TextStrokeTransparency = 1,
+	})
+	rise:Play()
+	fade:Play()
+	task.delay(0.8, function()
+		if anchor.Parent then
+			anchor:Destroy()
+		end
+	end)
+end
+
+local function performDashImpulse(dir: Vector3)
+	local char = player.Character
+	local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+	if not hrp or not hrp:IsA("BasePart") then
+		return
+	end
+	local att = hrp:FindFirstChild("DashAtt")
+	if not att then
+		att = Instance.new("Attachment")
+		att.Name = "DashAtt"
+		att.Parent = hrp
+	end
+	local lv = Instance.new("LinearVelocity")
+	lv.Attachment0 = att :: Attachment
+	lv.MaxForce = 90000
+	lv.VectorVelocity = dir * 68
+	lv.Parent = hrp
+	targetFov = 86
+	trauma = math.min(1, trauma + 0.25)
+	task.delay(0.16, function()
+		if lv.Parent then
+			lv:Destroy()
+		end
+	end)
+end
+
+stateSync.OnClientEvent:Connect(function(payload: any)
+	if typeof(payload) ~= "table" then
+		return
+	end
+	local coins = if typeof(payload.coins) == "number" then payload.coins else 0
+	local combo = if typeof(payload.combo) == "number" then payload.combo else 0
+	local mult = if typeof(payload.multiplier) == "number" then payload.multiplier else 1
+	local pity = if typeof(payload.pityCount) == "number" then payload.pityCount else 0
+	local pityCap = if typeof(payload.pityHardCap) == "number" then payload.pityHardCap else 12
+	local feverRem = if typeof(payload.feverRemaining) == "number" then payload.feverRemaining else 0
+	local feverDur = if typeof(payload.feverDuration) == "number" then payload.feverDuration else 8
+	local rbCost = if typeof(payload.rebirthCost) == "number" then payload.rebirthCost else 3000
+
+	lastStateCoins = coins
+	lastRebirthCost = rbCost
+	coinsLabel.Text = "COINS: " .. tostring(coins)
+	comboLabel.Text = string.format("COMBO %d (x%.1f)  |  PITY %d/%d", combo, mult, pity, pityCap)
+
+	local pityRatio = math.clamp(pity / math.max(1, pityCap), 0, 1)
+	TweenService:Create(pityFill, TweenInfo.new(0.15), { Size = UDim2.new(pityRatio, 0, 1, 0) }):Play()
+
+	local feverRatio = math.clamp(feverRem / math.max(0.1, feverDur), 0, 1)
+	TweenService:Create(feverFill, TweenInfo.new(0.15), { Size = UDim2.new(feverRatio, 0, 1, 0) }):Play()
+	if feverRem > 0 then
+		targetFov = 84
+		cardStroke.Color = Color3.fromRGB(255, 110, 199)
+	else
+		targetFov = 70
+		cardStroke.Color = Color3.fromRGB(0, 229, 255)
+	end
+
+	local ready = coins >= rbCost
+	rebirthBtn.Text = if ready then "REBIRTH NOW!" else ("REBIRTH (" .. tostring(rbCost) .. ")")
+	rebirthBtn.BackgroundColor3 = if ready then Color3.fromRGB(255, 196, 48) else Color3.fromRGB(110, 72, 160)
+end)
+
+juiceEvent.OnClientEvent:Connect(function(payload: any)
+	if typeof(payload) ~= "table" then
+		return
+	end
+	if payload.kind == "collect" then
+		local combo = if typeof(payload.combo) == "number" then payload.combo else 1
+		local pitchIdx = ((combo - 1) % #PENTATONIC) + 1
+		chime.PlaybackSpeed = PENTATONIC[pitchIdx]
+		chime:Play()
+		popComboBadge()
+		local pos = if typeof(payload.position) == "Vector3" then payload.position else Vector3.zero
+		local gain = if typeof(payload.coinsGained) == "number" then payload.coinsGained else 0
+		local tierId = if typeof(payload.tierId) == "string" then payload.tierId else "Standard"
+		local col = if typeof(payload.color) == "Color3" then payload.color else Color3.fromRGB(0, 229, 255)
+		local tag = if tierId == "Jackpot" then ("JACKPOT! +" .. tostring(gain)) else ("+" .. tostring(gain))
+		spawnFloatingPopup(pos, tag, col)
+		if tierId == "Jackpot" then
+			trauma = 1.0
+			targetFov = 88
+		elseif tierId == "Mega" then
+			trauma = math.min(1, trauma + 0.55)
+		elseif payload.feverTriggered then
+			trauma = math.min(1, trauma + 0.65)
+		end
+	elseif payload.kind == "dash" then
+		if typeof(payload.direction) == "Vector3" then
+			performDashImpulse(payload.direction)
+		end
+	elseif payload.kind == "rebirth" then
+		trauma = 0.85
+		local char = player.Character
+		local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+		if hrp and hrp:IsA("BasePart") then
+			spawnFloatingPopup(hrp.Position, "REBIRTH x" .. tostring(payload.bonus or 1), Color3.fromRGB(255, 220, 96))
+		end
+	end
+end)
+
+rebirthBtn.Activated:Connect(function()
+	if lastStateCoins >= lastRebirthCost then
+		requestRebirth:FireServer(true)
+	end
+end)
+
+UserInputService.InputBegan:Connect(function(input: InputObject, gameProcessed: boolean)
+	if gameProcessed then
+		return
+	end
+	if input.KeyCode == Enum.KeyCode.Q then
+		local now = os.clock()
+		if now - lastDashTrigger < 2.0 then
+			return
+		end
+		lastDashTrigger = now
+		local look = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
+		local flat = Vector3.new(look.X, 0, look.Z)
+		if flat.Magnitude > 0.05 then
+			requestDash:FireServer(flat.Unit)
+		end
+	end
+end)
+
+RunService.RenderStepped:Connect(function(dt: number)
+	if not camera then
+		return
+	end
+	camera.FieldOfView = camera.FieldOfView + (targetFov - camera.FieldOfView) * math.min(1, dt * 7)
+	if targetFov > 70 then
+		targetFov = math.max(70, targetFov - dt * 10)
+	end
+	if trauma > 0 then
+		local shake = trauma * trauma * 0.45
+		local sx = (math.sin(os.clock() * 47) * shake)
+		local sy = (math.cos(os.clock() * 53) * shake)
+		camera.CFrame = camera.CFrame * CFrame.Angles(sx * 0.04, sy * 0.04, 0)
+		trauma = math.max(0, trauma - dt * 2.2)
+	end
+
+	local dashLeft = math.max(0, 2.0 - (os.clock() - lastDashTrigger))
+	if dashLeft > 0 then
+		dashPill.Text = string.format("[Q] %.1fs", dashLeft)
+		dashPill.BackgroundColor3 = Color3.fromRGB(62, 72, 98)
+		dashPill.TextColor3 = Color3.fromRGB(220, 228, 244)
+	else
+		dashPill.Text = "[Q] DASH READY"
+		dashPill.BackgroundColor3 = Color3.fromRGB(0, 196, 224)
+		dashPill.TextColor3 = Color3.fromRGB(12, 16, 28)
+	end
+
+	local char = player.Character
+	local hrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+	if hrp and hrp:IsA("BasePart") then
+		local now = os.clock()
+		for _, inst in CollectionService:GetTagged("SurgeOrb") do
+			if inst:IsA("BasePart") and inst.Transparency < 0.5 then
+				local orbId = inst:GetAttribute("OrbId")
+				if typeof(orbId) == "number" then
+					if (hrp.Position - inst.Position).Magnitude <= 8.5 then
+						if now - (localCollectDebounce[orbId] or 0) > 0.35 then
+							localCollectDebounce[orbId] = now
+							requestCollect:FireServer(orbId)
+						end
+					end
+				end
+			end
+		end
+	end
+end)
+]]></ProtectedString>
+					</Properties>
+				</Item>
+			</Item>
+		</Item>
+	</Item>
+	<Item class="StringValue" referent="RBXDFE9044EE4976F18">
+		<Properties>
+			<string name="Name">BootstrapMeta</string>
+			<string name="Value">DDD Dopamine Surge</string>
+		</Properties>
+	</Item>
+</roblox>

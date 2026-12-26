@@ -1,0 +1,3889 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+	<Meta name="ExplicitAutoJoints">true</Meta>
+	<External>null</External>
+	<External>nil</External>
+	<Item class="Model" referent="RBX78F11A7C4AC528E1">
+		<Properties>
+			<string name="Name">NovaGuide</string>
+			<token name="ModelStreamingMode">2</token>
+			<Ref name="PrimaryPart">RBX48A1986D6B78B358</Ref>
+		</Properties>
+		<Item class="Part" referent="RBX48A1986D6B78B358">
+			<Properties>
+				<string name="Name">HumanoidRootPart</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">false</bool>
+				<Color3uint8 name="Color3uint8">4288914085</Color3uint8>
+				<token name="Material">272</token>
+				<float name="Transparency">1</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>0</X>
+					<Y>3.5</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>2</X>
+					<Y>2</Y>
+					<Z>1</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBX493FC1FCB4F8299F">
+				<Properties>
+					<string name="Name">RootRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>-0.775</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Motor6D" referent="RBX226DEC3D79ED339D">
+				<Properties>
+					<string name="Name">Root</string>
+					<Ref name="Part0">RBX48A1986D6B78B358</Ref>
+					<Ref name="Part1">RBX60717B2DC14E7F2B</Ref>
+					<CoordinateFrame name="C0">
+						<X>0</X>
+						<Y>-0.775</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<CoordinateFrame name="C1">
+						<X>0</X>
+						<Y>0</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Part" referent="RBX60717B2DC14E7F2B">
+			<Properties>
+				<string name="Name">LowerTorso</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">true</bool>
+				<Color3uint8 name="Color3uint8">4279638570</Color3uint8>
+				<token name="Material">272</token>
+				<float name="Transparency">0</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>0</X>
+					<Y>2.725</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>1.85</X>
+					<Y>0.45</Y>
+					<Z>0.96</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBX27E3231616B84AB6">
+				<Properties>
+					<string name="Name">RootRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>0</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Attachment" referent="RBXB83E71AC2BE2D882">
+				<Properties>
+					<string name="Name">WaistRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>0.225</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Attachment" referent="RBX7915EEA13DCBFD7A">
+				<Properties>
+					<string name="Name">LeftHipRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>-0.49</X>
+						<Y>-0.225</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Attachment" referent="RBX389AC517483EC94B">
+				<Properties>
+					<string name="Name">RightHipRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0.49</X>
+						<Y>-0.225</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Motor6D" referent="RBX7F6412420E594266">
+				<Properties>
+					<string name="Name">Waist</string>
+					<Ref name="Part0">RBX60717B2DC14E7F2B</Ref>
+					<Ref name="Part1">RBXC394247545D7E6AE</Ref>
+					<CoordinateFrame name="C0">
+						<X>0</X>
+						<Y>0.225</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<CoordinateFrame name="C1">
+						<X>0</X>
+						<Y>-0.775</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Motor6D" referent="RBX75DF01A45675C242">
+				<Properties>
+					<string name="Name">LeftHip</string>
+					<Ref name="Part0">RBX60717B2DC14E7F2B</Ref>
+					<Ref name="Part1">RBXBE157B756E8CB447</Ref>
+					<CoordinateFrame name="C0">
+						<X>-0.49</X>
+						<Y>-0.225</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<CoordinateFrame name="C1">
+						<X>0</X>
+						<Y>0.575</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Motor6D" referent="RBX5DA4D675D3174FB6">
+				<Properties>
+					<string name="Name">RightHip</string>
+					<Ref name="Part0">RBX60717B2DC14E7F2B</Ref>
+					<Ref name="Part1">RBX50AF538698F8BDB3</Ref>
+					<CoordinateFrame name="C0">
+						<X>0.49</X>
+						<Y>-0.225</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<CoordinateFrame name="C1">
+						<X>0</X>
+						<Y>0.575</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Part" referent="RBXC394247545D7E6AE">
+			<Properties>
+				<string name="Name">UpperTorso</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">true</bool>
+				<Color3uint8 name="Color3uint8">4281219160</Color3uint8>
+				<token name="Material">272</token>
+				<float name="Transparency">0</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>0</X>
+					<Y>3.725</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>1.96</X>
+					<Y>1.55</Y>
+					<Z>1.02</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBX9FA45BDB60B311AF">
+				<Properties>
+					<string name="Name">WaistRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>-0.775</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Attachment" referent="RBX54D9BBF8126D11AB">
+				<Properties>
+					<string name="Name">NeckRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>0.775</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Attachment" referent="RBX6A1379C6D30E5275">
+				<Properties>
+					<string name="Name">LeftShoulderRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>-1</X>
+						<Y>0.495</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Attachment" referent="RBX2F9CF07DE0BCC77F">
+				<Properties>
+					<string name="Name">RightShoulderRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>1</X>
+						<Y>0.495</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Motor6D" referent="RBX7EE2EEFF5B6A06EA">
+				<Properties>
+					<string name="Name">Neck</string>
+					<Ref name="Part0">RBXC394247545D7E6AE</Ref>
+					<Ref name="Part1">RBXE82B74BA15A76833</Ref>
+					<CoordinateFrame name="C0">
+						<X>0</X>
+						<Y>0.775</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<CoordinateFrame name="C1">
+						<X>0</X>
+						<Y>-0.66</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Motor6D" referent="RBXF7FCDE8CE6B78001">
+				<Properties>
+					<string name="Name">LeftShoulder</string>
+					<Ref name="Part0">RBXC394247545D7E6AE</Ref>
+					<Ref name="Part1">RBX0892E85B7C6A65B1</Ref>
+					<CoordinateFrame name="C0">
+						<X>-1</X>
+						<Y>0.495</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<CoordinateFrame name="C1">
+						<X>0.44</X>
+						<Y>0.27</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Motor6D" referent="RBX6A01991D053D3224">
+				<Properties>
+					<string name="Name">RightShoulder</string>
+					<Ref name="Part0">RBXC394247545D7E6AE</Ref>
+					<Ref name="Part1">RBX1FC6FE890144E941</Ref>
+					<CoordinateFrame name="C0">
+						<X>1</X>
+						<Y>0.495</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<CoordinateFrame name="C1">
+						<X>-0.44</X>
+						<Y>0.27</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="ProximityPrompt" referent="RBX45B9138EBBDC4EA9">
+				<Properties>
+					<string name="Name">InteractPrompt</string>
+					<string name="ActionText">대화 및 가속 버프</string>
+					<string name="ObjectText">NOVA // 아레나 가이드</string>
+					<token name="KeyboardKeyCode">101</token>
+					<float name="HoldDuration">0</float>
+					<float name="MaxActivationDistance">12</float>
+					<bool name="RequiresLineOfSight">false</bool>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Part" referent="RBXE82B74BA15A76833">
+			<Properties>
+				<string name="Name">Head</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">true</bool>
+				<Color3uint8 name="Color3uint8">4294102708</Color3uint8>
+				<token name="Material">272</token>
+				<float name="Transparency">0</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>0</X>
+					<Y>5.16</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>1.26</X>
+					<Y>1.24</Y>
+					<Z>1.24</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBX5F9DDF46E9748D15">
+				<Properties>
+					<string name="Name">NeckRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>-0.66</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="BillboardGui" referent="RBXDD6FD4115B168376">
+				<Properties>
+					<string name="Name">NameplateGui</string>
+					<bool name="AlwaysOnTop">false</bool>
+					<float name="MaxDistance">64</float>
+					<UDim2 name="Size">
+						<XS>0</XS>
+						<XO>260</XO>
+						<YS>0</YS>
+						<YO>88</YO>
+					</UDim2>
+					<Vector3 name="StudsOffset">
+						<X>0</X>
+						<Y>2.35</Y>
+						<Z>0</Z>
+					</Vector3>
+				</Properties>
+				<Item class="Frame" referent="RBX5709689272182FD9">
+					<Properties>
+						<string name="Name">Card</string>
+						<Color3 name="BackgroundColor3">
+							<R>0.062745098</R>
+							<G>0.078431373</G>
+							<B>0.141176471</B>
+						</Color3>
+						<float name="BackgroundTransparency">0.16</float>
+						<int name="BorderSizePixel">0</int>
+						<UDim2 name="Size">
+							<XS>1</XS>
+							<XO>0</XO>
+							<YS>1</YS>
+							<YO>0</YO>
+						</UDim2>
+					</Properties>
+					<Item class="UICorner" referent="RBX900C1FA8F06BFA1E">
+						<Properties>
+							<string name="Name">UICorner</string>
+							<UDim name="CornerRadius"><S>0</S><O>12</O></UDim>
+						</Properties>
+					</Item>
+					<Item class="UIStroke" referent="RBX87B7E8B13F2CF757">
+						<Properties>
+							<string name="Name">UIStroke</string>
+							<Color3 name="Color">
+								<R>0</R>
+								<G>0.898039216</G>
+								<B>1</B>
+							</Color3>
+							<float name="Thickness">2</float>
+						</Properties>
+					</Item>
+					<Item class="TextLabel" referent="RBX95E8916496F6EB76">
+						<Properties>
+							<string name="Name">NameLabel</string>
+							<float name="BackgroundTransparency">1</float>
+							<token name="Font">19</token>
+							<float name="TextSize">16</float>
+							<bool name="TextWrapped">false</bool>
+							<Color3 name="TextColor3">
+								<R>0</R>
+								<G>0.898039216</G>
+								<B>1</B>
+							</Color3>
+							<UDim2 name="Position">
+								<XS>0</XS>
+								<XO>8</XO>
+								<YS>0</YS>
+								<YO>6</YO>
+							</UDim2>
+							<UDim2 name="Size">
+								<XS>1</XS>
+								<XO>-16</XO>
+								<YS>0</YS>
+								<YO>24</YO>
+							</UDim2>
+							<string name="Text">NOVA // 아레나 가이드</string>
+						</Properties>
+					</Item>
+					<Item class="TextLabel" referent="RBX707183F24D1803E6">
+						<Properties>
+							<string name="Name">RoleLabel</string>
+							<float name="BackgroundTransparency">1</float>
+							<token name="Font">18</token>
+							<float name="TextSize">12</float>
+							<bool name="TextWrapped">false</bool>
+							<Color3 name="TextColor3">
+								<R>0.862745098</R>
+								<G>0.894117647</G>
+								<B>0.97254902</B>
+							</Color3>
+							<UDim2 name="Position">
+								<XS>0</XS>
+								<XO>8</XO>
+								<YS>0</YS>
+								<YO>30</YO>
+							</UDim2>
+							<UDim2 name="Size">
+								<XS>1</XS>
+								<XO>-16</XO>
+								<YS>0</YS>
+								<YO>18</YO>
+							</UDim2>
+							<string name="Text">도파민 서지 NPC</string>
+						</Properties>
+					</Item>
+					<Item class="TextLabel" referent="RBX6EDE1940184CCA8F">
+						<Properties>
+							<string name="Name">SpeechLabel</string>
+							<float name="BackgroundTransparency">1</float>
+							<token name="Font">17</token>
+							<float name="TextSize">12</float>
+							<bool name="TextWrapped">true</bool>
+							<Color3 name="TextColor3">
+								<R>1</R>
+								<G>0.878431373</G>
+								<B>0.501960784</B>
+							</Color3>
+							<UDim2 name="Position">
+								<XS>0</XS>
+								<XO>8</XO>
+								<YS>0</YS>
+								<YO>52</YO>
+							</UDim2>
+							<UDim2 name="Size">
+								<XS>1</XS>
+								<XO>-16</XO>
+								<YS>0</YS>
+								<YO>28</YO>
+							</UDim2>
+							<string name="Text">오브를 연속 수집해 피버를 열어봐!</string>
+						</Properties>
+					</Item>
+				</Item>
+			</Item>
+		</Item>
+		<Item class="Part" referent="RBX0892E85B7C6A65B1">
+			<Properties>
+				<string name="Name">LeftUpperArm</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">true</bool>
+				<Color3uint8 name="Color3uint8">4279902262</Color3uint8>
+				<token name="Material">1312</token>
+				<float name="Transparency">0</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>-1.44</X>
+					<Y>3.95</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>0.82</X>
+					<Y>1.06</Y>
+					<Z>0.82</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBX0C50236CED4EB4FA">
+				<Properties>
+					<string name="Name">LeftShoulderRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0.44</X>
+						<Y>0.27</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Attachment" referent="RBX636ABD1B581A91F1">
+				<Properties>
+					<string name="Name">LeftElbowRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>-0.53</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Motor6D" referent="RBX41C286AA54F2F181">
+				<Properties>
+					<string name="Name">LeftElbow</string>
+					<Ref name="Part0">RBX0892E85B7C6A65B1</Ref>
+					<Ref name="Part1">RBX6CFF50084AA18450</Ref>
+					<CoordinateFrame name="C0">
+						<X>0</X>
+						<Y>-0.53</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<CoordinateFrame name="C1">
+						<X>0</X>
+						<Y>0.49</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Part" referent="RBX6CFF50084AA18450">
+			<Properties>
+				<string name="Name">LeftLowerArm</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">true</bool>
+				<Color3uint8 name="Color3uint8">4279902262</Color3uint8>
+				<token name="Material">1312</token>
+				<float name="Transparency">0</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>-1.44</X>
+					<Y>2.93</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>0.76</X>
+					<Y>0.98</Y>
+					<Z>0.76</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBX49D549184A1F1768">
+				<Properties>
+					<string name="Name">LeftElbowRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>0.49</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Attachment" referent="RBXECD1CA342BB4AD08">
+				<Properties>
+					<string name="Name">LeftWristRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>-0.49</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Motor6D" referent="RBX7B5834575346D75D">
+				<Properties>
+					<string name="Name">LeftWrist</string>
+					<Ref name="Part0">RBX6CFF50084AA18450</Ref>
+					<Ref name="Part1">RBXFDB246B0B57F0329</Ref>
+					<CoordinateFrame name="C0">
+						<X>0</X>
+						<Y>-0.49</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<CoordinateFrame name="C1">
+						<X>0</X>
+						<Y>0.17</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Part" referent="RBXFDB246B0B57F0329">
+			<Properties>
+				<string name="Name">LeftHand</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">true</bool>
+				<Color3uint8 name="Color3uint8">4280297016</Color3uint8>
+				<token name="Material">272</token>
+				<float name="Transparency">0</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>-1.44</X>
+					<Y>2.27</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>0.72</X>
+					<Y>0.34</Y>
+					<Z>0.72</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBX3DE0DDFDD38C069A">
+				<Properties>
+					<string name="Name">LeftWristRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>0.17</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Part" referent="RBX1FC6FE890144E941">
+			<Properties>
+				<string name="Name">RightUpperArm</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">true</bool>
+				<Color3uint8 name="Color3uint8">4279902262</Color3uint8>
+				<token name="Material">1312</token>
+				<float name="Transparency">0</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>1.44</X>
+					<Y>3.95</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>0.82</X>
+					<Y>1.06</Y>
+					<Z>0.82</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBX15434767B7BE7E08">
+				<Properties>
+					<string name="Name">RightShoulderRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>-0.44</X>
+						<Y>0.27</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Attachment" referent="RBXC926B9B85176736E">
+				<Properties>
+					<string name="Name">RightElbowRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>-0.53</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Motor6D" referent="RBX9EC2EE7C8687A984">
+				<Properties>
+					<string name="Name">RightElbow</string>
+					<Ref name="Part0">RBX1FC6FE890144E941</Ref>
+					<Ref name="Part1">RBX3754544D491F54A0</Ref>
+					<CoordinateFrame name="C0">
+						<X>0</X>
+						<Y>-0.53</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<CoordinateFrame name="C1">
+						<X>0</X>
+						<Y>0.49</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Part" referent="RBX3754544D491F54A0">
+			<Properties>
+				<string name="Name">RightLowerArm</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">true</bool>
+				<Color3uint8 name="Color3uint8">4279902262</Color3uint8>
+				<token name="Material">1312</token>
+				<float name="Transparency">0</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>1.44</X>
+					<Y>2.93</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>0.76</X>
+					<Y>0.98</Y>
+					<Z>0.76</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBX114501620038D6D8">
+				<Properties>
+					<string name="Name">RightElbowRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>0.49</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Attachment" referent="RBX4F674077BF1D46A4">
+				<Properties>
+					<string name="Name">RightWristRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>-0.49</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Motor6D" referent="RBX157061042ECD3A3B">
+				<Properties>
+					<string name="Name">RightWrist</string>
+					<Ref name="Part0">RBX3754544D491F54A0</Ref>
+					<Ref name="Part1">RBXCCE754739F76197D</Ref>
+					<CoordinateFrame name="C0">
+						<X>0</X>
+						<Y>-0.49</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<CoordinateFrame name="C1">
+						<X>0</X>
+						<Y>0.17</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Part" referent="RBXCCE754739F76197D">
+			<Properties>
+				<string name="Name">RightHand</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">true</bool>
+				<Color3uint8 name="Color3uint8">4280297016</Color3uint8>
+				<token name="Material">272</token>
+				<float name="Transparency">0</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>1.44</X>
+					<Y>2.27</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>0.72</X>
+					<Y>0.34</Y>
+					<Z>0.72</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBXFCF2B3F3C4180E51">
+				<Properties>
+					<string name="Name">RightWristRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>0.17</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Part" referent="RBXBE157B756E8CB447">
+			<Properties>
+				<string name="Name">LeftUpperLeg</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">true</bool>
+				<Color3uint8 name="Color3uint8">4279638570</Color3uint8>
+				<token name="Material">272</token>
+				<float name="Transparency">0</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>-0.49</X>
+					<Y>1.925</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>0.88</X>
+					<Y>1.15</Y>
+					<Z>0.88</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBX49D5B4AB55EE8550">
+				<Properties>
+					<string name="Name">LeftHipRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>0.575</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Attachment" referent="RBX9BFF028D5939F745">
+				<Properties>
+					<string name="Name">LeftKneeRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>-0.575</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Motor6D" referent="RBXA04FFE5028E75800">
+				<Properties>
+					<string name="Name">LeftKnee</string>
+					<Ref name="Part0">RBXBE157B756E8CB447</Ref>
+					<Ref name="Part1">RBXE6994AB9458BE59C</Ref>
+					<CoordinateFrame name="C0">
+						<X>0</X>
+						<Y>-0.575</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<CoordinateFrame name="C1">
+						<X>0</X>
+						<Y>0.5</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Part" referent="RBXE6994AB9458BE59C">
+			<Properties>
+				<string name="Name">LeftLowerLeg</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">true</bool>
+				<Color3uint8 name="Color3uint8">4279638570</Color3uint8>
+				<token name="Material">272</token>
+				<float name="Transparency">0</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>-0.49</X>
+					<Y>0.85</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>0.8</X>
+					<Y>1</Y>
+					<Z>0.8</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBX7010F517D1116D20">
+				<Properties>
+					<string name="Name">LeftKneeRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>0.5</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Attachment" referent="RBX55F5931667EDEFBE">
+				<Properties>
+					<string name="Name">LeftAnkleRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>-0.5</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Motor6D" referent="RBXA157232B8749C8D6">
+				<Properties>
+					<string name="Name">LeftAnkle</string>
+					<Ref name="Part0">RBXE6994AB9458BE59C</Ref>
+					<Ref name="Part1">RBX9E6812EAA46956C2</Ref>
+					<CoordinateFrame name="C0">
+						<X>0</X>
+						<Y>-0.5</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<CoordinateFrame name="C1">
+						<X>0</X>
+						<Y>0.175</Y>
+						<Z>0.08</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Part" referent="RBX9E6812EAA46956C2">
+			<Properties>
+				<string name="Name">LeftFoot</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">true</bool>
+				<Color3uint8 name="Color3uint8">4280033844</Color3uint8>
+				<token name="Material">272</token>
+				<float name="Transparency">0</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>-0.49</X>
+					<Y>0.175</Y>
+					<Z>-0.08</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>0.86</X>
+					<Y>0.35</Y>
+					<Z>1.06</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBX64C87DF20D12CE59">
+				<Properties>
+					<string name="Name">LeftAnkleRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>0.175</Y>
+						<Z>0.08</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Part" referent="RBX50AF538698F8BDB3">
+			<Properties>
+				<string name="Name">RightUpperLeg</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">true</bool>
+				<Color3uint8 name="Color3uint8">4279638570</Color3uint8>
+				<token name="Material">272</token>
+				<float name="Transparency">0</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>0.49</X>
+					<Y>1.925</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>0.88</X>
+					<Y>1.15</Y>
+					<Z>0.88</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBX040C37ED64C874A0">
+				<Properties>
+					<string name="Name">RightHipRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>0.575</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Attachment" referent="RBXC02CB368596C55BA">
+				<Properties>
+					<string name="Name">RightKneeRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>-0.575</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Motor6D" referent="RBX49C5D9C18B4133A4">
+				<Properties>
+					<string name="Name">RightKnee</string>
+					<Ref name="Part0">RBX50AF538698F8BDB3</Ref>
+					<Ref name="Part1">RBX7404AE17CF0AD965</Ref>
+					<CoordinateFrame name="C0">
+						<X>0</X>
+						<Y>-0.575</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<CoordinateFrame name="C1">
+						<X>0</X>
+						<Y>0.5</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Part" referent="RBX7404AE17CF0AD965">
+			<Properties>
+				<string name="Name">RightLowerLeg</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">true</bool>
+				<Color3uint8 name="Color3uint8">4279638570</Color3uint8>
+				<token name="Material">272</token>
+				<float name="Transparency">0</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>0.49</X>
+					<Y>0.85</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>0.8</X>
+					<Y>1</Y>
+					<Z>0.8</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBX34DF27707EF07EB1">
+				<Properties>
+					<string name="Name">RightKneeRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>0.5</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Attachment" referent="RBX7E16DC98432C5B42">
+				<Properties>
+					<string name="Name">RightAnkleRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>-0.5</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+			<Item class="Motor6D" referent="RBXB371A35144925051">
+				<Properties>
+					<string name="Name">RightAnkle</string>
+					<Ref name="Part0">RBX7404AE17CF0AD965</Ref>
+					<Ref name="Part1">RBX8998FC71AFFDF14B</Ref>
+					<CoordinateFrame name="C0">
+						<X>0</X>
+						<Y>-0.5</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<CoordinateFrame name="C1">
+						<X>0</X>
+						<Y>0.175</Y>
+						<Z>0.08</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Part" referent="RBX8998FC71AFFDF14B">
+			<Properties>
+				<string name="Name">RightFoot</string>
+				<bool name="Anchored">false</bool>
+				<bool name="CanCollide">true</bool>
+				<Color3uint8 name="Color3uint8">4280033844</Color3uint8>
+				<token name="Material">272</token>
+				<float name="Transparency">0</float>
+				<token name="TopSurface">0</token>
+				<token name="BottomSurface">0</token>
+				<token name="shape">1</token>
+				<CoordinateFrame name="CFrame">
+					<X>0.49</X>
+					<Y>0.175</Y>
+					<Z>-0.08</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<Vector3 name="size">
+					<X>0.86</X>
+					<Y>0.35</Y>
+					<Z>1.06</Z>
+				</Vector3>
+			</Properties>
+			<Item class="Attachment" referent="RBX65980F8E66446D9B">
+				<Properties>
+					<string name="Name">RightAnkleRigAttachment</string>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>0.175</Y>
+						<Z>0.08</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Folder" referent="RBXF0A10E730B098E48">
+			<Properties>
+				<string name="Name">Accessories</string>
+			</Properties>
+			<Item class="Part" referent="RBX634CE97B89A0E7BB">
+				<Properties>
+					<string name="Name">CyberVisorFrame</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4290563300</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>5.24</Y>
+						<Z>-0.58</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>1.34</X>
+						<Y>0.36</Y>
+						<Z>0.24</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX8EAFB6A93DC7E46E">
+					<Properties>
+						<string name="Name">Weld_CyberVisorFrame</string>
+						<Ref name="Part0">RBXE82B74BA15A76833</Ref>
+						<Ref name="Part1">RBX634CE97B89A0E7BB</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX20AFEE5F37F618BD">
+				<Properties>
+					<string name="Name">CyberVisorGlass</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4278241023</Color3uint8>
+					<token name="Material">1568</token>
+					<float name="Transparency">0.3</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>5.24</Y>
+						<Z>-0.66</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>1.22</X>
+						<Y>0.24</Y>
+						<Z>0.14</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX19F4C5404515A82F">
+					<Properties>
+						<string name="Name">Weld_CyberVisorGlass</string>
+						<Ref name="Part0">RBXE82B74BA15A76833</Ref>
+						<Ref name="Part1">RBX20AFEE5F37F618BD</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX831347F6D540E7A4">
+				<Properties>
+					<string name="Name">EyeLeft</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4278248959</Color3uint8>
+					<token name="Material">288</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">0</token>
+					<CoordinateFrame name="CFrame">
+						<X>-0.26</X>
+						<Y>5.24</Y>
+						<Z>-0.62</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.16</X>
+						<Y>0.16</Y>
+						<Z>0.12</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX4303A75F9F026718">
+					<Properties>
+						<string name="Name">Weld_EyeLeft</string>
+						<Ref name="Part0">RBXE82B74BA15A76833</Ref>
+						<Ref name="Part1">RBX831347F6D540E7A4</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXBC7EA5B5AB1A4D4E">
+				<Properties>
+					<string name="Name">EyeRight</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4278248959</Color3uint8>
+					<token name="Material">288</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">0</token>
+					<CoordinateFrame name="CFrame">
+						<X>0.26</X>
+						<Y>5.24</Y>
+						<Z>-0.62</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.16</X>
+						<Y>0.16</Y>
+						<Z>0.12</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX7C4C4F899B3EF10E">
+					<Properties>
+						<string name="Name">Weld_EyeRight</string>
+						<Ref name="Part0">RBXE82B74BA15A76833</Ref>
+						<Ref name="Part1">RBXBC7EA5B5AB1A4D4E</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXC3F3D9FCC131E44D">
+				<Properties>
+					<string name="Name">SmileAccent</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4278248959</Color3uint8>
+					<token name="Material">288</token>
+					<float name="Transparency">0.1</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>4.9</Y>
+						<Z>-0.61</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.34</X>
+						<Y>0.07</Y>
+						<Z>0.08</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXDCF86BF1BBBE5F99">
+					<Properties>
+						<string name="Name">Weld_SmileAccent</string>
+						<Ref name="Part0">RBXE82B74BA15A76833</Ref>
+						<Ref name="Part1">RBXC3F3D9FCC131E44D</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXF8DAD118A9CF1482">
+				<Properties>
+					<string name="Name">HairBaseCap</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4280430678</Color3uint8>
+					<token name="Material">272</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>5.72</Y>
+						<Z>0.04</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>1.38</X>
+						<Y>0.44</Y>
+						<Z>1.38</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXAFB3890B463A2EA6">
+					<Properties>
+						<string name="Name">Weld_HairBaseCap</string>
+						<Ref name="Part0">RBXE82B74BA15A76833</Ref>
+						<Ref name="Part1">RBXF8DAD118A9CF1482</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXFD85F8B61230FC69">
+				<Properties>
+					<string name="Name">HairCrestMain</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4278248959</Color3uint8>
+					<token name="Material">272</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>6</Y>
+						<Z>0.06</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>0.983843693</R11>
+						<R12>0.179029573</R12>
+						<R20>0</R20>
+						<R21>-0.179029573</R21>
+						<R22>0.983843693</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.56</X>
+						<Y>0.34</Y>
+						<Z>1.24</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX2F7A1177C1831DF0">
+					<Properties>
+						<string name="Name">Weld_HairCrestMain</string>
+						<Ref name="Part0">RBXE82B74BA15A76833</Ref>
+						<Ref name="Part1">RBXFD85F8B61230FC69</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX23BE1C39CA1A952D">
+				<Properties>
+					<string name="Name">HairCrestLeft</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4280430678</Color3uint8>
+					<token name="Material">272</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>-0.56</X>
+						<Y>5.6</Y>
+						<Z>-0.18</Z>
+						<R00>0.975897449</R00>
+						<R01>-0.218229623</R01>
+						<R02>0</R02>
+						<R10>0.215442238</R10>
+						<R11>0.963432588</R11>
+						<R12>-0.159318207</R12>
+						<R20>0.034767952</R20>
+						<R21>0.155478231</R21>
+						<R22>0.987227283</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.34</X>
+						<Y>0.58</Y>
+						<Z>0.48</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX946C02393FBABB51">
+					<Properties>
+						<string name="Name">Weld_HairCrestLeft</string>
+						<Ref name="Part0">RBXE82B74BA15A76833</Ref>
+						<Ref name="Part1">RBX23BE1C39CA1A952D</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX5374FF510E78EE78">
+				<Properties>
+					<string name="Name">HairCrestRight</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4280430678</Color3uint8>
+					<token name="Material">272</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0.56</X>
+						<Y>5.6</Y>
+						<Z>-0.18</Z>
+						<R00>0.975897449</R00>
+						<R01>0.218229623</R01>
+						<R02>0</R02>
+						<R10>-0.215442238</R10>
+						<R11>0.963432588</R11>
+						<R12>-0.159318207</R12>
+						<R20>-0.034767952</R20>
+						<R21>0.155478231</R21>
+						<R22>0.987227283</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.34</X>
+						<Y>0.58</Y>
+						<Z>0.48</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX5665A7BBC03E1031">
+					<Properties>
+						<string name="Name">Weld_HairCrestRight</string>
+						<Ref name="Part0">RBXE82B74BA15A76833</Ref>
+						<Ref name="Part1">RBX5374FF510E78EE78</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX36864C76AB32B18A">
+				<Properties>
+					<string name="Name">HeadphoneArch</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4290563300</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>5.88</Y>
+						<Z>0.02</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>1.56</X>
+						<Y>0.18</Y>
+						<Z>0.28</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXF6B12C5D546944E2">
+					<Properties>
+						<string name="Name">Weld_HeadphoneArch</string>
+						<Ref name="Part0">RBXE82B74BA15A76833</Ref>
+						<Ref name="Part1">RBX36864C76AB32B18A</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXFB1BD7CDEA8BB17C">
+				<Properties>
+					<string name="Name">EarCupLeft</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4289222135</Color3uint8>
+					<token name="Material">288</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">2</token>
+					<CoordinateFrame name="CFrame">
+						<X>-0.72</X>
+						<Y>5.22</Y>
+						<Z>0.02</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.22</X>
+						<Y>0.54</Y>
+						<Z>0.54</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX40A000DF018E4EBE">
+					<Properties>
+						<string name="Name">Weld_EarCupLeft</string>
+						<Ref name="Part0">RBXE82B74BA15A76833</Ref>
+						<Ref name="Part1">RBXFB1BD7CDEA8BB17C</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXBF5785D654DD8158">
+				<Properties>
+					<string name="Name">EarCupRight</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4289222135</Color3uint8>
+					<token name="Material">288</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">2</token>
+					<CoordinateFrame name="CFrame">
+						<X>0.72</X>
+						<Y>5.22</Y>
+						<Z>0.02</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.22</X>
+						<Y>0.54</Y>
+						<Z>0.54</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX2AC527AD2BAA679C">
+					<Properties>
+						<string name="Name">Weld_EarCupRight</string>
+						<Ref name="Part0">RBXE82B74BA15A76833</Ref>
+						<Ref name="Part1">RBXBF5785D654DD8158</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX8023C482F50A724C">
+				<Properties>
+					<string name="Name">CollarTrim</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4294955072</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>4.505</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>1.66</X>
+						<Y>0.24</Y>
+						<Z>1.18</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX3EA9F1F421A813DB">
+					<Properties>
+						<string name="Name">Weld_CollarTrim</string>
+						<Ref name="Part0">RBXC394247545D7E6AE</Ref>
+						<Ref name="Part1">RBX8023C482F50A724C</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX47EB4083B3626A7F">
+				<Properties>
+					<string name="Name">JacketLapelLeft</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4279902262</Color3uint8>
+					<token name="Material">1312</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>-0.66</X>
+						<Y>3.725</Y>
+						<Z>-0.48</Z>
+						<R00>0.99820054</R00>
+						<R01>-0.059964006</R01>
+						<R02>0</R02>
+						<R10>0.059964006</R10>
+						<R11>0.99820054</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.58</X>
+						<Y>1.44</Y>
+						<Z>0.2</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXE117D2B1E7065A5E">
+					<Properties>
+						<string name="Name">Weld_JacketLapelLeft</string>
+						<Ref name="Part0">RBXC394247545D7E6AE</Ref>
+						<Ref name="Part1">RBX47EB4083B3626A7F</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXEE08F992438CB48A">
+				<Properties>
+					<string name="Name">JacketLapelRight</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4279902262</Color3uint8>
+					<token name="Material">1312</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0.66</X>
+						<Y>3.725</Y>
+						<Z>-0.48</Z>
+						<R00>0.99820054</R00>
+						<R01>0.059964006</R01>
+						<R02>0</R02>
+						<R10>-0.059964006</R10>
+						<R11>0.99820054</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.58</X>
+						<Y>1.44</Y>
+						<Z>0.2</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX84F16461AE9C0610">
+					<Properties>
+						<string name="Name">Weld_JacketLapelRight</string>
+						<Ref name="Part0">RBXC394247545D7E6AE</Ref>
+						<Ref name="Part1">RBXEE08F992438CB48A</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX10BF62B9A673CB4A">
+				<Properties>
+					<string name="Name">ChestCoreFrame</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4294955072</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>3.905</Y>
+						<Z>-0.54</Z>
+						<R00>0.707106781</R00>
+						<R01>-0.707106781</R01>
+						<R02>0</R02>
+						<R10>0.707106781</R10>
+						<R11>0.707106781</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.62</X>
+						<Y>0.62</Y>
+						<Z>0.16</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX6D6085D82A284494">
+					<Properties>
+						<string name="Name">Weld_ChestCoreFrame</string>
+						<Ref name="Part0">RBXC394247545D7E6AE</Ref>
+						<Ref name="Part1">RBX10BF62B9A673CB4A</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXA1EFDAA4EC64688B">
+				<Properties>
+					<string name="Name">ChestCoreGem</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4278248959</Color3uint8>
+					<token name="Material">288</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">0</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>3.905</Y>
+						<Z>-0.58</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.42</X>
+						<Y>0.42</Y>
+						<Z>0.28</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX2D06CBA90FD55E75">
+					<Properties>
+						<string name="Name">Weld_ChestCoreGem</string>
+						<Ref name="Part0">RBXC394247545D7E6AE</Ref>
+						<Ref name="Part1">RBXA1EFDAA4EC64688B</Ref>
+					</Properties>
+				</Item>
+				<Item class="PointLight" referent="RBX5824AB1DBDB3FEA6">
+					<Properties>
+						<string name="Name">ChestGlow</string>
+						<Color3 name="Color">
+							<R>0</R>
+							<G>0.898039216</G>
+							<B>1</B>
+						</Color3>
+						<float name="Brightness">1.6</float>
+						<float name="Range">7</float>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX0378C78C75B3DE1B">
+				<Properties>
+					<string name="Name">CapeClasp</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4294955072</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>4.445</Y>
+						<Z>0.54</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>1.36</X>
+						<Y>0.2</Y>
+						<Z>0.26</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX0B99C59FBD3EC557">
+					<Properties>
+						<string name="Name">Weld_CapeClasp</string>
+						<Ref name="Part0">RBXC394247545D7E6AE</Ref>
+						<Ref name="Part1">RBX0378C78C75B3DE1B</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX4EB96CD4ED07485F">
+				<Properties>
+					<string name="Name">CapeMantleUpper</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4279902262</Color3uint8>
+					<token name="Material">1312</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>3.705</Y>
+						<Z>0.72</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>0.975897449</R11>
+						<R12>-0.218229623</R12>
+						<R20>0</R20>
+						<R21>0.218229623</R21>
+						<R22>0.975897449</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>1.68</X>
+						<Y>1.35</Y>
+						<Z>0.14</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXBC2789921077DC19">
+					<Properties>
+						<string name="Name">Weld_CapeMantleUpper</string>
+						<Ref name="Part0">RBXC394247545D7E6AE</Ref>
+						<Ref name="Part1">RBX4EB96CD4ED07485F</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXB0410573017A29B6">
+				<Properties>
+					<string name="Name">CapeMantleLower</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4281219160</Color3uint8>
+					<token name="Material">1312</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>2.565</Y>
+						<Z>1.06</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>0.942754666</R11>
+						<R12>-0.333487092</R12>
+						<R20>0</R20>
+						<R21>0.333487092</R21>
+						<R22>0.942754666</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>1.92</X>
+						<Y>1.25</Y>
+						<Z>0.12</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXA1C8C089A85AA9CC">
+					<Properties>
+						<string name="Name">Weld_CapeMantleLower</string>
+						<Ref name="Part0">RBXC394247545D7E6AE</Ref>
+						<Ref name="Part1">RBXB0410573017A29B6</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX44B3FD866A602431">
+				<Properties>
+					<string name="Name">BackpackShell</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4279902262</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>3.945</Y>
+						<Z>0.82</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>0.987227283</R11>
+						<R12>-0.159318207</R12>
+						<R20>0</R20>
+						<R21>0.159318207</R21>
+						<R22>0.987227283</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>1.06</X>
+						<Y>0.88</Y>
+						<Z>0.34</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX0278AEA0032553E8">
+					<Properties>
+						<string name="Name">Weld_BackpackShell</string>
+						<Ref name="Part0">RBXC394247545D7E6AE</Ref>
+						<Ref name="Part1">RBX44B3FD866A602431</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXDAC7659723C05700">
+				<Properties>
+					<string name="Name">BackpackThrusterGlow</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4289222135</Color3uint8>
+					<token name="Material">288</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>3.545</Y>
+						<Z>0.96</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>0.987227283</R11>
+						<R12>-0.159318207</R12>
+						<R20>0</R20>
+						<R21>0.159318207</R21>
+						<R22>0.987227283</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.78</X>
+						<Y>0.2</Y>
+						<Z>0.16</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX6779084101AA975D">
+					<Properties>
+						<string name="Name">Weld_BackpackThrusterGlow</string>
+						<Ref name="Part0">RBXC394247545D7E6AE</Ref>
+						<Ref name="Part1">RBXDAC7659723C05700</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX5EAEC2DB8E2F2AD7">
+				<Properties>
+					<string name="Name">TechBelt</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4280033844</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>2.805</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>1.96</X>
+						<Y>0.2</Y>
+						<Z>1.06</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXB3432AF963518863">
+					<Properties>
+						<string name="Name">Weld_TechBelt</string>
+						<Ref name="Part0">RBX60717B2DC14E7F2B</Ref>
+						<Ref name="Part1">RBX5EAEC2DB8E2F2AD7</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX6138AC86E8AE5738">
+				<Properties>
+					<string name="Name">BeltBuckle</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4294955072</Color3uint8>
+					<token name="Material">288</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0</X>
+						<Y>2.805</Y>
+						<Z>-0.55</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.48</X>
+						<Y>0.26</Y>
+						<Z>0.16</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXFFC70F776EDD1A4B">
+					<Properties>
+						<string name="Name">Weld_BeltBuckle</string>
+						<Ref name="Part0">RBX60717B2DC14E7F2B</Ref>
+						<Ref name="Part1">RBX6138AC86E8AE5738</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXC8B235C9B4D066F1">
+				<Properties>
+					<string name="Name">ShoulderPauldronLeft</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4290563300</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>-1.52</X>
+						<Y>4.35</Y>
+						<Z>0</Z>
+						<R00>0.987227283</R00>
+						<R01>-0.159318207</R01>
+						<R02>0</R02>
+						<R10>0.159318207</R10>
+						<R11>0.987227283</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>1.06</X>
+						<Y>0.46</Y>
+						<Z>1.06</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX2456E55578DD68A4">
+					<Properties>
+						<string name="Name">Weld_ShoulderPauldronLeft</string>
+						<Ref name="Part0">RBX0892E85B7C6A65B1</Ref>
+						<Ref name="Part1">RBXC8B235C9B4D066F1</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXBEF2B1BB229656D5">
+				<Properties>
+					<string name="Name">ShoulderPauldronRight</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4290563300</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>1.52</X>
+						<Y>4.35</Y>
+						<Z>0</Z>
+						<R00>0.987227283</R00>
+						<R01>0.159318207</R01>
+						<R02>0</R02>
+						<R10>-0.159318207</R10>
+						<R11>0.987227283</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>1.06</X>
+						<Y>0.46</Y>
+						<Z>1.06</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXA1187A4AE29CA097">
+					<Properties>
+						<string name="Name">Weld_ShoulderPauldronRight</string>
+						<Ref name="Part0">RBX1FC6FE890144E941</Ref>
+						<Ref name="Part1">RBXBEF2B1BB229656D5</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXCAAB39E73B971208">
+				<Properties>
+					<string name="Name">WristCuffLeft</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4278248959</Color3uint8>
+					<token name="Material">288</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>-1.44</X>
+						<Y>2.59</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.88</X>
+						<Y>0.22</Y>
+						<Z>0.88</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX4FB22B7B295D2D7C">
+					<Properties>
+						<string name="Name">Weld_WristCuffLeft</string>
+						<Ref name="Part0">RBX6CFF50084AA18450</Ref>
+						<Ref name="Part1">RBXCAAB39E73B971208</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXD36F44752104827D">
+				<Properties>
+					<string name="Name">WristCuffRight</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4278248959</Color3uint8>
+					<token name="Material">288</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>1.44</X>
+						<Y>2.59</Y>
+						<Z>0</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.88</X>
+						<Y>0.22</Y>
+						<Z>0.88</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXE274313BD7EA238B">
+					<Properties>
+						<string name="Name">Weld_WristCuffRight</string>
+						<Ref name="Part0">RBX3754544D491F54A0</Ref>
+						<Ref name="Part1">RBXD36F44752104827D</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX8599C6164D2985E9">
+				<Properties>
+					<string name="Name">KneeGuardLeft</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4294955072</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>-0.49</X>
+						<Y>1.17</Y>
+						<Z>-0.42</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.92</X>
+						<Y>0.34</Y>
+						<Z>0.3</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX5DD5EE6F4007AA48">
+					<Properties>
+						<string name="Name">Weld_KneeGuardLeft</string>
+						<Ref name="Part0">RBXE6994AB9458BE59C</Ref>
+						<Ref name="Part1">RBX8599C6164D2985E9</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX52867AD52DCBEEF1">
+				<Properties>
+					<string name="Name">KneeGuardRight</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4294955072</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0.49</X>
+						<Y>1.17</Y>
+						<Z>-0.42</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.92</X>
+						<Y>0.34</Y>
+						<Z>0.3</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXD600F02A6FE42CFF">
+					<Properties>
+						<string name="Name">Weld_KneeGuardRight</string>
+						<Ref name="Part0">RBX7404AE17CF0AD965</Ref>
+						<Ref name="Part1">RBX52867AD52DCBEEF1</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXF3EAA70607CE2E9B">
+				<Properties>
+					<string name="Name">BootSoleLeft</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4278248959</Color3uint8>
+					<token name="Material">272</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>-0.49</X>
+						<Y>0.08</Y>
+						<Z>-0.1</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.94</X>
+						<Y>0.16</Y>
+						<Z>1.14</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX95B834A222C5905F">
+					<Properties>
+						<string name="Name">Weld_BootSoleLeft</string>
+						<Ref name="Part0">RBX9E6812EAA46956C2</Ref>
+						<Ref name="Part1">RBXF3EAA70607CE2E9B</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX7627E81A0AA88752">
+				<Properties>
+					<string name="Name">BootSoleRight</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4278248959</Color3uint8>
+					<token name="Material">272</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>0.49</X>
+						<Y>0.08</Y>
+						<Z>-0.1</Z>
+						<R00>1</R00>
+						<R01>0</R01>
+						<R02>0</R02>
+						<R10>0</R10>
+						<R11>1</R11>
+						<R12>0</R12>
+						<R20>0</R20>
+						<R21>0</R21>
+						<R22>1</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.94</X>
+						<Y>0.16</Y>
+						<Z>1.14</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXC210215F5EA8F9B5">
+					<Properties>
+						<string name="Name">Weld_BootSoleRight</string>
+						<Ref name="Part0">RBX8998FC71AFFDF14B</Ref>
+						<Ref name="Part1">RBX7627E81A0AA88752</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBXE6961CA8EC81EC7B">
+				<Properties>
+					<string name="Name">SwordPommel</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4294955072</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<float name="Reflectance">0.25</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">0</token>
+					<CoordinateFrame name="CFrame">
+						<X>1.329001664</X>
+						<Y>1.855183152</Y>
+						<Z>0.296169703</Z>
+						<R00>0.983843693</R00>
+						<R01>0.179029573</R01>
+						<R02>0</R02>
+						<R10>-0.104138475</R10>
+						<R11>0.572285239</R11>
+						<R12>0.813415505</R12>
+						<R20>0.145625431</R20>
+						<R21>-0.800273714</R21>
+						<R22>0.581683089</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.28</X>
+						<Y>0.28</Y>
+						<Z>0.28</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX8ABA6F07272532EB">
+					<Properties>
+						<string name="Name">Weld_SwordPommel</string>
+						<Ref name="Part0">RBXCCE754739F76197D</Ref>
+						<Ref name="Part1">RBXE6961CA8EC81EC7B</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX6DA72EE8984C64CB">
+				<Properties>
+					<string name="Name">SwordGripWrap</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4279902262</Color3uint8>
+					<token name="Material">1312</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">2</token>
+					<CoordinateFrame name="CFrame">
+						<X>1.425677634</X>
+						<Y>2.164217181</Y>
+						<Z>-0.135978103</Z>
+						<R00>0.179029573</R00>
+						<R01>-0.983843693</R01>
+						<R02>0</R02>
+						<R10>0.572285239</R10>
+						<R11>0.104138475</R11>
+						<R12>0.813415505</R12>
+						<R20>-0.800273714</R20>
+						<R21>-0.145625431</R21>
+						<R22>0.581683089</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.96</X>
+						<Y>0.17</Y>
+						<Z>0.17</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX808053E258CDB62D">
+					<Properties>
+						<string name="Name">Weld_SwordGripWrap</string>
+						<Ref name="Part0">RBXCCE754739F76197D</Ref>
+						<Ref name="Part1">RBX6DA72EE8984C64CB</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX1DE92AD0CC589AA1">
+				<Properties>
+					<string name="Name">SwordGuardCenter</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4294955072</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<float name="Reflectance">0.28</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>1.518773012</X>
+						<Y>2.461805505</Y>
+						<Z>-0.552120434</Z>
+						<R00>0.983843693</R00>
+						<R01>0.179029573</R01>
+						<R02>0</R02>
+						<R10>-0.104138475</R10>
+						<R11>0.572285239</R11>
+						<R12>0.813415505</R12>
+						<R20>0.145625431</R20>
+						<R21>-0.800273714</R21>
+						<R22>0.581683089</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.28</X>
+						<Y>0.2</Y>
+						<Z>0.92</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXBD7D64E7FED4F935">
+					<Properties>
+						<string name="Name">Weld_SwordGuardCenter</string>
+						<Ref name="Part0">RBXCCE754739F76197D</Ref>
+						<Ref name="Part1">RBX1DE92AD0CC589AA1</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX0BD027C7B6927587">
+				<Properties>
+					<string name="Name">SwordGuardWingTop</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4278248959</Color3uint8>
+					<token name="Material">288</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>1.540256561</X>
+						<Y>2.253918462</Y>
+						<Z>-0.84592553</Z>
+						<R00>0.983843693</R00>
+						<R01>0.168175496</R01>
+						<R02>-0.061388848</R02>
+						<R10>-0.104138475</R10>
+						<R11>0.81650753</R11>
+						<R12>0.567864976</R12>
+						<R20>0.145625431</R20>
+						<R21>-0.552297434</R21>
+						<R22>0.820829324</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.2</X>
+						<Y>0.14</Y>
+						<Z>0.56</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX3810DFCA191BC19E">
+					<Properties>
+						<string name="Name">Weld_SwordGuardWingTop</string>
+						<Ref name="Part0">RBXCCE754739F76197D</Ref>
+						<Ref name="Part1">RBX0BD027C7B6927587</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX6D0D37F083AE8A15">
+				<Properties>
+					<string name="Name">SwordGuardWingBot</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4289222135</Color3uint8>
+					<token name="Material">288</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>1.540256561</X>
+						<Y>2.807041005</Y>
+						<Z>-0.450381029</Z>
+						<R00>0.983843693</R00>
+						<R01>0.168175496</R01>
+						<R02>0.061388848</R02>
+						<R10>-0.104138475</R10>
+						<R11>0.258670744</R11>
+						<R12>0.960335683</R12>
+						<R20>0.145625431</R20>
+						<R21>-0.951213146</R21>
+						<R22>0.27200512</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.2</X>
+						<Y>0.14</Y>
+						<Z>0.56</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX10180552BDD3FDF7">
+					<Properties>
+						<string name="Name">Weld_SwordGuardWingBot</string>
+						<Ref name="Part0">RBXCCE754739F76197D</Ref>
+						<Ref name="Part1">RBX6D0D37F083AE8A15</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX88923E80F77EAEEA">
+				<Properties>
+					<string name="Name">SwordBladeCore</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4290563300</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<float name="Reflectance">0.28</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>1.832074766</X>
+						<Y>3.463304673</Y>
+						<Z>-1.952599434</Z>
+						<R00>0.983843693</R00>
+						<R01>0.179029573</R01>
+						<R02>0</R02>
+						<R10>-0.104138475</R10>
+						<R11>0.572285239</R11>
+						<R12>0.813415505</R12>
+						<R20>0.145625431</R20>
+						<R21>-0.800273714</R21>
+						<R22>0.581683089</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.14</X>
+						<Y>3.3</Y>
+						<Z>0.42</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX95F95DFBE4F606A7">
+					<Properties>
+						<string name="Name">Weld_SwordBladeCore</string>
+						<Ref name="Part0">RBXCCE754739F76197D</Ref>
+						<Ref name="Part1">RBX88923E80F77EAEEA</Ref>
+					</Properties>
+				</Item>
+				<Item class="Attachment" referent="RBXE466E771884EF272">
+					<Properties>
+						<string name="Name">SwordTrailBase</string>
+						<CoordinateFrame name="CFrame">
+							<X>0</X>
+							<Y>-1.55</Y>
+							<Z>-0.18</Z>
+							<R00>1</R00>
+							<R01>0</R01>
+							<R02>0</R02>
+							<R10>0</R10>
+							<R11>1</R11>
+							<R12>0</R12>
+							<R20>0</R20>
+							<R21>0</R21>
+							<R22>1</R22>
+						</CoordinateFrame>
+					</Properties>
+				</Item>
+				<Item class="Attachment" referent="RBX8BA4063CD775D09D">
+					<Properties>
+						<string name="Name">SwordTrailTip</string>
+						<CoordinateFrame name="CFrame">
+							<X>0</X>
+							<Y>1.65</Y>
+							<Z>-0.18</Z>
+							<R00>1</R00>
+							<R01>0</R01>
+							<R02>0</R02>
+							<R10>0</R10>
+							<R11>1</R11>
+							<R12>0</R12>
+							<R20>0</R20>
+							<R21>0</R21>
+							<R22>1</R22>
+						</CoordinateFrame>
+					</Properties>
+				</Item>
+				<Item class="Trail" referent="RBX65ECE7A1027154FD">
+					<Properties>
+						<string name="Name">BladeSlashTrail</string>
+						<Ref name="Attachment0">RBXE466E771884EF272</Ref>
+						<Ref name="Attachment1">RBX8BA4063CD775D09D</Ref>
+						<ColorSequence name="Color">0 0 0.898039216 1 0 1 0.658823529 0.333333333 0.968627451 0 </ColorSequence>
+						<float name="Lifetime">0.28</float>
+						<float name="LightEmission">1</float>
+						<bool name="Enabled">false</bool>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX70EF2FEF58EB6A5D">
+				<Properties>
+					<string name="Name">SwordBladeFuller</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4278248959</Color3uint8>
+					<token name="Material">288</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>1.819542696</X>
+						<Y>3.455781326</Y>
+						<Z>-1.87331295</Z>
+						<R00>0.983843693</R00>
+						<R01>0.179029573</R01>
+						<R02>0</R02>
+						<R10>-0.104138475</R10>
+						<R11>0.572285239</R11>
+						<R12>0.813415505</R12>
+						<R20>0.145625431</R20>
+						<R21>-0.800273714</R21>
+						<R22>0.581683089</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.17</X>
+						<Y>2.95</Y>
+						<Z>0.1</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBX33E7720BF3187732">
+					<Properties>
+						<string name="Name">Weld_SwordBladeFuller</string>
+						<Ref name="Part0">RBXCCE754739F76197D</Ref>
+						<Ref name="Part1">RBX70EF2FEF58EB6A5D</Ref>
+					</Properties>
+				</Item>
+				<Item class="PointLight" referent="RBX5D178F817CB3610A">
+					<Properties>
+						<string name="Name">SwordGlow</string>
+						<Color3 name="Color">
+							<R>0</R>
+							<G>0.898039216</G>
+							<B>1</B>
+						</Color3>
+						<float name="Brightness">2.2</float>
+						<float name="Range">11</float>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX37C623B2CC274211">
+				<Properties>
+					<string name="Name">SwordBladeEdgeNeon</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4289222135</Color3uint8>
+					<token name="Material">288</token>
+					<float name="Transparency">0</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>1.83028447</X>
+						<Y>3.29489872</Y>
+						<Z>-2.060933314</Z>
+						<R00>0.983843693</R00>
+						<R01>0.179029573</R01>
+						<R02>0</R02>
+						<R10>-0.104138475</R10>
+						<R11>0.572285239</R11>
+						<R12>0.813415505</R12>
+						<R20>0.145625431</R20>
+						<R21>-0.800273714</R21>
+						<R22>0.581683089</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.16</X>
+						<Y>3.28</Y>
+						<Z>0.09</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXE8509809D4A630DF">
+					<Properties>
+						<string name="Name">Weld_SwordBladeEdgeNeon</string>
+						<Ref name="Part0">RBXCCE754739F76197D</Ref>
+						<Ref name="Part1">RBX37C623B2CC274211</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Part" referent="RBX6284B7FAB36E2D8C">
+				<Properties>
+					<string name="Name">SwordBladeSpine</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4279902262</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<float name="Reflectance">0.18</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<token name="shape">1</token>
+					<CoordinateFrame name="CFrame">
+						<X>1.83028447</X>
+						<Y>3.620264921</Y>
+						<Z>-1.828260079</Z>
+						<R00>0.983843693</R00>
+						<R01>0.179029573</R01>
+						<R02>0</R02>
+						<R10>-0.104138475</R10>
+						<R11>0.572285239</R11>
+						<R12>0.813415505</R12>
+						<R20>0.145625431</R20>
+						<R21>-0.800273714</R21>
+						<R22>0.581683089</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.16</X>
+						<Y>3.25</Y>
+						<Z>0.09</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXF48A88F9EF75578C">
+					<Properties>
+						<string name="Name">Weld_SwordBladeSpine</string>
+						<Ref name="Part0">RBXCCE754739F76197D</Ref>
+						<Ref name="Part1">RBX6284B7FAB36E2D8C</Ref>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="WedgePart" referent="RBX93CC509A5159E27C">
+				<Properties>
+					<string name="Name">SwordBladeTip</string>
+					<bool name="Anchored">false</bool>
+					<bool name="CanCollide">false</bool>
+					<bool name="Massless">true</bool>
+					<Color3uint8 name="Color3uint8">4290563300</Color3uint8>
+					<token name="Material">1088</token>
+					<float name="Transparency">0</float>
+					<float name="Reflectance">0.28</float>
+					<token name="TopSurface">0</token>
+					<token name="BottomSurface">0</token>
+					<CoordinateFrame name="CFrame">
+						<X>2.213407757</X>
+						<Y>4.682272231</Y>
+						<Z>-3.657182444</Z>
+						<R00>0.983843693</R00>
+						<R01>0.179029573</R01>
+						<R02>0</R02>
+						<R10>-0.104138475</R10>
+						<R11>0.572285239</R11>
+						<R12>0.813415505</R12>
+						<R20>0.145625431</R20>
+						<R21>-0.800273714</R21>
+						<R22>0.581683089</R22>
+					</CoordinateFrame>
+					<Vector3 name="size">
+						<X>0.14</X>
+						<Y>0.96</Y>
+						<Z>0.42</Z>
+					</Vector3>
+				</Properties>
+				<Item class="WeldConstraint" referent="RBXA875E56336B4B72D">
+					<Properties>
+						<string name="Name">Weld_SwordBladeTip</string>
+						<Ref name="Part0">RBXCCE754739F76197D</Ref>
+						<Ref name="Part1">RBX93CC509A5159E27C</Ref>
+					</Properties>
+				</Item>
+				<Item class="ParticleEmitter" referent="RBX03ABD37CAB3F59D9">
+					<Properties>
+						<string name="Name">SwordSparks</string>
+						<ColorSequence name="Color">0 0 0.898039216 1 0 1 0 0.898039216 1 0 </ColorSequence>
+						<float name="Rate">12</float>
+						<NumberRange name="Lifetime">0.35 0.7 </NumberRange>
+						<NumberRange name="Speed">0.9 2.6 </NumberRange>
+						<float name="LightEmission">1</float>
+					</Properties>
+				</Item>
+			</Item>
+		</Item>
+		<Item class="Highlight" referent="RBXA7F8D0AE9022149F">
+			<Properties>
+				<string name="Name">SilhouetteHighlight</string>
+				<Ref name="Adornee">RBX78F11A7C4AC528E1</Ref>
+				<token name="DepthMode">1</token>
+				<Color3 name="FillColor">
+					<R>0</R>
+					<G>0.898039216</G>
+					<B>1</B>
+				</Color3>
+				<float name="FillTransparency">0.9</float>
+				<Color3 name="OutlineColor">
+					<R>0.658823529</R>
+					<G>0.333333333</G>
+					<B>0.968627451</B>
+				</Color3>
+				<float name="OutlineTransparency">0.35</float>
+			</Properties>
+		</Item>
+		<Item class="Humanoid" referent="RBX7C13AE930C5E6A74">
+			<Properties>
+				<string name="Name">Humanoid</string>
+				<token name="RigType">1</token>
+				<float name="HipHeight">2.5</float>
+				<float name="WalkSpeed">8</float>
+				<token name="DisplayDistanceType">2</token>
+			</Properties>
+			<Item class="Animator" referent="RBX6A8EE553C5B154CA">
+				<Properties>
+					<string name="Name">Animator</string>
+				</Properties>
+			</Item>
+			<Item class="IKControl" referent="RBX2D433CD7140B3549">
+				<Properties>
+					<string name="Name">HeadLookIK</string>
+					<token name="Type">3</token>
+					<Ref name="ChainRoot">RBXC394247545D7E6AE</Ref>
+					<Ref name="EndEffector">RBXE82B74BA15A76833</Ref>
+					<float name="SmoothTime">0.08</float>
+					<float name="Weight">1</float>
+					<bool name="Enabled">false</bool>
+				</Properties>
+			</Item>
+			<Item class="IKControl" referent="RBXD0F756447E973952">
+				<Properties>
+					<string name="Name">LeftArmIK</string>
+					<token name="Type">0</token>
+					<Ref name="ChainRoot">RBX0892E85B7C6A65B1</Ref>
+					<Ref name="EndEffector">RBXFDB246B0B57F0329</Ref>
+					<float name="SmoothTime">0.05</float>
+					<float name="Weight">1</float>
+					<bool name="Enabled">false</bool>
+				</Properties>
+			</Item>
+			<Item class="IKControl" referent="RBX6428C4983A5AF26B">
+				<Properties>
+					<string name="Name">RightArmIK</string>
+					<token name="Type">0</token>
+					<Ref name="ChainRoot">RBX1FC6FE890144E941</Ref>
+					<Ref name="EndEffector">RBXCCE754739F76197D</Ref>
+					<float name="SmoothTime">0.05</float>
+					<float name="Weight">1</float>
+					<bool name="Enabled">false</bool>
+				</Properties>
+			</Item>
+			<Item class="IKControl" referent="RBX73D5A4436870A34B">
+				<Properties>
+					<string name="Name">LeftFootIK</string>
+					<token name="Type">1</token>
+					<Ref name="ChainRoot">RBXBE157B756E8CB447</Ref>
+					<Ref name="EndEffector">RBX9E6812EAA46956C2</Ref>
+					<float name="SmoothTime">0.05</float>
+					<float name="Weight">1</float>
+					<bool name="Enabled">false</bool>
+				</Properties>
+			</Item>
+			<Item class="IKControl" referent="RBXD89506C250BAD98B">
+				<Properties>
+					<string name="Name">RightFootIK</string>
+					<token name="Type">1</token>
+					<Ref name="ChainRoot">RBX50AF538698F8BDB3</Ref>
+					<Ref name="EndEffector">RBX8998FC71AFFDF14B</Ref>
+					<float name="SmoothTime">0.05</float>
+					<float name="Weight">1</float>
+					<bool name="Enabled">false</bool>
+				</Properties>
+			</Item>
+		</Item>
+		<Item class="Script" referent="RBXFFDCD12E655A8AA3">
+			<Properties>
+				<string name="Name">NPCBrain</string>
+				<bool name="Disabled">false</bool>
+				<token name="RunContext">0</token>
+				<ProtectedString name="Source"><![CDATA[--!strict
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+type NpcState = "Idle" | "Patrol" | "Greet" | "Celebrate"
+
+local npc = script.Parent :: Model
+local hrp = npc:WaitForChild("HumanoidRootPart") :: BasePart
+local head = npc:WaitForChild("Head") :: BasePart
+local upperTorso = npc:WaitForChild("UpperTorso") :: BasePart
+local humanoid = npc:WaitForChild("Humanoid") :: Humanoid
+
+local prompt = upperTorso:FindFirstChild("InteractPrompt") :: ProximityPrompt?
+local nameplate = head:FindFirstChild("NameplateGui") :: BillboardGui?
+local speechLabel: TextLabel? = nil
+if nameplate then
+	local card = nameplate:FindFirstChild("Card")
+	if card then
+		local lbl = card:FindFirstChild("SpeechLabel")
+		if lbl and lbl:IsA("TextLabel") then
+			speechLabel = lbl
+		end
+	end
+end
+
+local accessories = npc:FindFirstChild("Accessories")
+local swordSparks: ParticleEmitter? = nil
+local swordTrail: Trail? = nil
+if accessories then
+	local bladeTip = accessories:FindFirstChild("SwordBladeTip")
+	if bladeTip then
+		local em = bladeTip:FindFirstChildOfClass("ParticleEmitter")
+		if em then
+			swordSparks = em
+		end
+	end
+	local bladeCore = accessories:FindFirstChild("SwordBladeCore")
+	if bladeCore then
+		local tr = bladeCore:FindFirstChildOfClass("Trail")
+		if tr then
+			swordTrail = tr
+		end
+	end
+end
+
+local DIALOGUE_LINES: { string } = {
+	"오브를 연속 수집해 피버를 열어봐!",
+	"E 키를 누르면 6초간 이동 가속 버프!",
+	"중앙 스파이어의 잭팟을 노려봐!",
+	"점프 패드로 아레나 외곽까지 순식간에 이동!",
+}
+
+local restC0: { [string]: CFrame } = {}
+local motors: { [string]: Motor6D } = {}
+for _, desc in npc:GetDescendants() do
+	if desc:IsA("Motor6D") then
+		motors[desc.Name] = desc
+		restC0[desc.Name] = desc.C0
+	end
+end
+
+local homePos = hrp.Position
+local patrolOffsets: { Vector3 } = {
+	Vector3.new(0, 0, 0),
+	Vector3.new(3.2, 0, -2.4),
+	Vector3.new(4.4, 0, 1.8),
+	Vector3.new(1.4, 0, 3.2),
+}
+
+local function buildSafeWaypoint(offset: Vector3): Vector3
+	local candidate = homePos + offset
+	local planar = Vector3.new(candidate.X, 0, candidate.Z)
+	if planar.Magnitude < 10.5 then
+		local dir = if planar.Magnitude > 0.05 then planar.Unit else Vector3.new(0, 0, 1)
+		return Vector3.new(dir.X * 10.5, homePos.Y, dir.Z * 10.5)
+	end
+	return candidate
+end
+
+local state: NpcState = "Idle"
+local stateEnteredAt = os.clock()
+local patrolIndex = 1
+local dialogueIndex = 0
+local boostCooldowns: { [number]: number } = {}
+local currentYaw = 0
+local currentPitch = 0
+
+local function setState(nextState: NpcState, now: number)
+	if state ~= nextState then
+		state = nextState
+		stateEnteredAt = now
+	end
+end
+
+local function setJointOffset(name: string, cfOffset: CFrame)
+	local m = motors[name]
+	local base = restC0[name]
+	if m and base then
+		m.C0 = base * cfOffset
+	end
+end
+
+local function findNearestPlayer(maxDist: number): (Player?, BasePart?, number)
+	local bestPlayer: Player? = nil
+	local bestHrp: BasePart? = nil
+	local bestDist = maxDist
+	for _, plr in Players:GetPlayers() do
+		local char = plr.Character
+		local pHrp = if char then char:FindFirstChild("HumanoidRootPart") else nil
+		if pHrp and pHrp:IsA("BasePart") then
+			local d = (pHrp.Position - hrp.Position).Magnitude
+			if d < bestDist then
+				bestDist = d
+				bestPlayer = plr
+				bestHrp = pHrp
+			end
+		end
+	end
+	return bestPlayer, bestHrp, bestDist
+end
+
+if prompt then
+	prompt.Triggered:Connect(function(player: Player)
+		local now = os.clock()
+		dialogueIndex = (dialogueIndex % #DIALOGUE_LINES) + 1
+		if speechLabel then
+			speechLabel.Text = DIALOGUE_LINES[dialogueIndex]
+		end
+		setState("Celebrate", now)
+		if swordTrail then
+			swordTrail.Enabled = true
+		end
+		if swordSparks then
+			swordSparks:Emit(24)
+		end
+		local lastBoost = boostCooldowns[player.UserId] or -100
+		if now - lastBoost >= 10.0 then
+			boostCooldowns[player.UserId] = now
+			local char = player.Character
+			local pHum = if char then char:FindFirstChildOfClass("Humanoid") else nil
+			if pHum then
+				local prevSpeed = pHum.WalkSpeed
+				local boosted = math.clamp(prevSpeed + 8, 16, 36)
+				pHum.WalkSpeed = boosted
+				task.delay(6.0, function()
+					if pHum.Parent and pHum.WalkSpeed == boosted then
+						pHum.WalkSpeed = prevSpeed
+					end
+				end)
+			end
+		end
+	end)
+end
+
+RunService.Heartbeat:Connect(function(dt: number)
+	local now = os.clock()
+	local elapsed = now - stateEnteredAt
+	local _nearestPlr, nearestHrp, nearestDist = findNearestPlayer(18.0)
+
+	if state == "Celebrate" then
+		if elapsed >= 1.8 then
+			if swordTrail then
+				swordTrail.Enabled = false
+			end
+			setState(if nearestDist <= 12.0 then "Greet" else "Idle", now)
+		end
+	elseif state == "Greet" then
+		if nearestDist > 13.5 then
+			setState("Idle", now)
+		end
+	elseif state == "Idle" then
+		if nearestDist <= 12.0 then
+			setState("Greet", now)
+		elseif elapsed >= 3.5 then
+			patrolIndex = (patrolIndex % #patrolOffsets) + 1
+			humanoid:MoveTo(buildSafeWaypoint(patrolOffsets[patrolIndex]))
+			setState("Patrol", now)
+		end
+	elseif state == "Patrol" then
+		if nearestDist <= 12.0 then
+			humanoid:MoveTo(hrp.Position)
+			setState("Greet", now)
+		elseif elapsed >= 4.5 then
+			setState("Idle", now)
+		end
+	end
+
+	local targetYaw = 0
+	local targetPitch = 0
+	if nearestHrp then
+		local localPos = upperTorso.CFrame:PointToObjectSpace(nearestHrp.Position)
+		targetYaw = math.clamp(math.atan2(-localPos.X, -localPos.Z), -math.rad(55), math.rad(55))
+		local horiz = math.max(0.1, math.sqrt(localPos.X * localPos.X + localPos.Z * localPos.Z))
+		targetPitch = math.clamp(math.atan2(localPos.Y - 0.6, horiz), -math.rad(25), math.rad(25))
+	end
+	local blend = math.clamp(dt * 8, 0, 1)
+	currentYaw += (targetYaw - currentYaw) * blend
+	currentPitch += (targetPitch - currentPitch) * blend
+
+	local breath = math.sin(now * 2.2)
+	setJointOffset("Neck", CFrame.Angles(currentPitch + breath * 0.03, currentYaw, 0))
+
+	if state == "Celebrate" then
+		local hop = math.abs(math.sin(elapsed * 8.0)) * 0.35
+		local slash = math.sin(elapsed * 10.5) * 0.95
+		setJointOffset("Root", CFrame.new(0, hop, 0))
+		setJointOffset("Waist", CFrame.Angles(0.1, math.sin(elapsed * 5.2) * 0.28, 0))
+		setJointOffset("RightShoulder", CFrame.Angles(1.55 + slash, -0.35 * slash, 0.55))
+		setJointOffset("RightElbow", CFrame.Angles(0.32, 0, 0))
+		setJointOffset("RightWrist", CFrame.Angles(-0.18, 0, 0))
+		setJointOffset("LeftShoulder", CFrame.Angles(0.65, 0, -0.32))
+		setJointOffset("LeftElbow", CFrame.Angles(0.45, 0, 0))
+		setJointOffset("LeftHip", CFrame.identity)
+		setJointOffset("RightHip", CFrame.identity)
+		setJointOffset("LeftKnee", CFrame.identity)
+		setJointOffset("RightKnee", CFrame.identity)
+	elseif state == "Greet" then
+		local salute = math.sin(now * 2.5) * 0.08
+		setJointOffset("Root", CFrame.new(0, breath * 0.03, 0))
+		setJointOffset("Waist", CFrame.Angles(0.05 + 0.03 * breath, -0.1, 0))
+		setJointOffset("LeftShoulder", CFrame.Angles(0.14, 0, -0.12))
+		setJointOffset("LeftElbow", CFrame.Angles(0.24, 0, 0))
+		setJointOffset("RightShoulder", CFrame.Angles(1.25 + salute, 0.2, 0.3))
+		setJointOffset("RightElbow", CFrame.Angles(0.68, 0, 0))
+		setJointOffset("RightWrist", CFrame.Angles(0.12, 0, 0))
+		setJointOffset("LeftHip", CFrame.identity)
+		setJointOffset("RightHip", CFrame.identity)
+		setJointOffset("LeftKnee", CFrame.identity)
+		setJointOffset("RightKnee", CFrame.identity)
+	elseif state == "Patrol" then
+		local stride = math.sin(now * 7.2)
+		local bob = math.abs(stride) * 0.08
+		setJointOffset("Root", CFrame.new(0, bob, 0))
+		setJointOffset("Waist", CFrame.Angles(-0.04, -stride * 0.1, 0))
+		setJointOffset("LeftHip", CFrame.Angles(stride * 0.55, 0, 0))
+		setJointOffset("LeftKnee", CFrame.Angles(-math.max(0, -math.cos(now * 7.2)) * 0.65, 0, 0))
+		setJointOffset("RightHip", CFrame.Angles(-stride * 0.55, 0, 0))
+		setJointOffset("RightKnee", CFrame.Angles(-math.max(0, math.cos(now * 7.2)) * 0.65, 0, 0))
+		setJointOffset("LeftShoulder", CFrame.Angles(-stride * 0.45, 0, -0.08))
+		setJointOffset("LeftElbow", CFrame.Angles(0.28, 0, 0))
+		setJointOffset("RightShoulder", CFrame.Angles(0.3 + stride * 0.18, 0, 0.24))
+		setJointOffset("RightElbow", CFrame.Angles(0.46, 0, 0))
+		setJointOffset("RightWrist", CFrame.identity)
+	else
+		setJointOffset("Root", CFrame.new(0, breath * 0.035, 0))
+		setJointOffset("Waist", CFrame.Angles(breath * 0.03, -0.08, 0))
+		setJointOffset("LeftShoulder", CFrame.Angles(0.08 + 0.04 * breath, 0, -0.14))
+		setJointOffset("LeftElbow", CFrame.Angles(0.22, 0, 0))
+		setJointOffset("RightShoulder", CFrame.Angles(0.38 + 0.05 * breath, 0, 0.22))
+		setJointOffset("RightElbow", CFrame.Angles(0.55, 0, 0))
+		setJointOffset("RightWrist", CFrame.identity)
+		setJointOffset("LeftHip", CFrame.identity)
+		setJointOffset("RightHip", CFrame.identity)
+		setJointOffset("LeftKnee", CFrame.identity)
+		setJointOffset("RightKnee", CFrame.identity)
+	end
+end)
+]]></ProtectedString>
+			</Properties>
+		</Item>
+	</Item>
+</roblox>

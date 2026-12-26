@@ -1,0 +1,90 @@
+{
+  "schema": "roblox-ddd-challenge/v1",
+  "gameName": "DDD Dopamine Surge",
+  "seed": 20261226,
+  "economy": {
+    "totalBps": 10000,
+    "baseOrbCoins": 10,
+    "tiers": [
+      {
+        "id": "Standard",
+        "weightBps": 7200,
+        "coinMult": 1,
+        "color": [
+          0,
+          229,
+          255
+        ]
+      },
+      {
+        "id": "Spark",
+        "weightBps": 2000,
+        "coinMult": 2,
+        "color": [
+          168,
+          85,
+          247
+        ]
+      },
+      {
+        "id": "Mega",
+        "weightBps": 650,
+        "coinMult": 5,
+        "color": [
+          255,
+          110,
+          199
+        ]
+      },
+      {
+        "id": "Jackpot",
+        "weightBps": 150,
+        "coinMult": 15,
+        "color": [
+          255,
+          208,
+          64
+        ]
+      }
+    ],
+    "pityHardCap": 12,
+    "pitySlopeBps": 250,
+    "maxCombo": 20,
+    "comboStepBonus": 0.25,
+    "feverMultiplier": 2,
+    "feverThresholdCombo": 10,
+    "feverDurationSec": 8,
+    "maxMultiplier": 16,
+    "comboWindowSec": 3.5,
+    "collectCooldownSec": 0.25,
+    "maxCoinsPerSecCeiling": 10000,
+    "rebirthBaseCost": 3000,
+    "rebirthGrowth": 1.85,
+    "rebirthBonusStep": 0.5,
+    "maxRebirthBonus": 5,
+    "avgCollectRatePerSec": 1.35,
+    "targetLoopMinSec": 15,
+    "targetLoopMaxSec": 180
+  },
+  "arena": {
+    "arenaRadius": 72,
+    "spireClearRadius": 13,
+    "orbCount": 24,
+    "orbRadius": 2,
+    "orbHoverHeight": 3.5,
+    "minSeparation": 4,
+    "maxChainStep": 26,
+    "jumpPadCount": 4,
+    "jumpPadRingRadius": 42,
+    "jumpPadClearRadius": 7,
+    "groundY": 0
+  },
+  "security": {
+    "serverAuthoritative": true,
+    "maxCollectDistanceStuds": 16,
+    "strictNoPlaceholders": true,
+    "requirePolicyGate": true,
+    "requireBindToClose": true,
+    "requiredFunnelSteps": 4
+  }
+}

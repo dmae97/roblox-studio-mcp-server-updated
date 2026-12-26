@@ -1,0 +1,227 @@
+{
+  "schema": "roblox-npc-certificate-bundle/v1",
+  "files": {
+    "rbxmx": "assets/npcs/nova-guide/NovaGuide.rbxmx",
+    "builder": "assets/npcs/nova-guide/BuildNovaGuide.luau",
+    "brain": "assets/npcs/nova-guide/NPCBrain.server.luau",
+    "certificate": "assets/npcs/nova-guide/npc-certificate.json"
+  },
+  "certificate": {
+    "kind": "npc_character",
+    "status": "CERTIFIED",
+    "verificationTier": "T0_DUAL_KERNEL_PROVED",
+    "digestSha256": "b782ef9a45f84008666bc6c0a0a28ed6e685bb0a6f505ea131cad19030950412",
+    "verificationConfig": {
+      "schema": "roblox-stylized-r15-npc-challenge/v1",
+      "robloxXmlVersion": "4",
+      "orthoTolerance": 1e-9,
+      "seamTolerance": 1e-9,
+      "groundTolerance": 0.000001,
+      "minAccessories": 38,
+      "minSwordLengthAtScale1": 4,
+      "minSwordFloorClearanceAtScale1": 0.15,
+      "requiredStates": [
+        "Idle",
+        "Patrol",
+        "Greet",
+        "Celebrate"
+      ],
+      "obligations": [
+        "O1_R15_TOPOLOGY_ACYCLIC",
+        "O2_SO3_AND_MOTOR6D_CLOSURE",
+        "O3_EXACT_GROUND_HIPHEIGHT_NONOVERLAP",
+        "O4_ACCESSORY_PHYSICS_SAFETY",
+        "O5_LUAU_BRAIN_SAFETY_AND_FSM",
+        "O6_RBXMX_XML_AND_REF_INTEGRITY",
+        "O7_DUAL_KERNEL_PARITY",
+        "O8_SWORD_GRIP_AND_CLEARANCE"
+      ]
+    },
+    "obligations": [
+      {
+        "id": "O1_R15_TOPOLOGY_ACYCLIC",
+        "status": "PASS",
+        "metric": {
+          "partCount": 16,
+          "jointCount": 15,
+          "treeOk": true
+        },
+        "threshold": {
+          "partCount": 16,
+          "jointCount": 15
+        },
+        "detail": "16 canonical R15 parts and 15 Motor6D joints form a single-root acyclic tree.",
+        "counterexample": null
+      },
+      {
+        "id": "O2_SO3_AND_MOTOR6D_CLOSURE",
+        "status": "PASS",
+        "metric": {
+          "maxOrtho": 1.810002586370656e-12,
+          "maxSeamPos": 8.881784197001252e-16,
+          "maxSeamRot": 0
+        },
+        "threshold": {
+          "ortho": 1e-9,
+          "seam": 1e-9
+        },
+        "detail": "All part/joint/accessory transforms lie in SO(3) with exact Motor6D closure.",
+        "counterexample": null
+      },
+      {
+        "id": "O3_EXACT_GROUND_HIPHEIGHT_NONOVERLAP",
+        "status": "PASS",
+        "metric": {
+          "footGroundErr": 0,
+          "hipErr": 0,
+          "maxLegOverlap": 0,
+          "bootUnderflow": 0
+        },
+        "threshold": 0.000001,
+        "detail": "Feet flush with groundY, exact HipHeight, zero leg overlap, boot soles non-protruding.",
+        "counterexample": null
+      },
+      {
+        "id": "O4_ACCESSORY_PHYSICS_SAFETY",
+        "status": "PASS",
+        "metric": {
+          "accessoryCount": 42,
+          "badCount": 0
+        },
+        "threshold": {
+          "minAccessories": 38,
+          "badCount": 0
+        },
+        "detail": "42 sculpted accessories are welded, Massless=true, CanCollide=false, Anchored=false.",
+        "counterexample": null
+      },
+      {
+        "id": "O5_LUAU_BRAIN_SAFETY_AND_FSM",
+        "status": "PASS",
+        "metric": {
+          "brainErrors": 0,
+          "brainWarnings": 0,
+          "builderErrors": 0,
+          "builderWarnings": 0,
+          "ambiguousSyntaxCount": 0,
+          "missingStates": []
+        },
+        "threshold": {
+          "errors": 0,
+          "warnings": 0,
+          "ambiguousSyntaxCount": 0
+        },
+        "detail": "Brain & builder pass --!strict static checks, zero ambiguous-( syntax, all 4 FSM states present.",
+        "counterexample": null
+      },
+      {
+        "id": "O6_RBXMX_XML_AND_REF_INTEGRITY",
+        "status": "PASS",
+        "metric": {
+          "xmlBytes": 109850,
+          "xmlSha256": "0c77a2e4e1baa94fd386c1115ba1e87570434014fedf371e83fa988565f1821a"
+        },
+        "threshold": null,
+        "detail": "Standalone .rbxmx root and core Model/Humanoid XML framing valid.",
+        "counterexample": null
+      },
+      {
+        "id": "O7_DUAL_KERNEL_PARITY",
+        "status": "PASS",
+        "metric": {
+          "r15PartCount": 16,
+          "motor6dCount": 15,
+          "accessoryCount": 42,
+          "maxOrthoErr": 1.810002586370656e-12,
+          "maxSeamPosErr": 8.881784197001252e-16,
+          "maxSeamRotErr": 0,
+          "maxFkErr": 4.440892098500626e-16,
+          "minFootBottomY": 0,
+          "minBootSoleBottomY": 0,
+          "hipHeightErr": 0,
+          "maxLegOverlap": 0,
+          "rbxmxPartCount": 16,
+          "rbxmxAccessoryCount": 42,
+          "rbxmxMotorCount": 15,
+          "rbxmxWeldCount": 42,
+          "rbxmxTrailCount": 1,
+          "rbxmxRefCount": 128,
+          "swordPartCount": 10,
+          "swordLength": 4.940000000000135,
+          "minSwordClearanceY": 1.715183151962,
+          "swordSelfCollisionCount": 0,
+          "brainXmlHashMatch": true
+        },
+        "threshold": null,
+        "detail": "Independent zero-require verifier agreed on all 8 NPC, sword, and .rbxmx invariants.",
+        "counterexample": null
+      },
+      {
+        "id": "O8_SWORD_GRIP_AND_CLEARANCE",
+        "status": "PASS",
+        "metric": {
+          "swordPartCount": 10,
+          "swordLength": 4.939999999607905,
+          "minSwordClearanceY": 1.715183151962,
+          "collisionCount": 0,
+          "hasTrailAtts": true
+        },
+        "threshold": {
+          "minSwordPartCount": 10,
+          "minSwordLength": 4,
+          "minSwordClearance": 0.15,
+          "collisionCount": 0
+        },
+        "detail": "SE(3) sword meets length, floor clearance, Trail attachment, and OBB SAT non-intersection invariants.",
+        "counterexample": null
+      }
+    ],
+    "independentCheck": {
+      "ok": true,
+      "checker": "independent_npc_v1",
+      "metrics": {
+        "r15PartCount": 16,
+        "motor6dCount": 15,
+        "accessoryCount": 42,
+        "maxOrthoErr": 1.810002586370656e-12,
+        "maxSeamPosErr": 8.881784197001252e-16,
+        "maxSeamRotErr": 0,
+        "maxFkErr": 4.440892098500626e-16,
+        "minFootBottomY": 0,
+        "minBootSoleBottomY": 0,
+        "hipHeightErr": 0,
+        "maxLegOverlap": 0,
+        "rbxmxPartCount": 16,
+        "rbxmxAccessoryCount": 42,
+        "rbxmxMotorCount": 15,
+        "rbxmxWeldCount": 42,
+        "rbxmxTrailCount": 1,
+        "rbxmxRefCount": 128,
+        "swordPartCount": 10,
+        "swordLength": 4.940000000000135,
+        "minSwordClearanceY": 1.715183151962,
+        "swordSelfCollisionCount": 0,
+        "brainXmlHashMatch": true
+      },
+      "failures": []
+    },
+    "artifactDigest": {
+      "name": "NovaGuide",
+      "style": "cyber_guide",
+      "scale": 1,
+      "hipHeight": 2.5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "partCount": 16,
+      "jointCount": 15,
+      "accessoryCount": 42,
+      "swordPartCount": 10,
+      "brainSha256": "2e43151f3af9af2f1147cd5af963dbafa3b8b5557b614f47e44ddf28ab95da3c",
+      "builderSha256": "d464631895cdbd5b010289ae9347db25d6635b2c9a468d78957ab581828c8278",
+      "rbxmxSha256": "0c77a2e4e1baa94fd386c1115ba1e87570434014fedf371e83fa988565f1821a"
+    }
+  }
+}

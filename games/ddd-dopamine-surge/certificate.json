@@ -1,0 +1,767 @@
+{
+  "schema": "roblox-ddd-certificate-bundle/v1",
+  "gameName": "DDD Dopamine Surge",
+  "mathCertificate": {
+    "ok": true,
+    "schema": "roblox-mcp-cert/v1",
+    "kind": "dopamine_math",
+    "status": "CERTIFIED",
+    "verificationTier": "T0_DUAL_KERNEL_PROVED",
+    "obligations": [
+      {
+        "id": "DDD_SIMPLEX_EXACT_BPS",
+        "status": "PASS",
+        "metric": {
+          "sumBps": "10000",
+          "totalBps": "10000"
+        },
+        "threshold": "sum(weightBps) == 10000 exact BigInt",
+        "detail": "All reward tier weights are positive integers summing exactly to 10000 basis points.",
+        "counterexample": null
+      },
+      {
+        "id": "DDD_MARKOV_PITY_CONVERGENCE",
+        "status": "PASS",
+        "metric": {
+          "expectedJackpotPulls": 7.622995224498518,
+          "expectedPullsExact": "19057488061246295732759/2500000000000000000000",
+          "droughtProbAtCap": 0
+        },
+        "threshold": "1 <= E[T] <= 12, droughtProbAtCap == 0",
+        "detail": "Exact BigInt rational absorbing Markov hitting time converges strictly within pityHardCap.",
+        "counterexample": null
+      },
+      {
+        "id": "DDD_ECONOMY_LYAPUNOV_BOUND",
+        "status": "PASS",
+        "metric": {
+          "maxCoinsPerSec": 9600,
+          "expectedFirstRebirthSec": 27.415458
+        },
+        "threshold": {
+          "ceiling": 10000,
+          "loopBandSec": [
+            15,
+            180
+          ]
+        },
+        "detail": "Maximum coin rate stays under ceiling and expected first-rebirth loop stays inside target pacing band.",
+        "counterexample": null
+      },
+      {
+        "id": "DDD_ARENA_SPHERE_PACKING",
+        "status": "PASS",
+        "metric": {
+          "minPairDist": 17.105294,
+          "minCenterDist": 8
+        },
+        "threshold": ">= 8 studs",
+        "detail": "All energy orbs satisfy exact non-overlap, ring bounds, ground clearance, and jump-pad exclusion.",
+        "counterexample": null
+      },
+      {
+        "id": "DDD_ARENA_COMBO_REACHABILITY",
+        "status": "PASS",
+        "metric": {
+          "mstMaxEdge": 23.52498,
+          "connectedCount": 24
+        },
+        "threshold": "maxEdge <= 26 studs, full component",
+        "detail": "Prim MST proves every orb is reachable within maxChainStep to keep combos alive.",
+        "counterexample": null
+      },
+      {
+        "id": "DDD_DUAL_KERNEL_PARITY",
+        "status": "PASS",
+        "metric": {
+          "primaryCoreOk": true,
+          "secondaryOk": true,
+          "bellmanExpectedPulls": 7.622995224498518
+        },
+        "threshold": "primary == secondary (zero-import Bellman/BFS)",
+        "detail": "Zero-shared-import backward Bellman Markov & BFS arena checker agrees with primary exact BigInt & MST kernel.",
+        "counterexample": null
+      }
+    ],
+    "failedCount": 0,
+    "passedCount": 6,
+    "axioms": [
+      "kernel:exact_bigint_simplex",
+      "kernel:markov_pity_hitting_time",
+      "kernel:lyapunov_economy_bounds",
+      "kernel:sphere_packing_mst",
+      "secondary_kernel:independent_dopamine_v1"
+    ],
+    "assumptions": [
+      {
+        "id": "kernel:exact_bigint_simplex",
+        "tier": "primary_kernel",
+        "scope": "mathematical_check",
+        "description": "Primary deterministic kernel obligation check."
+      },
+      {
+        "id": "kernel:markov_pity_hitting_time",
+        "tier": "primary_kernel",
+        "scope": "mathematical_check",
+        "description": "Primary deterministic kernel obligation check."
+      },
+      {
+        "id": "kernel:lyapunov_economy_bounds",
+        "tier": "primary_kernel",
+        "scope": "mathematical_check",
+        "description": "Primary deterministic kernel obligation check."
+      },
+      {
+        "id": "kernel:sphere_packing_mst",
+        "tier": "primary_kernel",
+        "scope": "mathematical_check",
+        "description": "Primary deterministic kernel obligation check."
+      },
+      {
+        "id": "secondary_kernel:independent_dopamine_v1",
+        "tier": "independent_kernel",
+        "scope": "cross_check",
+        "description": "Zero-shared-import secondary checker agreed with primary kernel."
+      }
+    ],
+    "gameName": "DDD Dopamine Surge",
+    "seed": 20261226,
+    "verificationConfig": {
+      "dualKernel": true
+    },
+    "markovSummary": {
+      "expectedPullsExact": "19057488061246295732759/2500000000000000000000",
+      "expectedJackpotPulls": 7.622995224498518,
+      "stdDevPulls": 3.1701403083642576,
+      "droughtProbAtCap": 0,
+      "flatExpectedPulls": 66.66666666666667,
+      "flatDroughtAfterCap": 0.834131968340877,
+      "flatDroughtAfter30": 0.6354580927313491
+    },
+    "economySummary": {
+      "ok": true,
+      "maxSinglePullCoins": 2400,
+      "maxCoinsPerSec": 9600,
+      "expectedTierMult": 3.242291,
+      "expectedCoinsPerSec": 109.427316,
+      "expectedFirstRebirthSec": 27.415458,
+      "withinCeiling": true,
+      "withinLoopBand": true
+    },
+    "arenaSummary": {
+      "orbCount": 24,
+      "minPairDist": 17.105294,
+      "mstMaxEdge": 23.52498,
+      "connectedCount": 24
+    },
+    "digestSha256": "d5a353c206e5871073309d52d244f775456b8e6017ea76c803787f042206345e"
+  },
+  "fullCertificate": {
+    "ok": true,
+    "schema": "roblox-mcp-cert/v1",
+    "kind": "dopamine_game",
+    "status": "CERTIFIED",
+    "verificationTier": "T1_STATIC_CHECKED",
+    "obligations": [
+      {
+        "id": "DDD_SIMPLEX_EXACT_BPS",
+        "status": "PASS",
+        "metric": {
+          "sumBps": "10000",
+          "totalBps": "10000"
+        },
+        "threshold": "sum(weightBps) == 10000 exact BigInt",
+        "detail": "All reward tier weights are positive integers summing exactly to 10000 basis points.",
+        "counterexample": null
+      },
+      {
+        "id": "DDD_MARKOV_PITY_CONVERGENCE",
+        "status": "PASS",
+        "metric": {
+          "expectedJackpotPulls": 7.622995224498518,
+          "expectedPullsExact": "19057488061246295732759/2500000000000000000000",
+          "droughtProbAtCap": 0
+        },
+        "threshold": "1 <= E[T] <= 12, droughtProbAtCap == 0",
+        "detail": "Exact BigInt rational absorbing Markov hitting time converges strictly within pityHardCap.",
+        "counterexample": null
+      },
+      {
+        "id": "DDD_ECONOMY_LYAPUNOV_BOUND",
+        "status": "PASS",
+        "metric": {
+          "maxCoinsPerSec": 9600,
+          "expectedFirstRebirthSec": 27.415458
+        },
+        "threshold": {
+          "ceiling": 10000,
+          "loopBandSec": [
+            15,
+            180
+          ]
+        },
+        "detail": "Maximum coin rate stays under ceiling and expected first-rebirth loop stays inside target pacing band.",
+        "counterexample": null
+      },
+      {
+        "id": "DDD_ARENA_SPHERE_PACKING",
+        "status": "PASS",
+        "metric": {
+          "minPairDist": 17.105294,
+          "minCenterDist": 8
+        },
+        "threshold": ">= 8 studs",
+        "detail": "All energy orbs satisfy exact non-overlap, ring bounds, ground clearance, and jump-pad exclusion.",
+        "counterexample": null
+      },
+      {
+        "id": "DDD_ARENA_COMBO_REACHABILITY",
+        "status": "PASS",
+        "metric": {
+          "mstMaxEdge": 23.52498,
+          "connectedCount": 24
+        },
+        "threshold": "maxEdge <= 26 studs, full component",
+        "detail": "Prim MST proves every orb is reachable within maxChainStep to keep combos alive.",
+        "counterexample": null
+      },
+      {
+        "id": "DDD_CHALLENGE_SOLUTION_FIDELITY",
+        "status": "PASS",
+        "metric": 0,
+        "threshold": 0,
+        "detail": "Generated Luau Solution scripts embed exact Challenge specification constants and orb count.",
+        "counterexample": null
+      },
+      {
+        "id": "DDD_LUAU_SCRIPTS_CERTIFIED",
+        "status": "PASS",
+        "metric": {
+          "scriptCount": 4,
+          "dirtyCount": 0
+        },
+        "threshold": "4 scripts, 0 failures",
+        "detail": "All 4 DDD Luau scripts pass strict static, security, deprecation, and placeholder certification.",
+        "counterexample": null
+      },
+      {
+        "id": "DDD_RELEASE_GATE_CERTIFIED",
+        "status": "PASS",
+        "metric": {
+          "failedCount": 0,
+          "status": "CERTIFIED"
+        },
+        "threshold": "CERTIFIED (0 failed)",
+        "detail": "Full 10-obligation dual-kernel production release audit passes.",
+        "counterexample": null
+      },
+      {
+        "id": "DDD_DUAL_KERNEL_PARITY",
+        "status": "PASS",
+        "metric": {
+          "primaryCoreOk": true,
+          "secondaryOk": true
+        },
+        "threshold": "primary == secondary",
+        "detail": "Independent zero-shared-import dopamine verifier agrees with primary math, arena, and Luau fidelity checks.",
+        "counterexample": null
+      }
+    ],
+    "failedCount": 0,
+    "passedCount": 9,
+    "axioms": [
+      "kernel:exact_bigint_simplex",
+      "kernel:markov_pity_hitting_time",
+      "kernel:lyapunov_economy_bounds",
+      "kernel:sphere_packing_mst",
+      "kernel:luau_lexer_v3",
+      "kernel:luau_block_cfg_v3",
+      "runtime_assumption:roblox_luau_engine_semantics",
+      "secondary_kernel:independent_luau_balance_v1",
+      "kernel:release_gate_v1",
+      "runtime_assumption:creator_hub_maturity_and_hardware_qa",
+      "secondary_kernel:independent_release_v1",
+      "secondary_kernel:independent_dopamine_v1"
+    ],
+    "assumptions": [
+      {
+        "id": "kernel:exact_bigint_simplex",
+        "tier": "primary_kernel",
+        "scope": "mathematical_check",
+        "description": "Primary deterministic kernel obligation check."
+      },
+      {
+        "id": "kernel:markov_pity_hitting_time",
+        "tier": "primary_kernel",
+        "scope": "mathematical_check",
+        "description": "Primary deterministic kernel obligation check."
+      },
+      {
+        "id": "kernel:lyapunov_economy_bounds",
+        "tier": "primary_kernel",
+        "scope": "mathematical_check",
+        "description": "Primary deterministic kernel obligation check."
+      },
+      {
+        "id": "kernel:sphere_packing_mst",
+        "tier": "primary_kernel",
+        "scope": "mathematical_check",
+        "description": "Primary deterministic kernel obligation check."
+      },
+      {
+        "id": "kernel:luau_lexer_v3",
+        "tier": "primary_kernel",
+        "scope": "mathematical_check",
+        "description": "Primary deterministic kernel obligation check."
+      },
+      {
+        "id": "kernel:luau_block_cfg_v3",
+        "tier": "primary_kernel",
+        "scope": "mathematical_check",
+        "description": "Primary deterministic kernel obligation check."
+      },
+      {
+        "id": "runtime_assumption:roblox_luau_engine_semantics",
+        "tier": "external_megatheorem",
+        "scope": "roblox_runtime",
+        "description": "Assumes live Roblox Luau engine semantics match static model."
+      },
+      {
+        "id": "secondary_kernel:independent_luau_balance_v1",
+        "tier": "independent_kernel",
+        "scope": "cross_check",
+        "description": "Zero-shared-import secondary checker agreed with primary kernel."
+      },
+      {
+        "id": "kernel:release_gate_v1",
+        "tier": "primary_kernel",
+        "scope": "mathematical_check",
+        "description": "Primary deterministic kernel obligation check."
+      },
+      {
+        "id": "runtime_assumption:creator_hub_maturity_and_hardware_qa",
+        "tier": "external_megatheorem",
+        "scope": "roblox_runtime",
+        "description": "Assumes live Roblox Luau engine semantics match static model."
+      },
+      {
+        "id": "secondary_kernel:independent_release_v1",
+        "tier": "independent_kernel",
+        "scope": "cross_check",
+        "description": "Zero-shared-import secondary checker agreed with primary kernel."
+      },
+      {
+        "id": "secondary_kernel:independent_dopamine_v1",
+        "tier": "independent_kernel",
+        "scope": "cross_check",
+        "description": "Zero-shared-import secondary checker agreed with primary kernel."
+      }
+    ],
+    "gameName": "DDD Dopamine Surge",
+    "seed": 20261226,
+    "verificationConfig": {
+      "strictNoPlaceholders": true,
+      "dualKernel": true,
+      "includeReleaseAudit": true
+    },
+    "challengeSha256": "e234180eeb8c44484231b07f137fac5894d8848472e80727be30b8b56a4906cb",
+    "scriptDigests": {
+      "src/shared/DomainKernel.luau": "b2b338f6b3bc77c67dc6f883440c70a6d211d9e6f22f0f94b1b2f8d530ea9c30",
+      "src/shared/ArenaLayout.luau": "b6788138276c5159335e25798f787bd7837e53f6c718ff40f3abdd7f627b384b",
+      "src/server/DopamineGame.server.luau": "1e4409188ef863fd4db9d636c13d5704167312e4342c721e67e17192608e537b",
+      "src/client/DopamineJuice.client.luau": "97794c6baaa478ea4cba393ff692eba22bd2bd220c6fcb4dee8b524977f8e437"
+    },
+    "markovSummary": {
+      "expectedPullsExact": "19057488061246295732759/2500000000000000000000",
+      "expectedJackpotPulls": 7.622995224498518,
+      "stdDevPulls": 3.1701403083642576,
+      "droughtProbAtCap": 0,
+      "flatExpectedPulls": 66.66666666666667,
+      "flatDroughtAfterCap": 0.834131968340877,
+      "flatDroughtAfter30": 0.6354580927313491
+    },
+    "economySummary": {
+      "ok": true,
+      "maxSinglePullCoins": 2400,
+      "maxCoinsPerSec": 9600,
+      "expectedTierMult": 3.242291,
+      "expectedCoinsPerSec": 109.427316,
+      "expectedFirstRebirthSec": 27.415458,
+      "withinCeiling": true,
+      "withinLoopBand": true
+    },
+    "arenaSummary": {
+      "orbCount": 24,
+      "minPairDist": 17.105294,
+      "mstMaxEdge": 23.52498,
+      "connectedCount": 24
+    },
+    "releaseAuditDigest": "5554fb5669850c82e491b0407fc471b9116a10030b07ffe189085723f60889de",
+    "digestSha256": "c05cfa6fb1896b0ecd5ca7e757d8af790a906763728cb9d85e097603c2d540b2"
+  },
+  "arenaSnapshot": {
+    "arenaRadius": 72,
+    "spire": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "radius": 7.5,
+      "clearRadius": 13
+    },
+    "jumpPads": [
+      {
+        "id": 1,
+        "name": "JumpPad_1",
+        "x": 29.6985,
+        "y": 0.5,
+        "z": 29.6985,
+        "radius": 4.5,
+        "clearRadius": 7
+      },
+      {
+        "id": 2,
+        "name": "JumpPad_2",
+        "x": -29.6985,
+        "y": 0.5,
+        "z": 29.6985,
+        "radius": 4.5,
+        "clearRadius": 7
+      },
+      {
+        "id": 3,
+        "name": "JumpPad_3",
+        "x": -29.6985,
+        "y": 0.5,
+        "z": -29.6985,
+        "radius": 4.5,
+        "clearRadius": 7
+      },
+      {
+        "id": 4,
+        "name": "JumpPad_4",
+        "x": 29.6985,
+        "y": 0.5,
+        "z": -29.6985,
+        "radius": 4.5,
+        "clearRadius": 7
+      }
+    ],
+    "orbs": [
+      {
+        "id": 1,
+        "x": 19.7947,
+        "y": 3.5,
+        "z": -3.5626,
+        "radius": 2,
+        "visualTier": "Standard"
+      },
+      {
+        "id": 2,
+        "x": 36.2003,
+        "y": 3.8997,
+        "z": 13.5245,
+        "radius": 2,
+        "visualTier": "Standard"
+      },
+      {
+        "id": 3,
+        "x": 57.5581,
+        "y": 3.8145,
+        "z": 23.9041,
+        "radius": 2,
+        "visualTier": "Spark"
+      },
+      {
+        "id": 4,
+        "x": 11.5834,
+        "y": 3.2351,
+        "z": 18.1218,
+        "radius": 2,
+        "visualTier": "Standard"
+      },
+      {
+        "id": 5,
+        "x": 13.6769,
+        "y": 3.5731,
+        "z": 40.8324,
+        "radius": 2,
+        "visualTier": "Mega"
+      },
+      {
+        "id": 6,
+        "x": 52.7279,
+        "y": 3.3257,
+        "z": 44.9597,
+        "radius": 2,
+        "visualTier": "Spark"
+      },
+      {
+        "id": 7,
+        "x": -10.7128,
+        "y": 3.6326,
+        "z": 14.3172,
+        "radius": 2,
+        "visualTier": "Standard"
+      },
+      {
+        "id": 8,
+        "x": -8.8138,
+        "y": 3.4749,
+        "z": 41.5401,
+        "radius": 2,
+        "visualTier": "Standard"
+      },
+      {
+        "id": 9,
+        "x": 3.3823,
+        "y": 3.176,
+        "z": 60.9998,
+        "radius": 2,
+        "visualTier": "Spark"
+      },
+      {
+        "id": 10,
+        "x": -27.147,
+        "y": 3.9,
+        "z": -2.3404,
+        "radius": 2,
+        "visualTier": "Standard"
+      },
+      {
+        "id": 11,
+        "x": 56.1112,
+        "y": 3.5609,
+        "z": 5.0095,
+        "radius": 2,
+        "visualTier": "Mega"
+      },
+      {
+        "id": 12,
+        "x": -43.6613,
+        "y": 3.1005,
+        "z": 13.3683,
+        "radius": 2,
+        "visualTier": "Spark"
+      },
+      {
+        "id": 13,
+        "x": 31.948,
+        "y": 3.1229,
+        "z": -20.7523,
+        "radius": 2,
+        "visualTier": "Standard"
+      },
+      {
+        "id": 14,
+        "x": 64.2616,
+        "y": 3.2337,
+        "z": -16.3715,
+        "radius": 2,
+        "visualTier": "Standard"
+      },
+      {
+        "id": 15,
+        "x": 32.3281,
+        "y": 3.8665,
+        "z": 53.0364,
+        "radius": 2,
+        "visualTier": "Spark"
+      },
+      {
+        "id": 16,
+        "x": -61.045,
+        "y": 3.8961,
+        "z": -1.7511,
+        "radius": 2,
+        "visualTier": "Standard"
+      },
+      {
+        "id": 17,
+        "x": -25.786,
+        "y": 3.4012,
+        "z": 43.6685,
+        "radius": 2,
+        "visualTier": "Mega"
+      },
+      {
+        "id": 18,
+        "x": -63.4679,
+        "y": 3.4127,
+        "z": 20.1769,
+        "radius": 2,
+        "visualTier": "Spark"
+      },
+      {
+        "id": 19,
+        "x": 15.2266,
+        "y": 3.878,
+        "z": -32.6628,
+        "radius": 2,
+        "visualTier": "Standard"
+      },
+      {
+        "id": 20,
+        "x": -44.5161,
+        "y": 3.865,
+        "z": -13.5849,
+        "radius": 2,
+        "visualTier": "Standard"
+      },
+      {
+        "id": 21,
+        "x": -20.7768,
+        "y": 3.2861,
+        "z": -24.3194,
+        "radius": 2,
+        "visualTier": "Spark"
+      },
+      {
+        "id": 22,
+        "x": -1.0847,
+        "y": 3.1749,
+        "z": -24.2878,
+        "radius": 2,
+        "visualTier": "Standard"
+      },
+      {
+        "id": 23,
+        "x": -26.0504,
+        "y": 3.7141,
+        "z": -42.492,
+        "radius": 2,
+        "visualTier": "Mega"
+      },
+      {
+        "id": 24,
+        "x": -60.694,
+        "y": 3.8994,
+        "z": -30.6641,
+        "radius": 2,
+        "visualTier": "Spark"
+      }
+    ],
+    "minCenterDist": 8,
+    "minPairwiseDist": 17.105294,
+    "overlapCount": 0,
+    "mstMaxEdge": 23.52498,
+    "mstEdges": [
+      {
+        "from": 1,
+        "to": 13,
+        "dist": 21.0554
+      },
+      {
+        "from": 13,
+        "to": 19,
+        "dist": 20.5435
+      },
+      {
+        "from": 19,
+        "to": 22,
+        "dist": 18.3492
+      },
+      {
+        "from": 22,
+        "to": 21,
+        "dist": 19.6924
+      },
+      {
+        "from": 21,
+        "to": 23,
+        "dist": 18.9272
+      },
+      {
+        "from": 21,
+        "to": 10,
+        "dist": 22.8918
+      },
+      {
+        "from": 10,
+        "to": 20,
+        "dist": 20.6912
+      },
+      {
+        "from": 20,
+        "to": 16,
+        "dist": 20.3284
+      },
+      {
+        "from": 16,
+        "to": 18,
+        "dist": 22.0667
+      },
+      {
+        "from": 18,
+        "to": 12,
+        "dist": 20.9465
+      },
+      {
+        "from": 1,
+        "to": 4,
+        "dist": 23.1885
+      },
+      {
+        "from": 4,
+        "to": 7,
+        "dist": 22.622
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "dist": 22.8094
+      },
+      {
+        "from": 5,
+        "to": 15,
+        "dist": 22.2911
+      },
+      {
+        "from": 15,
+        "to": 6,
+        "dist": 21.9471
+      },
+      {
+        "from": 6,
+        "to": 3,
+        "dist": 21.6081
+      },
+      {
+        "from": 3,
+        "to": 11,
+        "dist": 18.9516
+      },
+      {
+        "from": 11,
+        "to": 2,
+        "dist": 21.6579
+      },
+      {
+        "from": 5,
+        "to": 8,
+        "dist": 22.502
+      },
+      {
+        "from": 8,
+        "to": 17,
+        "dist": 17.1053
+      },
+      {
+        "from": 5,
+        "to": 9,
+        "dist": 22.6464
+      },
+      {
+        "from": 11,
+        "to": 14,
+        "dist": 22.8841
+      },
+      {
+        "from": 20,
+        "to": 24,
+        "dist": 23.525
+      }
+    ],
+    "connectedCount": 24,
+    "reachableWithinStep": true
+  }
+}

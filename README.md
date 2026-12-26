@@ -17,15 +17,67 @@
 
 <br>
 
+<img src="docs/images/npc-sword-showcase.png" alt="Certified Sword-Wielding R15 Hero NPCs rendered in Blender 5.3.1 Cycles" width="100%">
+
+<sub>실제 <code>lib/npc-character-engine.js</code>가 생성한 검 장착 R15 NPC 3종(<b>NovaGuide</b> · <b>LyraGuardian</b> · <b>SolisKnight</b>)을 Blender 5.3.1 Cycles로 1:1 렌더링한 쇼케이스입니다. R15 본체 16파트 + <code>Motor6D</code> 15개 + <code>Massless</code> 외형/검 파츠 42개(총 58파트) + <code>WedgePart</code> 칼날 끝 + <code>BladeSlashTrail</code> + 4상태 FSM이 <code>T0_DUAL_KERNEL_PROVED</code>(8/8 의무 · <code>HipHeight</code> 오차 <code>0</code> · 다리 겹침 <code>0</code> · 3D OBB SAT 검 자가충돌 <code>0</code>)로 인증되었습니다.</sub>
+
+<br>
+
 <img src="docs/images/roblox-asset-showcase.png" alt="Roblox Studio MCP 3D Asset Showcase rendered in Blender 5.3.1 Cycles" width="100%">
 
 <sub>실제 <code>asset_build_blueprint</code> (<code>lib/asset-engine.js</code>)가 생성한 7종 에셋(WatchTower · CyberPortal · LootChest · ArcaneStaff · HeroSword · CampFire · PulseBlaster)을 Blender 5.3.1 Cycles로 렌더링한 쇼케이스입니다.</sub>
 
 <br>
 
-[2가지 사용 모드](#2가지-사용-모드-헤드리스-기본-vs-선택형-gui) · [30초 빠른 시작](#30초-빠른-시작) · [Desktop GUI & 에셋 스튜디오](#선택형-desktop-gui--3d-에셋-스튜디오) · [연결 & Refresh 가이드](#연결--refresh-재연결-가이드) · [Blender 3D 파이프라인](#blender-3d-에셋-파이프라인-rust-blender-mcp) · [도구 54개](#도구-카탈로그-54개)
+[1클릭 한방 설치](#초보자-1클릭-한방-설치--스튜디오-플러그인-자동-연결) · [검 장착 NPC 쇼케이스](#검-장착-히어로-npc-novaguide--3종-스타일) · [2가지 사용 모드](#2가지-사용-모드-헤드리스-기본-vs-선택형-gui) · [30초 빠른 시작](#30초-빠른-시작) · [Desktop GUI & 에셋 스튜디오](#선택형-desktop-gui--3d-에셋-스튜디오) · [연결 & Refresh 가이드](#연결--refresh-재연결-가이드) · [Blender 3D 파이프라인](#blender-3d-에셋-파이프라인-rust-blender-mcp) · [도구 54개](#도구-카탈로그-54개)
 
 </div>
+
+---
+
+## 초보자 1클릭 한방 설치 & 스튜디오 플러그인 자동 연결
+
+**복잡한 JSON 편집이나 수동 플러그인 복사 없이 한 번만 실행하면 자동 설치·배포·연결됩니다.**
+
+| 환경 | 한방 실행 방법 | 자동 수행 내용 |
+| --- | --- | --- |
+| **macOS Finder** | [`Start_Roblox_MCP.command`](./Start_Roblox_MCP.command) 더블 클릭 | 플러그인 안전 배포 → 에이전트 MCP 자동 등록 → Studio 자동 실행 및 연결 확인 |
+| **Windows 탐색기** | [`Start_Roblox_MCP.bat`](./Start_Roblox_MCP.bat) 더블 클릭 | 플러그인 안전 배포 → 에이전트 MCP 자동 등록 → Studio 자동 실행 및 연결 확인 |
+| **터미널 (공통)** | `node scripts/easy-start.js` | 동일 6단계 자동 온보딩(옵션: `--no-open-studio`, `--dry-run`, `--lang en`) |
+
+1. **안전한 플러그인 자동 배포**: `~/Documents/Roblox/Plugins/RobloxStudioMCP.lua`에 모호한 구문(`;`) 분리와 Studio `0.751.0` 루프백 호환(`http://localhost:38890`)을 적용한 뒤 자동 설치·검증합니다.
+2. **에이전트 클라이언트 자동 등록**: 감지된 AI 클라이언트(Claude Code/Desktop, Codex, Gemini, Antigravity, OMK, Pi 등) 사용자 설정에 [`scripts/mcp-auto-entry.js`](./scripts/mcp-auto-entry.js)(`studio_autoconnect` 포함 60개 도구)를 자동 등록합니다.
+3. **무클릭 스튜디오 실행 & 연결**: StartPage에서는 로컬 플러그인이 로드되지 않는 문제를 피하기 위해 인증된 `.rbxlx` 부트스트랩 플레이스를 열어 `CONNECTED_VERIFIED` 상태까지 자동 연결합니다. 자세한 안내는 [`BEGINNER_QUICKSTART.md`](./BEGINNER_QUICKSTART.md)를 참고하세요.
+
+---
+
+## 검 장착 히어로 NPC (`NovaGuide` · 3종 스타일)
+
+외부 메쉬 업로드(`rbxassetid://`) 없이도 Studio Edit/Play 모드에서 즉시 보이는 **SE(3) 에너지 검 장착 R15 NPC**입니다.
+
+```bash
+# 1) 단독 .rbxmx 번들 생성 + 이중 커널 8/8 인증 (assets/npcs/nova-guide/)
+node scripts/build-npc-character.js
+
+# 2) 연결된 Roblox Studio에 즉시 스폰 + 카메라 Focus/CFrame 정면 포커싱 + 뷰포트 가시성 검증
+node scripts/build-npc-character.js --sync-studio
+
+# 3) 스타일/이름/스케일 선택 (cyber_guide | arcane_guardian | solar_knight)
+node scripts/build-npc-character.js --style arcane_guardian --name LyraGuardian --sync-studio
+node scripts/build-npc-character.js --style solar_knight --name SolisKnight --sync-studio
+
+# 4) 정량 벤치마크 (N=100, 기준 R15 대비 접지·다리 겹침·검 자가충돌 비교)
+node scripts/build-npc-character.js --benchmark
+```
+
+| 항목 | 기존 기본 `r15` 리그 | 신규 검 장착 R15 NPC (`NovaGuide`) |
+| --- | --- | --- |
+| **파트 구성** | 회색 박스 16개 | R15 본체 16 + `Massless` 갑옷·망토·바이저·헤드폰·검 42 = **총 58파트** |
+| **접지 `HipHeight` 오차 (`N=100`)** | 평균 `0.45606` studs 침하 | 평균 **`0` studs** (정확한 `HipHeight: 2.5 * scale`) |
+| **다리 수직 겹침 (`N=100`)** | 최대 `1.316206` studs | 최대 **`1e-9` studs** |
+| **장착 무기 / 충돌 검증** | 없음 | 10파트 SE(3) 에너지 검 + `WedgePart` 끝 + `BladeSlashTrail` (3D OBB SAT 자가충돌 **`0`**) |
+| **행동 FSM & 상호작용** | 없음 | `Idle` 가드 · `Patrol` 순찰 · `Greet` 검 경례 · `Celebrate` 대각선 베기 + E 키 6초 가속 버프 |
+| **배포 형식** | 메모리 블루프린트만 | 드래그앤드롭 [`assets/npcs/nova-guide/NovaGuide.rbxmx`](./assets/npcs/nova-guide/NovaGuide.rbxmx) + `--!strict` 빌더 + 인증서 |
 
 ---
 

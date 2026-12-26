@@ -1,0 +1,39 @@
+{
+  "schema": "roblox-release-manifest/v1",
+  "metadata": {
+    "name": "DDD Dopamine Surge",
+    "description": "Certificate-first dopamine-driven Roblox arcade arena with bounded Markov pity and verified spatial layout.",
+    "genre": "Arcade",
+    "maturityQuestionnaireCompleted": false
+  },
+  "streamingEnabled": true,
+  "lootTables": [
+    {
+      "name": "SurgeOrbRewardTable",
+      "entries": [
+        {
+          "item": "Standard",
+          "percent": 72
+        },
+        {
+          "item": "Spark",
+          "percent": 20
+        },
+        {
+          "item": "Mega",
+          "percent": 6.5
+        },
+        {
+          "item": "Jackpot",
+          "percent": 1.5
+        }
+      ]
+    }
+  ],
+  "worldStats": {
+    "partCount": 68,
+    "triangleCount": 800,
+    "textureCount": 4,
+    "extentStuds": 144
+  }
+}
