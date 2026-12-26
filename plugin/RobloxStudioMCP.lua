@@ -11,6 +11,7 @@ local LogService = game:GetService("LogService")
 local RunService = game:GetService("RunService")
 local InsertService = game:GetService("InsertService")
 local Lighting = game:GetService("Lighting")
+local AnimationClipProvider = game:GetService("AnimationClipProvider")
 local KeyframeSequenceProvider = game:GetService("KeyframeSequenceProvider")
 local PhysicsService = game:GetService("PhysicsService")
 
@@ -125,16 +126,32 @@ portBox.Text = tostring(plugin:GetSetting("McpBridgePort") or DEFAULT_PORT)
 portBox.ClearTextOnFocus = false
 portBox.Parent = portRow
 
+local actionRow = Instance.new("Frame")
+actionRow.LayoutOrder = 3
+actionRow.Size = UDim2.new(1, 0, 0, 32)
+actionRow.BackgroundTransparency = 1
+actionRow.Parent = rootFrame
+
 local actionButton = Instance.new("TextButton")
-actionButton.LayoutOrder = 3
-actionButton.Size = UDim2.new(1, 0, 0, 32)
+actionButton.Size = UDim2.new(0.65, -3, 1, 0)
 actionButton.BackgroundColor3 = Color3.fromRGB(46, 160, 67)
 actionButton.BorderSizePixel = 0
 actionButton.Font = Enum.Font.GothamBold
-actionButton.TextSize = 13
+actionButton.TextSize = 12
 actionButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-actionButton.Text = "Connect to MCP Bridge"
-actionButton.Parent = rootFrame
+actionButton.Text = "Connect"
+actionButton.Parent = actionRow
+
+local refreshConnBtn = Instance.new("TextButton")
+refreshConnBtn.Position = UDim2.new(0.65, 3, 0, 0)
+refreshConnBtn.Size = UDim2.new(0.35, -3, 1, 0)
+refreshConnBtn.BackgroundColor3 = Color3.fromRGB(0, 132, 214)
+refreshConnBtn.BorderSizePixel = 0
+refreshConnBtn.Font = Enum.Font.GothamBold
+refreshConnBtn.TextSize = 12
+refreshConnBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+refreshConnBtn.Text = "Refresh"
+refreshConnBtn.Parent = actionRow
 
 local logLabel = Instance.new("TextLabel")
 logLabel.LayoutOrder = 4
@@ -149,8 +166,16 @@ logLabel.TextColor3 = Color3.fromRGB(160, 175, 195)
 logLabel.Text = "100% Free Local Bridge. Enable Allow HTTP Requests if prompted."
 logLabel.Parent = rootFrame
 
--- Built-in AI Prompt Window (DockWidgetPluginGui)
+-- Built-in AI Prompt & Asset Studio Window (Roblox-Studio-Native DockWidgetPluginGui)
 local AGENT_CYCLE = { "auto", "claude", "agy", "cursor", "codex", "gemini", "opencode", "omk", "pi", "mcp-inbox" }
+local ASSET_PRESETS_CYCLE = {
+	"sword", "axe", "staff", "sci_fi_blaster",
+	"tree", "rock_cluster", "house", "tower", "portal", "campfire",
+	"chest", "street_lamp", "crate_barrel",
+	"vehicle_chassis", "obby_stage", "collectible_coin",
+}
+local ASSET_STYLES_CYCLE = { "stylized", "realistic", "scifi", "fantasy", "lowpoly" }
+
 local savedAgent = tostring(plugin:GetSetting("McpPromptAgent") or "auto")
 local agentCycleIdx = 1
 for idx, id in ipairs(AGENT_CYCLE) do
@@ -160,27 +185,60 @@ for idx, id in ipairs(AGENT_CYCLE) do
 	end
 end
 
+local assetPresetIdx = 1
+local assetStyleIdx = 1
 local includePromptContext = true
 local activePromptJobId: string? = nil
 local promptToken = 0
+local activeStudioTab = "Prompt"
+
+-- Native Roblox Studio theme helper synced with settings().Studio.ThemeChanged
+local themeBindings: { () -> () } = {}
+local function themeColor(guide: Enum.StudioStyleGuideColor, fallback: Color3): Color3
+	local ok, col = pcall(function()
+		return settings().Studio.Theme:GetColor(guide)
+	end)
+	if ok and typeof(col) == "Color3" then
+		return col
+	end
+	return fallback
+end
+
+local function bindTheme(fn: () -> ())
+	table.insert(themeBindings, fn)
+	fn()
+end
+
+local function applyAllThemeBindings()
+	for _, fn in ipairs(themeBindings) do
+		pcall(fn)
+	end
+end
+
+local themeChangedConn: RBXScriptConnection? = nil
+pcall(function()
+	themeChangedConn = settings().Studio.ThemeChanged:Connect(applyAllThemeBindings)
+end)
 
 local promptWidgetInfo = DockWidgetPluginGuiInfo.new(
-	Enum.InitialDockState.Float,
+	Enum.InitialDockState.Right,
 	false,
 	false,
-	380,
-	480,
-	300,
-	340
+	410,
+	580,
+	320,
+	380
 )
 local promptWidget = plugin:CreateDockWidgetPluginGui("RobloxStudioMCPPromptWidget", promptWidgetInfo)
-promptWidget.Title = "Roblox MCP AI Prompt (v3.1)"
+promptWidget.Title = "Roblox MCP AI Prompt & Asset Studio"
 
 local pRoot = Instance.new("Frame")
 pRoot.Size = UDim2.fromScale(1, 1)
-pRoot.BackgroundColor3 = Color3.fromRGB(24, 26, 32)
 pRoot.BorderSizePixel = 0
 pRoot.Parent = promptWidget
+bindTheme(function()
+	pRoot.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.MainBackground, Color3.fromRGB(30, 32, 38))
+end)
 
 local pLayout = Instance.new("UIListLayout")
 pLayout.Padding = UDim.new(0, 6)
@@ -188,84 +246,207 @@ pLayout.SortOrder = Enum.SortOrder.LayoutOrder
 pLayout.Parent = pRoot
 
 local pPad = Instance.new("UIPadding")
-pPad.PaddingTop = UDim.new(0, 10)
-pPad.PaddingBottom = UDim.new(0, 10)
-pPad.PaddingLeft = UDim.new(0, 10)
-pPad.PaddingRight = UDim.new(0, 10)
+pPad.PaddingTop = UDim.new(0, 8)
+pPad.PaddingBottom = UDim.new(0, 8)
+pPad.PaddingLeft = UDim.new(0, 8)
+pPad.PaddingRight = UDim.new(0, 8)
 pPad.Parent = pRoot
+
+-- Live Studio Telemetry Bar
+local telemetryBar = Instance.new("Frame")
+telemetryBar.LayoutOrder = 1
+telemetryBar.Size = UDim2.new(1, 0, 0, 22)
+telemetryBar.BorderSizePixel = 0
+telemetryBar.Parent = pRoot
+bindTheme(function()
+	telemetryBar.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.Titlebar, Color3.fromRGB(24, 26, 32))
+end)
+
+local telemetryLabel = Instance.new("TextLabel")
+telemetryLabel.Size = UDim2.new(0.60, -4, 1, 0)
+telemetryLabel.Position = UDim2.fromOffset(6, 0)
+telemetryLabel.BackgroundTransparency = 1
+telemetryLabel.Font = Enum.Font.Code
+telemetryLabel.TextSize = 10
+telemetryLabel.TextXAlignment = Enum.TextXAlignment.Left
+telemetryLabel.TextTruncate = Enum.TextTruncate.AtEnd
+telemetryLabel.Text = "Studio: ready | Sel: 0"
+telemetryLabel.Parent = telemetryBar
+bindTheme(function()
+	telemetryLabel.TextColor3 = themeColor(Enum.StudioStyleGuideColor.MainText, Color3.fromRGB(220, 228, 240))
+end)
+
+local syncBtn = Instance.new("TextButton")
+syncBtn.Position = UDim2.new(0.60, 0, 0, 2)
+syncBtn.Size = UDim2.new(0.16, -2, 1, -4)
+syncBtn.BorderSizePixel = 0
+syncBtn.Font = Enum.Font.GothamBold
+syncBtn.TextSize = 10
+syncBtn.Text = "Sync"
+syncBtn.BackgroundColor3 = Color3.fromRGB(0, 128, 206)
+syncBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+syncBtn.Parent = telemetryBar
+
+local errBadgeBtn = Instance.new("TextButton")
+errBadgeBtn.Position = UDim2.new(0.76, 0, 0, 2)
+errBadgeBtn.Size = UDim2.new(0.24, -4, 1, -4)
+errBadgeBtn.BorderSizePixel = 0
+errBadgeBtn.Font = Enum.Font.GothamBold
+errBadgeBtn.TextSize = 10
+errBadgeBtn.Text = "Err: 0"
+errBadgeBtn.BackgroundColor3 = Color3.fromRGB(52, 58, 72)
+errBadgeBtn.TextColor3 = Color3.fromRGB(255, 225, 225)
+errBadgeBtn.Parent = telemetryBar
+
+-- 4-Tab Bar (Prompt | Assets | Studio | History)
+local tabBar = Instance.new("Frame")
+tabBar.LayoutOrder = 2
+tabBar.Size = UDim2.new(1, 0, 0, 26)
+tabBar.BackgroundTransparency = 1
+tabBar.Parent = pRoot
+
+local tabGrid = Instance.new("UIGridLayout")
+tabGrid.CellSize = UDim2.new(0.25, -3, 1, 0)
+tabGrid.CellPadding = UDim2.fromOffset(4, 0)
+tabGrid.Parent = tabBar
+
+local tabButtons: { [string]: TextButton } = {}
+local tabPanes: { [string]: Frame } = {}
+
+local function makePane(tabName: string): Frame
+	local pane = Instance.new("Frame")
+	pane.LayoutOrder = 3
+	pane.Size = UDim2.new(1, 0, 1, -60)
+	pane.BackgroundTransparency = 1
+	pane.Visible = (tabName == activeStudioTab)
+	pane.Parent = pRoot
+	tabPanes[tabName] = pane
+	return pane
+end
+
+local function switchStudioTab(target: string)
+	activeStudioTab = target
+	for name, pane in pairs(tabPanes) do
+		pane.Visible = (name == target)
+	end
+	for name, btn in pairs(tabButtons) do
+		if name == target then
+			btn.BackgroundColor3 = Color3.fromRGB(0, 138, 224)
+			btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+		else
+			btn.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.Button, Color3.fromRGB(48, 54, 66))
+			btn.TextColor3 = themeColor(Enum.StudioStyleGuideColor.MainText, Color3.fromRGB(215, 225, 240))
+		end
+	end
+end
+
+for _, tabName in ipairs({ "Prompt", "Assets", "Studio", "History" }) do
+	local tb = Instance.new("TextButton")
+	tb.BorderSizePixel = 0
+	tb.Font = Enum.Font.GothamBold
+	tb.TextSize = 11
+	tb.Text = tabName
+	tb.Parent = tabBar
+	tabButtons[tabName] = tb
+	tb.Activated:Connect(function()
+		switchStudioTab(tabName)
+	end)
+end
+bindTheme(function()
+	switchStudioTab(activeStudioTab)
+end)
+
+-- TAB 1: PROMPT
+local promptPane = makePane("Prompt")
+local promptLayout = Instance.new("UIListLayout")
+promptLayout.Padding = UDim.new(0, 5)
+promptLayout.SortOrder = Enum.SortOrder.LayoutOrder
+promptLayout.Parent = promptPane
 
 local agentRow = Instance.new("Frame")
 agentRow.LayoutOrder = 1
-agentRow.Size = UDim2.new(1, 0, 0, 28)
+agentRow.Size = UDim2.new(1, 0, 0, 26)
 agentRow.BackgroundTransparency = 1
-agentRow.Parent = pRoot
+agentRow.Parent = promptPane
 
 local agentBtn = Instance.new("TextButton")
-agentBtn.Size = UDim2.new(0.68, -4, 1, 0)
-agentBtn.BackgroundColor3 = Color3.fromRGB(48, 56, 72)
+agentBtn.Size = UDim2.new(0.66, -3, 1, 0)
 agentBtn.BorderSizePixel = 0
 agentBtn.Font = Enum.Font.GothamBold
-agentBtn.TextSize = 12
-agentBtn.TextColor3 = Color3.fromRGB(235, 240, 250)
+agentBtn.TextSize = 11
 agentBtn.Text = "Agent: " .. AGENT_CYCLE[agentCycleIdx]
 agentBtn.Parent = agentRow
+bindTheme(function()
+	agentBtn.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.Button, Color3.fromRGB(48, 56, 72))
+	agentBtn.TextColor3 = themeColor(Enum.StudioStyleGuideColor.MainText, Color3.fromRGB(235, 240, 250))
+end)
 
 local refreshAgentsBtn = Instance.new("TextButton")
-refreshAgentsBtn.Position = UDim2.new(0.68, 4, 0, 0)
-refreshAgentsBtn.Size = UDim2.new(0.32, -4, 1, 0)
-refreshAgentsBtn.BackgroundColor3 = Color3.fromRGB(58, 66, 84)
+refreshAgentsBtn.Position = UDim2.new(0.66, 3, 0, 0)
+refreshAgentsBtn.Size = UDim2.new(0.34, -3, 1, 0)
 refreshAgentsBtn.BorderSizePixel = 0
 refreshAgentsBtn.Font = Enum.Font.Gotham
 refreshAgentsBtn.TextSize = 11
-refreshAgentsBtn.TextColor3 = Color3.fromRGB(215, 225, 240)
 refreshAgentsBtn.Text = "Check CLIs"
 refreshAgentsBtn.Parent = agentRow
+bindTheme(function()
+	refreshAgentsBtn.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.Button, Color3.fromRGB(58, 66, 84))
+	refreshAgentsBtn.TextColor3 = themeColor(Enum.StudioStyleGuideColor.MainText, Color3.fromRGB(215, 225, 240))
+end)
 
 local presetRow = Instance.new("Frame")
 presetRow.LayoutOrder = 2
-presetRow.Size = UDim2.new(1, 0, 0, 24)
+presetRow.Size = UDim2.new(1, 0, 0, 48)
 presetRow.BackgroundTransparency = 1
-presetRow.Parent = pRoot
+presetRow.Parent = promptPane
 
 local presetGrid = Instance.new("UIGridLayout")
-presetGrid.CellSize = UDim2.new(0.25, -3, 1, 0)
-presetGrid.CellPadding = UDim2.fromOffset(4, 0)
+presetGrid.CellSize = UDim2.new(0.25, -3, 0.5, -2)
+presetGrid.CellPadding = UDim2.fromOffset(4, 4)
 presetGrid.Parent = presetRow
 
 local QUICK_PRESETS = {
-	{ label = "Rig+Anim", text = "R15 리깅(래그돌+IK 포함) 생성하고 idle/walk/combo_3hit 애니메이션 적용해줘" },
-	{ label = "Fix Bugs", text = "선택된 스크립트와 콘솔 오류를 분석해서 최소 수정하고 luau_validate_script로 0 오류 검증해줘" },
-	{ label = "Build UI", text = "모던 반응형 ScreenGui HUD를 UICorner/UIStroke/UIListLayout으로 만들어줘" },
-	{ label = "World/VFX", text = "Atmosphere/Bloom 라이팅과 파티클 VFX 및 Spatial Audio를 추가해줘" },
+	{ label = "Obby", text = "점프 발판, KillBrick, Checkpoint, CollectionService 태그가 있는 Obby 스테이지를 만들어줘" },
+	{ label = "Combat", text = "R15 리깅(래그돌+IK) 생성하고 combo_3hit/dash 애니메이션 및 HitboxOn 마커를 적용해줘" },
+	{ label = "Shop+Data", text = "pcall/BindToClose 안전한 DataStore와 서버 검증 상점 RemoteEvent 시스템을 만들어줘" },
+	{ label = "NPC Boss", text = "패트롤, 추적, 공격 상태머신과 Animator가 있는 보스 NPC를 생성해줘" },
+	{ label = "UI HUD", text = "모던 반응형 ScreenGui HUD를 UICorner/UIStroke/UIListLayout으로 만들어줘" },
+	{ label = "Light+VFX", text = "Atmosphere/Bloom 라이팅과 파티클 VFX 및 Spatial Audio를 추가해줘" },
+	{ label = "Fix Err", text = "선택된 스크립트와 콘솔 오류를 분석해서 최소 수정하고 luau_validate_script로 0 오류 검증해줘" },
+	{ label = "Blender3D", text = "rust-blender-mcp로 게임용 로우폴리 판타지 대검 GLB 에셋과 4면 프리뷰를 만들어줘" },
 }
 
 local promptBox = Instance.new("TextBox")
 promptBox.LayoutOrder = 4
-promptBox.Size = UDim2.new(1, 0, 0, 96)
-promptBox.BackgroundColor3 = Color3.fromRGB(36, 40, 50)
+promptBox.Size = UDim2.new(1, 0, 0, 82)
 promptBox.BorderSizePixel = 0
 promptBox.Font = Enum.Font.Gotham
 promptBox.TextSize = 12
-promptBox.TextColor3 = Color3.fromRGB(245, 248, 255)
-promptBox.PlaceholderText = "로블록스 수정 프롬프트 입력 (예: 선택된 파트에 칼날 Trail과 콤보 스킬 추가)"
-promptBox.PlaceholderColor3 = Color3.fromRGB(130, 142, 165)
+promptBox.PlaceholderText = "로블록스 수정/에셋 프롬프트 입력 (예: 칼날 Trail과 콤보 스킬 추가)"
 promptBox.TextXAlignment = Enum.TextXAlignment.Left
 promptBox.TextYAlignment = Enum.TextYAlignment.Top
 promptBox.TextWrapped = true
 promptBox.MultiLine = true
 promptBox.ClearTextOnFocus = false
 promptBox.Text = ""
-promptBox.Parent = pRoot
+promptBox.Parent = promptPane
+bindTheme(function()
+	promptBox.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.InputFieldBackground, Color3.fromRGB(36, 40, 50))
+	promptBox.TextColor3 = themeColor(Enum.StudioStyleGuideColor.MainText, Color3.fromRGB(245, 248, 255))
+	promptBox.PlaceholderColor3 = themeColor(Enum.StudioStyleGuideColor.DimmedText, Color3.fromRGB(130, 142, 165))
+end)
 
 for _, qp in ipairs(QUICK_PRESETS) do
 	local pb = Instance.new("TextButton")
-	pb.BackgroundColor3 = Color3.fromRGB(44, 52, 66)
 	pb.BorderSizePixel = 0
 	pb.Font = Enum.Font.Gotham
 	pb.TextSize = 10
-	pb.TextColor3 = Color3.fromRGB(210, 224, 245)
 	pb.Text = qp.label
 	pb.Parent = presetRow
+	bindTheme(function()
+		pb.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.Button, Color3.fromRGB(44, 52, 66))
+		pb.TextColor3 = themeColor(Enum.StudioStyleGuideColor.MainText, Color3.fromRGB(210, 224, 245))
+	end)
 	pb.Activated:Connect(function()
 		promptBox.Text = qp.text
 		promptBox:CaptureFocus()
@@ -274,74 +455,102 @@ end
 
 local ctxBtn = Instance.new("TextButton")
 ctxBtn.LayoutOrder = 3
-ctxBtn.Size = UDim2.new(1, 0, 0, 22)
+ctxBtn.Size = UDim2.new(1, 0, 0, 20)
 ctxBtn.BackgroundColor3 = Color3.fromRGB(34, 48, 62)
 ctxBtn.BorderSizePixel = 0
 ctxBtn.Font = Enum.Font.Gotham
-ctxBtn.TextSize = 11
+ctxBtn.TextSize = 10
 ctxBtn.TextXAlignment = Enum.TextXAlignment.Left
 ctxBtn.TextColor3 = Color3.fromRGB(170, 215, 255)
 ctxBtn.Text = " [x] Context: Selection + Script + Console Errors"
-ctxBtn.Parent = pRoot
+ctxBtn.Parent = promptPane
 
 local promptActionRow = Instance.new("Frame")
 promptActionRow.LayoutOrder = 5
-promptActionRow.Size = UDim2.new(1, 0, 0, 30)
+promptActionRow.Size = UDim2.new(1, 0, 0, 28)
 promptActionRow.BackgroundTransparency = 1
-promptActionRow.Parent = pRoot
+promptActionRow.Parent = promptPane
 
 local runPromptBtn = Instance.new("TextButton")
-runPromptBtn.Size = UDim2.new(0.5, -3, 1, 0)
+runPromptBtn.Size = UDim2.new(0.36, -2, 1, 0)
 runPromptBtn.BackgroundColor3 = Color3.fromRGB(42, 155, 72)
 runPromptBtn.BorderSizePixel = 0
 runPromptBtn.Font = Enum.Font.GothamBold
-runPromptBtn.TextSize = 12
+runPromptBtn.TextSize = 11
 runPromptBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-runPromptBtn.Text = "Run Prompt"
+runPromptBtn.Text = "Run"
 runPromptBtn.Parent = promptActionRow
 
+local verifySelBtn = Instance.new("TextButton")
+verifySelBtn.Position = UDim2.new(0.36, 2, 0, 0)
+verifySelBtn.Size = UDim2.new(0.26, -2, 1, 0)
+verifySelBtn.BackgroundColor3 = Color3.fromRGB(0, 132, 214)
+verifySelBtn.BorderSizePixel = 0
+verifySelBtn.Font = Enum.Font.GothamBold
+verifySelBtn.TextSize = 10
+verifySelBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+verifySelBtn.Text = "Verify Sel"
+verifySelBtn.Parent = promptActionRow
+
 local cancelPromptBtn = Instance.new("TextButton")
-cancelPromptBtn.Position = UDim2.new(0.5, 3, 0, 0)
-cancelPromptBtn.Size = UDim2.new(0.28, -3, 1, 0)
+cancelPromptBtn.Position = UDim2.new(0.62, 2, 0, 0)
+cancelPromptBtn.Size = UDim2.new(0.2, -2, 1, 0)
 cancelPromptBtn.BackgroundColor3 = Color3.fromRGB(190, 62, 62)
 cancelPromptBtn.BorderSizePixel = 0
 cancelPromptBtn.Font = Enum.Font.GothamBold
-cancelPromptBtn.TextSize = 12
+cancelPromptBtn.TextSize = 10
 cancelPromptBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 cancelPromptBtn.Text = "Cancel"
 cancelPromptBtn.Parent = promptActionRow
 
 local clearPromptBtn = Instance.new("TextButton")
-clearPromptBtn.Position = UDim2.new(0.78, 3, 0, 0)
-clearPromptBtn.Size = UDim2.new(0.22, -3, 1, 0)
+clearPromptBtn.Position = UDim2.new(0.82, 2, 0, 0)
+clearPromptBtn.Size = UDim2.new(0.18, -2, 1, 0)
 clearPromptBtn.BackgroundColor3 = Color3.fromRGB(64, 70, 86)
 clearPromptBtn.BorderSizePixel = 0
 clearPromptBtn.Font = Enum.Font.Gotham
-clearPromptBtn.TextSize = 11
+clearPromptBtn.TextSize = 10
 clearPromptBtn.TextColor3 = Color3.fromRGB(230, 236, 246)
 clearPromptBtn.Text = "Clear"
 clearPromptBtn.Parent = promptActionRow
 
 local promptStatusLabel = Instance.new("TextLabel")
 promptStatusLabel.LayoutOrder = 6
-promptStatusLabel.Size = UDim2.new(1, 0, 0, 18)
+promptStatusLabel.Size = UDim2.new(1, 0, 0, 16)
 promptStatusLabel.BackgroundTransparency = 1
 promptStatusLabel.Font = Enum.Font.Code
-promptStatusLabel.TextSize = 11
+promptStatusLabel.TextSize = 10
 promptStatusLabel.TextXAlignment = Enum.TextXAlignment.Left
 promptStatusLabel.TextColor3 = Color3.fromRGB(150, 200, 175)
-promptStatusLabel.Text = "Ready. Connect bridge or click Run Prompt."
-promptStatusLabel.Parent = pRoot
+promptStatusLabel.Text = "Ready. Auto-connecting to localhost bridge..."
+promptStatusLabel.Parent = promptPane
+
+local modPathsFrame = Instance.new("ScrollingFrame")
+modPathsFrame.LayoutOrder = 7
+modPathsFrame.Size = UDim2.new(1, 0, 0, 24)
+modPathsFrame.BackgroundTransparency = 1
+modPathsFrame.BorderSizePixel = 0
+modPathsFrame.ScrollBarThickness = 2
+modPathsFrame.AutomaticCanvasSize = Enum.AutomaticSize.X
+modPathsFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+modPathsFrame.Parent = promptPane
+
+local modPathsLayout = Instance.new("UIListLayout")
+modPathsLayout.FillDirection = Enum.FillDirection.Horizontal
+modPathsLayout.Padding = UDim.new(0, 4)
+modPathsLayout.Parent = modPathsFrame
 
 local outScroll = Instance.new("ScrollingFrame")
-outScroll.LayoutOrder = 7
-outScroll.Size = UDim2.new(1, 0, 1, -242)
-outScroll.BackgroundColor3 = Color3.fromRGB(16, 18, 24)
+outScroll.LayoutOrder = 8
+outScroll.Size = UDim2.new(1, 0, 1, -264)
 outScroll.BorderSizePixel = 0
 outScroll.ScrollBarThickness = 6
 outScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
 outScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
-outScroll.Parent = pRoot
+outScroll.Parent = promptPane
+bindTheme(function()
+	outScroll.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.ScriptBackground, Color3.fromRGB(16, 18, 24))
+end)
 
 local outText = Instance.new("TextLabel")
 outText.Size = UDim2.new(1, -10, 0, 0)
@@ -353,9 +562,180 @@ outText.TextSize = 11
 outText.TextWrapped = true
 outText.TextXAlignment = Enum.TextXAlignment.Left
 outText.TextYAlignment = Enum.TextYAlignment.Top
-outText.TextColor3 = Color3.fromRGB(215, 226, 242)
 outText.Text = "AI Prompt output will stream here."
 outText.Parent = outScroll
+bindTheme(function()
+	outText.TextColor3 = themeColor(Enum.StudioStyleGuideColor.MainText, Color3.fromRGB(215, 226, 242))
+end)
+
+-- TAB 2: ASSETS (Instant Roblox 3D + Blender 3D)
+local assetsPane = makePane("Assets")
+local assetsLayout = Instance.new("UIListLayout")
+assetsLayout.Padding = UDim.new(0, 6)
+assetsLayout.SortOrder = Enum.SortOrder.LayoutOrder
+assetsLayout.Parent = assetsPane
+
+local assetPresetBtn = Instance.new("TextButton")
+assetPresetBtn.LayoutOrder = 1
+assetPresetBtn.Size = UDim2.new(1, 0, 0, 28)
+assetPresetBtn.BorderSizePixel = 0
+assetPresetBtn.Font = Enum.Font.GothamBold
+assetPresetBtn.TextSize = 11
+assetPresetBtn.Text = "Preset: " .. ASSET_PRESETS_CYCLE[assetPresetIdx] .. " (click to cycle)"
+assetPresetBtn.Parent = assetsPane
+bindTheme(function()
+	assetPresetBtn.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.Button, Color3.fromRGB(48, 56, 72))
+	assetPresetBtn.TextColor3 = themeColor(Enum.StudioStyleGuideColor.MainText, Color3.fromRGB(235, 240, 250))
+end)
+
+local assetStyleBtn = Instance.new("TextButton")
+assetStyleBtn.LayoutOrder = 2
+assetStyleBtn.Size = UDim2.new(1, 0, 0, 26)
+assetStyleBtn.BorderSizePixel = 0
+assetStyleBtn.Font = Enum.Font.Gotham
+assetStyleBtn.TextSize = 11
+assetStyleBtn.Text = "Style: " .. ASSET_STYLES_CYCLE[assetStyleIdx]
+assetStyleBtn.Parent = assetsPane
+bindTheme(function()
+	assetStyleBtn.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.Button, Color3.fromRGB(48, 56, 72))
+	assetStyleBtn.TextColor3 = themeColor(Enum.StudioStyleGuideColor.MainText, Color3.fromRGB(220, 232, 248))
+end)
+
+local assetNameBox = Instance.new("TextBox")
+assetNameBox.LayoutOrder = 3
+assetNameBox.Size = UDim2.new(1, 0, 0, 26)
+assetNameBox.BorderSizePixel = 0
+assetNameBox.Font = Enum.Font.Gotham
+assetNameBox.TextSize = 11
+assetNameBox.PlaceholderText = "Asset Name (optional, e.g. HeroSword)"
+assetNameBox.Text = ""
+assetNameBox.ClearTextOnFocus = false
+assetNameBox.Parent = assetsPane
+bindTheme(function()
+	assetNameBox.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.InputFieldBackground, Color3.fromRGB(36, 40, 50))
+	assetNameBox.TextColor3 = themeColor(Enum.StudioStyleGuideColor.MainText, Color3.fromRGB(245, 248, 255))
+end)
+
+local assetScaleBox = Instance.new("TextBox")
+assetScaleBox.LayoutOrder = 4
+assetScaleBox.Size = UDim2.new(1, 0, 0, 26)
+assetScaleBox.BorderSizePixel = 0
+assetScaleBox.Font = Enum.Font.Code
+assetScaleBox.TextSize = 11
+assetScaleBox.PlaceholderText = "Scale (default: 1.0)"
+assetScaleBox.Text = "1"
+assetScaleBox.ClearTextOnFocus = false
+assetScaleBox.Parent = assetsPane
+bindTheme(function()
+	assetScaleBox.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.InputFieldBackground, Color3.fromRGB(36, 40, 50))
+	assetScaleBox.TextColor3 = themeColor(Enum.StudioStyleGuideColor.MainText, Color3.fromRGB(245, 248, 255))
+end)
+
+local spawnAssetBtn = Instance.new("TextButton")
+spawnAssetBtn.LayoutOrder = 5
+spawnAssetBtn.Size = UDim2.new(1, 0, 0, 32)
+spawnAssetBtn.BackgroundColor3 = Color3.fromRGB(0, 145, 232)
+spawnAssetBtn.BorderSizePixel = 0
+spawnAssetBtn.Font = Enum.Font.GothamBold
+spawnAssetBtn.TextSize = 12
+spawnAssetBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+spawnAssetBtn.Text = "Spawn Roblox 3D Asset at Camera"
+spawnAssetBtn.Parent = assetsPane
+
+local blenderAssetBox = Instance.new("TextBox")
+blenderAssetBox.LayoutOrder = 6
+blenderAssetBox.Size = UDim2.new(1, 0, 0, 64)
+blenderAssetBox.BorderSizePixel = 0
+blenderAssetBox.Font = Enum.Font.Gotham
+blenderAssetBox.TextSize = 11
+blenderAssetBox.TextWrapped = true
+blenderAssetBox.MultiLine = true
+blenderAssetBox.TextXAlignment = Enum.TextXAlignment.Left
+blenderAssetBox.TextYAlignment = Enum.TextYAlignment.Top
+blenderAssetBox.PlaceholderText = "Blender 3D 에셋 설명 (예: 룬 발광 홈이 있는 드래곤 대검 PBR GLB)"
+blenderAssetBox.Text = ""
+blenderAssetBox.ClearTextOnFocus = false
+blenderAssetBox.Parent = assetsPane
+bindTheme(function()
+	blenderAssetBox.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.InputFieldBackground, Color3.fromRGB(36, 40, 50))
+	blenderAssetBox.TextColor3 = themeColor(Enum.StudioStyleGuideColor.MainText, Color3.fromRGB(245, 248, 255))
+end)
+
+local buildBlenderBtn = Instance.new("TextButton")
+buildBlenderBtn.LayoutOrder = 7
+buildBlenderBtn.Size = UDim2.new(1, 0, 0, 30)
+buildBlenderBtn.BackgroundColor3 = Color3.fromRGB(218, 128, 36)
+buildBlenderBtn.BorderSizePixel = 0
+buildBlenderBtn.Font = Enum.Font.GothamBold
+buildBlenderBtn.TextSize = 11
+buildBlenderBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+buildBlenderBtn.Text = "Build 3D Mesh in Blender (GLB)"
+buildBlenderBtn.Parent = assetsPane
+
+local assetStatusLabel = Instance.new("TextLabel")
+assetStatusLabel.LayoutOrder = 8
+assetStatusLabel.Size = UDim2.new(1, 0, 0, 48)
+assetStatusLabel.BackgroundTransparency = 1
+assetStatusLabel.Font = Enum.Font.Code
+assetStatusLabel.TextSize = 10
+assetStatusLabel.TextWrapped = true
+assetStatusLabel.TextXAlignment = Enum.TextXAlignment.Left
+assetStatusLabel.TextYAlignment = Enum.TextYAlignment.Top
+assetStatusLabel.Text = "16 certified procedural Roblox presets + Blender rust-blender-mcp bridge."
+assetStatusLabel.Parent = assetsPane
+bindTheme(function()
+	assetStatusLabel.TextColor3 = themeColor(Enum.StudioStyleGuideColor.DimmedText, Color3.fromRGB(165, 180, 200))
+end)
+
+-- TAB 3: STUDIO QUICK ACTIONS
+local studioPane = makePane("Studio")
+local studioGrid = Instance.new("UIGridLayout")
+studioGrid.CellSize = UDim2.new(0.5, -3, 0, 34)
+studioGrid.CellPadding = UDim2.fromOffset(6, 6)
+studioGrid.Parent = studioPane
+
+local studioInfoLabel = Instance.new("TextLabel")
+studioInfoLabel.LayoutOrder = 99
+studioInfoLabel.Size = UDim2.new(1, 0, 0, 40)
+studioInfoLabel.BackgroundTransparency = 1
+studioInfoLabel.Font = Enum.Font.Code
+studioInfoLabel.TextSize = 10
+studioInfoLabel.TextWrapped = true
+studioInfoLabel.Text = "Desktop GUI URL: http://127.0.0.1:38890/ui"
+studioInfoLabel.Parent = studioPane
+bindTheme(function()
+	studioInfoLabel.TextColor3 = themeColor(Enum.StudioStyleGuideColor.DimmedText, Color3.fromRGB(170, 185, 205))
+end)
+
+-- TAB 4: HISTORY
+local historyPane = makePane("History")
+local historyRefreshBtn = Instance.new("TextButton")
+historyRefreshBtn.Size = UDim2.new(1, 0, 0, 26)
+historyRefreshBtn.BorderSizePixel = 0
+historyRefreshBtn.Font = Enum.Font.GothamBold
+historyRefreshBtn.TextSize = 11
+historyRefreshBtn.Text = "Refresh History"
+historyRefreshBtn.Parent = historyPane
+bindTheme(function()
+	historyRefreshBtn.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.Button, Color3.fromRGB(52, 60, 74))
+	historyRefreshBtn.TextColor3 = themeColor(Enum.StudioStyleGuideColor.MainText, Color3.fromRGB(235, 240, 250))
+end)
+
+local historyScroll = Instance.new("ScrollingFrame")
+historyScroll.Position = UDim2.fromOffset(0, 32)
+historyScroll.Size = UDim2.new(1, 0, 1, -34)
+historyScroll.BorderSizePixel = 0
+historyScroll.ScrollBarThickness = 5
+historyScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+historyScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+historyScroll.Parent = historyPane
+bindTheme(function()
+	historyScroll.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.ScriptBackground, Color3.fromRGB(18, 20, 26))
+end)
+
+local historyListLayout = Instance.new("UIListLayout")
+historyListLayout.Padding = UDim.new(0, 4)
+historyListLayout.Parent = historyScroll
 
 local function getPort(): number
 	local parsed = tonumber(portBox.Text)
@@ -1403,7 +1783,10 @@ handlers.rig_inspect = function(params)
 				className = desc.ClassName,
 				path = getInstancePath(desc),
 				size = { desc.Size.X, desc.Size.Y, desc.Size.Z },
-				worldCFrame = { cframe12 = { desc.CFrame:GetComponents() } },
+				worldCFrame = {
+					position = { desc.Position.X, desc.Position.Y, desc.Position.Z },
+					cframe12 = { desc.CFrame:GetComponents() },
+				},
 				canCollide = desc.CanCollide,
 				transparency = desc.Transparency,
 			})
@@ -1461,6 +1844,8 @@ handlers.rig_inspect = function(params)
 		path = getInstancePath(model),
 		name = model.Name,
 		kind = if #bones > 0 then "skinned_bone" else "motor6d",
+		rigType = if humanoidInfo then humanoidInfo.rigType else nil,
+		hipHeight = if humanoidInfo then humanoidInfo.hipHeight else nil,
 		rootPart = if model:IsA("Model") and model.PrimaryPart then model.PrimaryPart.Name else nil,
 		parts = parts,
 		joints = joints,
@@ -1506,6 +1891,18 @@ handlers.rig_apply = function(params)
 
 		if rigSpec.rootPart and partsByName[rigSpec.rootPart] then
 			model.PrimaryPart = partsByName[rigSpec.rootPart]
+		end
+
+		for _, att in ipairs(rigSpec.attachments or {}) do
+			local attParent = partsByName[att.parent]
+			if attParent then
+				local a = Instance.new("Attachment")
+				a.Name = tostring(att.name or "RigAttachment")
+				if att.cframe and typeof(att.cframe.cframe12) == "table" then
+					a.CFrame = CFrame.new(table.unpack(att.cframe.cframe12))
+				end
+				a.Parent = attParent
+			end
 		end
 
 		local animParent: Instance? = nil
@@ -1638,7 +2035,18 @@ local function buildFloatCurveFromKeys(keys: { any }): FloatCurve
 	local fks: { FloatCurveKey } = {}
 	for _, k in ipairs(keys or {}) do
 		local interp = (Enum.KeyInterpolationMode :: any)[tostring(k.interpolation or "Cubic")] or Enum.KeyInterpolationMode.Cubic
-		table.insert(fks, FloatCurveKey.new(tonumber(k.time) or 0, tonumber(k.value) or 0, interp))
+		local key = FloatCurveKey.new(tonumber(k.time) or 0, tonumber(k.value) or 0, interp)
+		local lt = tonumber(k.leftTangent)
+		if lt then
+			key.LeftTangent = lt
+		end
+		if interp == Enum.KeyInterpolationMode.Cubic then
+			local rt = tonumber(k.rightTangent)
+			if rt then
+				key.RightTangent = rt
+			end
+		end
+		table.insert(fks, key)
 	end
 	fc:SetKeys(fks)
 	return fc
@@ -1658,7 +2066,17 @@ handlers.animation_apply = function(params)
 			if prio then
 				anim.Priority = prio
 			end
-			for jointName, tr in pairs(ca.tracks or {}) do
+			local foldersByName: { [string]: Folder } = {}
+			local createdTracks: { [string]: boolean } = {}
+			local function ensureTrackFolder(jointName: string, tr: any)
+				if createdTracks[jointName] then
+					return
+				end
+				createdTracks[jointName] = true
+				local pName = if typeof(tr.parent) == "string" then tr.parent else nil
+				if pName and ca.tracks[pName] and not createdTracks[pName] then
+					ensureTrackFolder(pName, ca.tracks[pName])
+				end
 				local folder = Instance.new("Folder")
 				folder.Name = tostring(jointName)
 				if tr.position then
@@ -1682,7 +2100,20 @@ handlers.animation_apply = function(params)
 					end
 					rc.Parent = folder
 				end
-				folder.Parent = anim
+				folder.Parent = if pName and foldersByName[pName] then foldersByName[pName] else anim
+				foldersByName[jointName] = folder
+			end
+			for jointName, tr in pairs(ca.tracks or {}) do
+				ensureTrackFolder(tostring(jointName), tr)
+			end
+			if typeof(ca.markers) == "table" and #ca.markers > 0 then
+				local markerCurve = Instance.new("MarkerCurve")
+				markerCurve.Name = "Markers"
+				for _, mk in ipairs(ca.markers) do
+					local rawLabel = if mk.value ~= nil and tostring(mk.value) ~= "" then tostring(mk.value) else tostring(mk.name or "Marker")
+					markerCurve:InsertMarkerAtTime(tonumber(mk.time) or 0, string.sub(rawLabel, 1, 64))
+				end
+				markerCurve.Parent = anim
 			end
 			anim.Parent = parent
 			return { path = getInstancePath(anim), className = anim.ClassName }
@@ -1758,12 +2189,21 @@ handlers.animation_preview = function(params)
 		error("Animation instance not found: " .. tostring(params.animationPath))
 	end
 	local assetId = ""
-	if animInst:IsA("KeyframeSequence") then
-		assetId = KeyframeSequenceProvider:RegisterKeyframeSequence(animInst)
+	if animInst:IsA("CurveAnimation") or animInst:IsA("KeyframeSequence") then
+		local okClip, clipId = pcall(function()
+			return AnimationClipProvider:RegisterAnimationClip(animInst)
+		end)
+		if okClip and typeof(clipId) == "string" and clipId ~= "" then
+			assetId = clipId
+		elseif animInst:IsA("KeyframeSequence") then
+			assetId = KeyframeSequenceProvider:RegisterKeyframeSequence(animInst)
+		else
+			error("Failed to register AnimationClip: " .. tostring(clipId))
+		end
 	elseif animInst:IsA("Animation") then
 		assetId = animInst.AnimationId
 	else
-		error("Preview requires a KeyframeSequence or Animation instance (got " .. animInst.ClassName .. ")")
+		error("Preview requires a CurveAnimation, KeyframeSequence, or Animation instance (got " .. animInst.ClassName .. ")")
 	end
 
 	local container = rig:FindFirstChildOfClass("Humanoid") or rig:FindFirstChildOfClass("AnimationController")
@@ -1963,9 +2403,203 @@ handlers.ui_build = function(params)
 	return res
 end
 
+handlers.asset_apply = function(params)
+	local spec = params.assetSpec
+	if typeof(spec) ~= "table" or typeof(spec.parts) ~= "table" then
+		error("assetSpec table with parts array is required")
+	end
+	local parentPath = tostring(params.parentPath or "Workspace")
+	local assetName = tostring(spec.name or spec.preset or "GeneratedAsset")
+	local containerClass = if spec.containerClass == "Tool" then "Tool" else "Model"
+
+	local ok, res = withUndo("Create Asset " .. assetName, function()
+		local parent = ensureParentPath(parentPath)
+		local container = Instance.new(containerClass)
+		container.Name = assetName
+
+		local partsByName: { [string]: BasePart } = {}
+		local attachmentsByKey: { [string]: Attachment } = {}
+		local minBottomY = math.huge
+		local sumX, sumZ, partCount = 0, 0, 0
+
+		for _, p in ipairs(spec.parts) do
+			local cls = tostring(p.className or "Part")
+			local inst = Instance.new(cls) :: BasePart
+			inst.Name = tostring(p.name or "Part")
+			if cls == "Part" and p.shape and p.shape ~= "Block" then
+				local shapeEnum = (Enum.PartType :: any)[tostring(p.shape)]
+				if shapeEnum then
+					(inst :: Part).Shape = shapeEnum
+				end
+			end
+			if typeof(p.size) == "table" then
+				inst.Size = Vector3.new(p.size[1] or 1, p.size[2] or 1, p.size[3] or 1)
+			end
+			if typeof(p.cframe12) == "table" and #p.cframe12 == 12 then
+				inst.CFrame = CFrame.new(table.unpack(p.cframe12))
+			elseif typeof(p.position) == "table" then
+				inst.CFrame = CFrame.new(p.position[1] or 0, p.position[2] or 0, p.position[3] or 0)
+			end
+			if typeof(p.color) == "table" then
+				inst.Color = Color3.fromRGB(p.color[1] or 200, p.color[2] or 200, p.color[3] or 200)
+			end
+			if typeof(p.material) == "string" then
+				local mat = (Enum.Material :: any)[p.material]
+				if mat then
+					inst.Material = mat
+				end
+			end
+			inst.Transparency = tonumber(p.transparency) or 0
+			inst.Reflectance = tonumber(p.reflectance) or 0
+			inst.CanCollide = p.canCollide ~= false
+			inst.Anchored = p.anchored == true
+			if typeof(p.attributes) == "table" then
+				for ak, av in pairs(p.attributes) do
+					inst:SetAttribute(tostring(ak), av)
+				end
+			end
+			inst.Parent = container
+			partsByName[inst.Name] = inst
+			if typeof(p.tags) == "table" then
+				for _, tg in ipairs(p.tags) do
+					CollectionService:AddTag(inst, tostring(tg))
+				end
+			end
+			local cf = inst.CFrame
+			local sz = inst.Size
+			local halfH: number
+			if cls == "Part" and p.shape == "Ball" then
+				halfH = math.min(sz.X, sz.Y, sz.Z) * 0.5
+			elseif cls == "Part" and p.shape == "Cylinder" then
+				local ay = math.abs(cf.RightVector.Y)
+				halfH = ay * sz.X * 0.5 + math.sqrt(math.max(0, 1 - ay * ay)) * math.min(sz.Y, sz.Z) * 0.5
+			else
+				halfH = (math.abs(cf.RightVector.Y) * sz.X + math.abs(cf.UpVector.Y) * sz.Y + math.abs(cf.LookVector.Y) * sz.Z) * 0.5
+			end
+			local bottom = inst.Position.Y - halfH
+			if bottom < minBottomY then
+				minBottomY = bottom
+			end
+			sumX += inst.Position.X
+			sumZ += inst.Position.Z
+			partCount += 1
+		end
+
+		if containerClass == "Model" and spec.primaryPart and partsByName[spec.primaryPart] then
+			(container :: Model).PrimaryPart = partsByName[spec.primaryPart]
+		end
+
+		if params.useCameraFocus and workspace.CurrentCamera and partCount > 0 and containerClass == "Model" then
+			local cam = workspace.CurrentCamera
+			local targetPos = cam.CFrame.Position + (cam.CFrame.LookVector * 14)
+			local cx = sumX / partCount
+			local cz = sumZ / partCount
+			local shift = Vector3.new(targetPos.X - cx, targetPos.Y - (if minBottomY < math.huge then minBottomY else 0), targetPos.Z - cz)
+			for _, bp in pairs(partsByName) do
+				bp.CFrame = bp.CFrame + shift
+			end
+		end
+
+		for _, att in ipairs(spec.attachments or {}) do
+			local pInst = partsByName[tostring(att.parent or "")]
+			if pInst then
+				local a = Instance.new("Attachment")
+				a.Name = tostring(att.name or "Attachment")
+				if typeof(att.position) == "table" then
+					a.Position = Vector3.new(att.position[1] or 0, att.position[2] or 0, att.position[3] or 0)
+				end
+				a.Parent = pInst
+				attachmentsByKey[tostring(att.parent) .. "." .. a.Name] = a
+			end
+		end
+
+		for _, w in ipairs(spec.welds or {}) do
+			local p0 = partsByName[tostring(w.part0 or "")]
+			local p1 = partsByName[tostring(w.part1 or "")]
+			if p0 and p1 then
+				local wc = Instance.new("WeldConstraint")
+				wc.Name = tostring(w.name or "Weld")
+				wc.Part0 = p0
+				wc.Part1 = p1
+				wc.Parent = p0
+			end
+		end
+
+		for _, j in ipairs(spec.joints or {}) do
+			local p0 = partsByName[tostring(j.part0 or "")]
+			local a0 = attachmentsByKey[tostring(j.part0) .. "." .. tostring(j.attachment0)]
+			local a1 = attachmentsByKey[tostring(j.part1) .. "." .. tostring(j.attachment1)]
+			if p0 and a0 and a1 then
+				local hc = Instance.new("HingeConstraint")
+				hc.Name = tostring(j.name or "Hinge")
+				hc.Attachment0 = a0
+				hc.Attachment1 = a1
+				hc.ActuatorType = Enum.ActuatorType.Motor
+				hc.Parent = p0
+			end
+		end
+
+		for _, eff in ipairs(spec.effects or {}) do
+			local pInst = partsByName[tostring(eff.parent or "")]
+			if pInst then
+				local eInst = Instance.new(tostring(eff.className or "PointLight"))
+				eInst.Name = tostring(eff.name or eff.className or "Effect")
+				if typeof(eff.properties) == "table" then
+					for pk, pv in pairs(eff.properties) do
+						if pk == "Attachment0Ref" then
+							(eInst :: any).Attachment0 = attachmentsByKey[tostring(eff.parent) .. "." .. tostring(pv)]
+						elseif pk == "Attachment1Ref" then
+							(eInst :: any).Attachment1 = attachmentsByKey[tostring(eff.parent) .. "." .. tostring(pv)]
+						elseif typeof(pv) == "table" and #pv == 2 and pk ~= "Color" then
+							pcall(function()
+								(eInst :: any)[pk] = NumberRange.new(pv[1], pv[2])
+							end)
+						elseif typeof(pv) == "table" and #pv == 3 then
+							pcall(function()
+								(eInst :: any)[pk] = Color3.fromRGB(pv[1], pv[2], pv[3])
+							end)
+						else
+							pcall(function()
+								(eInst :: any)[pk] = pv
+							end)
+						end
+					end
+				end
+				eInst.Parent = pInst
+			end
+		end
+
+		container.Parent = parent
+		pcall(function()
+			Selection:Set({ container })
+		end)
+		return {
+			path = getInstancePath(container),
+			name = container.Name,
+			className = container.ClassName,
+			partCount = partCount,
+		}
+	end)
+	if not ok then
+		error(tostring(res))
+	end
+	return res
+end
+
+handlers.ping = function()
+	return {
+		ok = true,
+		placeId = game.PlaceId,
+		gameId = game.GameId,
+		placeName = game.Name,
+		pluginVersion = PLUGIN_VERSION,
+	}
+end
+
 -- Polling loop
 local running = false
 local loopToken = 0
+local connectionState = "disconnected" -- disconnected | connecting | connected | retrying
 
 local function postJson(endpoint: string, payload: any)
 	return HttpService:RequestAsync({
@@ -1976,7 +2610,21 @@ local function postJson(endpoint: string, payload: any)
 	})
 end
 
+local function updateConnectionBadge()
+	local selCount = #Selection:Get()
+	local statusTag = "OFF"
+	if connectionState == "connected" then
+		statusTag = "ON"
+	elseif connectionState == "connecting" or connectionState == "retrying" then
+		statusTag = "WAIT"
+	end
+	telemetryLabel.Text = "[" .. statusTag .. "] " .. game.Name .. " | Sel:" .. tostring(selCount)
+end
+
 local function pollLoop(myToken: number)
+	local didAnnounceConnect = false
+	local retryDelay = 0.5
+
 	local okConn = pcall(function()
 		postJson("/connect", {
 			placeId = game.PlaceId,
@@ -1986,13 +2634,21 @@ local function pollLoop(myToken: number)
 		})
 	end)
 
+	if not running or loopToken ~= myToken then
+		return
+	end
+
 	if okConn then
+		didAnnounceConnect = true
+		connectionState = "connected"
 		setStatus("Status: Connected (:" .. tostring(getPort()) .. ")", Color3.fromRGB(90, 225, 130))
 		setLog("Live bridge active. Ready for MCP commands.")
 	else
+		connectionState = "retrying"
 		setStatus("Status: Waiting for MCP server...", Color3.fromRGB(255, 200, 80))
 		setLog("Start the MCP server (node index.js) on port " .. tostring(getPort()) .. ".")
 	end
+	updateConnectionBadge()
 
 	while running and loopToken == myToken do
 		local url = baseUrl()
@@ -2012,11 +2668,35 @@ local function pollLoop(myToken: number)
 		end
 
 		if okReq and resp.Success then
+			retryDelay = 0.5
+			if connectionState ~= "connected" then
+				connectionState = "connected"
+				updateConnectionBadge()
+			end
 			setStatus("Status: Connected (:" .. tostring(getPort()) .. ")", Color3.fromRGB(90, 225, 130))
+			if not didAnnounceConnect then
+				local okAnn = pcall(function()
+					postJson("/connect", {
+						placeId = game.PlaceId,
+						gameId = game.GameId,
+						placeName = game.Name,
+						pluginVersion = PLUGIN_VERSION,
+					})
+				end)
+				if okAnn then
+					didAnnounceConnect = true
+				end
+			end
 			local okDec, body = pcall(function()
 				return HttpService:JSONDecode(resp.Body)
 			end)
-			if okDec and body and body.command then
+			if okDec and body and body.replaced == true then
+				task.wait(1.0)
+			elseif okDec and body and body.disconnected == true then
+				if not running then
+					break
+				end
+			elseif okDec and body and body.command then
 				local cmd = body.command
 				setLog("Running: " .. tostring(cmd.action))
 				local handler = handlers[cmd.action]
@@ -2038,9 +2718,12 @@ local function pollLoop(myToken: number)
 				setLog((if okExec then "OK: " else "ERR: ") .. tostring(cmd.action))
 			end
 		else
+			connectionState = "retrying"
+			updateConnectionBadge()
 			setStatus("Status: Retrying (:" .. tostring(getPort()) .. ")", Color3.fromRGB(255, 180, 75))
 			setLog("Waiting for local MCP server... (" .. tostring(if okReq then resp.StatusCode else resp) .. ")")
-			task.wait(2)
+			task.wait(retryDelay)
+			retryDelay = math.min(2.0, retryDelay * 1.5)
 		end
 	end
 end
@@ -2051,18 +2734,44 @@ local function setConnected(enable: boolean)
 	toggleButton:SetActive(enable)
 	if enable then
 		plugin:SetSetting("McpBridgePort", getPort())
+		connectionState = "connecting"
 		actionButton.Text = "Disconnect"
 		actionButton.BackgroundColor3 = Color3.fromRGB(200, 65, 65)
+		updateConnectionBadge()
 		local token = loopToken
 		task.spawn(function()
 			pollLoop(token)
 		end)
 	else
-		actionButton.Text = "Connect to MCP Bridge"
+		connectionState = "disconnected"
+		actionButton.Text = "Connect"
 		actionButton.BackgroundColor3 = Color3.fromRGB(46, 160, 67)
 		setStatus("Status: Disconnected", Color3.fromRGB(235, 240, 248))
-		setLog("Disconnected. Click Connect when ready.")
+		setLog("Disconnected. Click Connect or Refresh when ready.")
+		updateConnectionBadge()
+		task.spawn(function()
+			pcall(function()
+				postJson("/disconnect", { placeId = game.PlaceId })
+			end)
+		end)
 	end
+end
+
+local function reconnectBridge()
+	plugin:SetSetting("McpBridgePort", getPort())
+	running = true
+	loopToken += 1
+	connectionState = "connecting"
+	toggleButton:SetActive(true)
+	actionButton.Text = "Disconnect"
+	actionButton.BackgroundColor3 = Color3.fromRGB(200, 65, 65)
+	setStatus("Status: Reconnecting (:" .. tostring(getPort()) .. ")", Color3.fromRGB(255, 200, 80))
+	setLog("Refreshing bridge connection...")
+	updateConnectionBadge()
+	local token = loopToken
+	task.spawn(function()
+		pollLoop(token)
+	end)
 end
 
 toggleButton.Click:Connect(function()
@@ -2074,9 +2783,17 @@ end)
 
 promptButton.Click:Connect(function()
 	promptWidget.Enabled = not promptWidget.Enabled
+	promptButton:SetActive(promptWidget.Enabled)
 	if promptWidget.Enabled and not running then
 		setConnected(true)
 	end
+end)
+
+local promptEnabledConn: RBXScriptConnection? = nil
+pcall(function()
+	promptEnabledConn = promptWidget:GetPropertyChangedSignal("Enabled"):Connect(function()
+		promptButton:SetActive(promptWidget.Enabled)
+	end)
 end)
 
 local function collectStudioPromptContext(): any
@@ -2127,6 +2844,54 @@ local function collectStudioPromptContext(): any
 	return ctx
 end
 
+local function updateTelemetryBar()
+	local errCount = 0
+	for _, entry in ipairs(consoleLogs) do
+		if entry.level == "error" then
+			errCount += 1
+		end
+	end
+	updateConnectionBadge()
+	errBadgeBtn.Text = "Err:" .. tostring(errCount)
+	errBadgeBtn.BackgroundColor3 = if errCount > 0 then Color3.fromRGB(185, 58, 58) else Color3.fromRGB(52, 58, 72)
+	studioInfoLabel.Text = "Desktop GUI URL:\n" .. baseUrl() .. "/ui"
+end
+
+local selChangedConn: RBXScriptConnection? = nil
+pcall(function()
+	selChangedConn = Selection.SelectionChanged:Connect(updateTelemetryBar)
+end)
+
+local function renderModifiedChips(paths: { any }?)
+	for _, ch in ipairs(modPathsFrame:GetChildren()) do
+		if ch:IsA("TextButton") then
+			ch:Destroy()
+		end
+	end
+	if typeof(paths) ~= "table" then
+		return
+	end
+	for _, rawPath in ipairs(paths) do
+		local pStr = tostring(rawPath)
+		local chip = Instance.new("TextButton")
+		chip.Size = UDim2.new(0, math.max(90, #pStr * 6 + 14), 1, 0)
+		chip.BackgroundColor3 = Color3.fromRGB(22, 86, 134)
+		chip.BorderSizePixel = 0
+		chip.Font = Enum.Font.Code
+		chip.TextSize = 10
+		chip.TextColor3 = Color3.fromRGB(220, 242, 255)
+		chip.Text = pStr
+		chip.Parent = modPathsFrame
+		chip.Activated:Connect(function()
+			local target = resolveInstance(pStr)
+			if target then
+				Selection:Set({ target })
+				promptStatusLabel.Text = "Selected: " .. pStr
+			end
+		end)
+	end
+end
+
 local function monitorPromptJob(jobId: string, myToken: number)
 	while promptToken == myToken do
 		local okReq, resp = pcall(function()
@@ -2157,6 +2922,7 @@ local function monitorPromptJob(jobId: string, myToken: number)
 					table.insert(lines, job.reply)
 				end
 				outText.Text = if #lines > 0 then table.concat(lines, "\n") else "Running..."
+				renderModifiedChips(job.modifiedPaths)
 				if job.status == "completed" or job.status == "failed" or job.status == "cancelled" then
 					activePromptJobId = nil
 					break
@@ -2165,6 +2931,49 @@ local function monitorPromptJob(jobId: string, myToken: number)
 		end
 		task.wait(0.8)
 	end
+end
+
+local function refreshStudioHistory()
+	for _, ch in ipairs(historyScroll:GetChildren()) do
+		if ch:IsA("TextButton") then
+			ch:Destroy()
+		end
+	end
+	task.spawn(function()
+		local okReq, resp = pcall(function()
+			return HttpService:RequestAsync({ Url = baseUrl() .. "/prompt/history?limit=12", Method = "GET" })
+		end)
+		if not okReq or not resp.Success then
+			return
+		end
+		local okDec, body = pcall(function()
+			return HttpService:JSONDecode(resp.Body)
+		end)
+		if not okDec or not body or not body.ok or typeof(body.jobs) ~= "table" then
+			return
+		end
+		for _, job in ipairs(body.jobs) do
+			local btn = Instance.new("TextButton")
+			btn.Size = UDim2.new(1, -6, 0, 40)
+			btn.BorderSizePixel = 0
+			btn.Font = Enum.Font.Code
+			btn.TextSize = 10
+			btn.TextWrapped = true
+			btn.TextXAlignment = Enum.TextXAlignment.Left
+			btn.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.Button, Color3.fromRGB(44, 50, 62))
+			btn.TextColor3 = themeColor(Enum.StudioStyleGuideColor.MainText, Color3.fromRGB(220, 230, 244))
+			btn.Text = "[" .. tostring(job.agent) .. ":" .. tostring(job.status) .. "] " .. string.sub(tostring(job.prompt or ""), 1, 70)
+			btn.Parent = historyScroll
+			btn.Activated:Connect(function()
+				promptBox.Text = tostring(job.prompt or "")
+				if typeof(job.reply) == "string" and job.reply ~= "" then
+					outText.Text = job.reply
+				end
+				renderModifiedChips(job.modifiedPaths)
+				switchStudioTab("Prompt")
+			end)
+		end
+	end)
 end
 
 local function submitStudioPrompt()
@@ -2274,18 +3083,230 @@ end)
 clearPromptBtn.Activated:Connect(function()
 	promptBox.Text = ""
 	outText.Text = "Cleared."
+	renderModifiedChips(nil)
 	promptStatusLabel.Text = "Ready."
 end)
 
-actionButton.Click:Connect(function()
-	setConnected(not running)
+errBadgeBtn.Activated:Connect(function()
+	local errs = {}
+	for i = #consoleLogs, 1, -1 do
+		if consoleLogs[i].level == "error" then
+			table.insert(errs, 1, consoleLogs[i].message)
+			if #errs >= 5 then
+				break
+			end
+		end
+	end
+	if #errs > 0 then
+		promptBox.Text = "다음 Studio 콘솔 오류를 수정하고 검증해줘:\n" .. table.concat(errs, "\n")
+	else
+		promptBox.Text = "최근 Studio 콘솔 오류와 선택된 스크립트를 점검해줘"
+	end
+	switchStudioTab("Prompt")
 end)
+
+verifySelBtn.Activated:Connect(function()
+	local sel = Selection:Get()
+	local scriptInst: Instance? = nil
+	for _, s in ipairs(sel) do
+		if s:IsA("LuaSourceContainer") then
+			scriptInst = s
+			break
+		end
+	end
+	if not scriptInst then
+		promptStatusLabel.Text = "Select a Script first."
+		return
+	end
+	promptStatusLabel.Text = "Verifying " .. scriptInst.Name .. "..."
+	task.spawn(function()
+		local okReq, resp = pcall(function()
+			return postJson("/verify/luau", {
+				source = (scriptInst :: any).Source,
+				scriptType = scriptInst.ClassName,
+			})
+		end)
+		if not okReq or not resp.Success then
+			promptStatusLabel.Text = "Verify bridge error."
+			return
+		end
+		local okDec, body = pcall(function()
+			return HttpService:JSONDecode(resp.Body)
+		end)
+		if okDec and body then
+			promptStatusLabel.Text = tostring(body.status) .. " (" .. tostring(body.verificationTier) .. ")"
+			outText.Text = "Script: " .. getInstancePath(scriptInst :: Instance)
+				.. "\nPassed: " .. tostring(body.passedCount) .. " | Failed: " .. tostring(body.failedCount)
+				.. "\nDigest: " .. string.sub(tostring(body.digestSha256 or ""), 1, 16)
+		end
+	end)
+end)
+
+assetPresetBtn.Activated:Connect(function()
+	assetPresetIdx = (assetPresetIdx % #ASSET_PRESETS_CYCLE) + 1
+	assetPresetBtn.Text = "Preset: " .. ASSET_PRESETS_CYCLE[assetPresetIdx] .. " (click to cycle)"
+end)
+
+assetStyleBtn.Activated:Connect(function()
+	assetStyleIdx = (assetStyleIdx % #ASSET_STYLES_CYCLE) + 1
+	assetStyleBtn.Text = "Style: " .. ASSET_STYLES_CYCLE[assetStyleIdx]
+end)
+
+spawnAssetBtn.Activated:Connect(function()
+	if not running then
+		setConnected(true)
+	end
+	local preset = ASSET_PRESETS_CYCLE[assetPresetIdx]
+	local style = ASSET_STYLES_CYCLE[assetStyleIdx]
+	local scale = tonumber(assetScaleBox.Text) or 1
+	local nameVal = if string.gsub(assetNameBox.Text, "%s+", "") ~= "" then assetNameBox.Text else nil
+	assetStatusLabel.Text = "Generating " .. preset .. " (" .. style .. ")..."
+	task.spawn(function()
+		local okReq, resp = pcall(function()
+			return postJson("/asset/generate", {
+				engine = "roblox",
+				preset = preset,
+				style = style,
+				name = nameVal,
+				scale = scale,
+				applyToStudio = true,
+				saveToWorkspace = true,
+				useCameraFocus = true,
+			})
+		end)
+		if not okReq or not resp.Success then
+			assetStatusLabel.Text = "Asset bridge error. Start bridge with: npm run gui"
+			return
+		end
+		local okDec, body = pcall(function()
+			return HttpService:JSONDecode(resp.Body)
+		end)
+		if okDec and body and body.ok then
+			assetStatusLabel.Text = "Spawned " .. tostring(body.assetSpec and body.assetSpec.name)
+				.. " | " .. tostring(body.certificate and body.certificate.status)
+		else
+			assetStatusLabel.Text = "Failed: " .. tostring(okDec and body and body.error or resp.Body)
+		end
+	end)
+end)
+
+buildBlenderBtn.Activated:Connect(function()
+	local desc = if string.gsub(blenderAssetBox.Text, "%s+", "") ~= "" then blenderAssetBox.Text else ASSET_PRESETS_CYCLE[assetPresetIdx]
+	local nameVal = if string.gsub(assetNameBox.Text, "%s+", "") ~= "" then assetNameBox.Text else "hero_asset"
+	assetStatusLabel.Text = "Dispatching Blender 3D brief..."
+	task.spawn(function()
+		local okReq, resp = pcall(function()
+			return postJson("/asset/generate", {
+				engine = "blender",
+				name = nameVal,
+				description = desc,
+				style = ASSET_STYLES_CYCLE[assetStyleIdx],
+				format = "glb",
+				agent = AGENT_CYCLE[agentCycleIdx],
+			})
+		end)
+		if okReq and resp.Success then
+			local okDec, body = pcall(function()
+				return HttpService:JSONDecode(resp.Body)
+			end)
+			if okDec and body and body.ok and body.job then
+				promptToken += 1
+				local myToken = promptToken
+				activePromptJobId = tostring(body.job.id)
+				assetStatusLabel.Text = "Blender job queued: " .. activePromptJobId
+				switchStudioTab("Prompt")
+				monitorPromptJob(activePromptJobId :: string, myToken)
+			end
+		else
+			assetStatusLabel.Text = "Blender dispatch failed."
+		end
+	end)
+end)
+
+local STUDIO_QUICK_ACTIONS = {
+	{ label = "R15 Ragdoll+IK", fn = function() promptBox.Text = "R15 리깅(ragdoll=true, ik=true)과 idle/walk/combo_3hit 애니메이션을 Studio에 적용해줘"; switchStudioTab("Prompt") end },
+	{ label = "Mecha Rig", fn = function() promptBox.Text = "mecha 리깅(ragdoll=true, ik=true)을 생성해서 Studio에 적용해줘"; switchStudioTab("Prompt") end },
+	{ label = "Dragon Rig", fn = function() promptBox.Text = "winged_creature 드래곤 리깅을 생성해서 Studio에 적용해줘"; switchStudioTab("Prompt") end },
+	{ label = "Sunset Light", fn = function() promptBox.Text = "노을 분위기 ClockTime=17.8, Atmosphere, BloomEffect, SunRaysEffect를 Lighting에 적용해줘"; switchStudioTab("Prompt") end },
+	{ label = "Playtest", fn = function() task.spawn(function() pcall(handlers.playtest, { action = "start_play" }) end) end },
+	{ label = "Stop Play", fn = function() task.spawn(function() pcall(handlers.playtest, { action = "stop" }) end) end },
+	{ label = "Launch Blender", fn = function() task.spawn(function() pcall(function() postJson("/blender/launch", {}) end) end) end },
+	{ label = "Show GUI URL", fn = function() studioInfoLabel.Text = "Open Desktop GUI:\n" .. baseUrl() .. "/ui" end },
+}
+
+for idx, qa in ipairs(STUDIO_QUICK_ACTIONS) do
+	local qb = Instance.new("TextButton")
+	qb.LayoutOrder = idx
+	qb.BorderSizePixel = 0
+	qb.Font = Enum.Font.GothamBold
+	qb.TextSize = 11
+	qb.Text = qa.label
+	qb.Parent = studioPane
+	bindTheme(function()
+		qb.BackgroundColor3 = themeColor(Enum.StudioStyleGuideColor.Button, Color3.fromRGB(48, 56, 72))
+		qb.TextColor3 = themeColor(Enum.StudioStyleGuideColor.MainText, Color3.fromRGB(230, 238, 250))
+	end)
+	qb.Activated:Connect(qa.fn)
+end
+
+historyRefreshBtn.Activated:Connect(refreshStudioHistory)
+
+actionButton.Activated:Connect(function()
+	setConnected(not running)
+	updateTelemetryBar()
+end)
+
+refreshConnBtn.Activated:Connect(function()
+	reconnectBridge()
+	updateTelemetryBar()
+end)
+
+syncBtn.Activated:Connect(function()
+	reconnectBridge()
+	refreshStudioHistory()
+	task.spawn(function()
+		local okReq, resp = pcall(function()
+			return HttpService:RequestAsync({ Url = baseUrl() .. "/agents", Method = "GET" })
+		end)
+		if okReq and resp.Success then
+			local okDec, body = pcall(function()
+				return HttpService:JSONDecode(resp.Body)
+			end)
+			if okDec and body and body.ok then
+				promptStatusLabel.Text = "Synced | Default: " .. tostring(body.recommendedDefault)
+			end
+		end
+	end)
+	updateTelemetryBar()
+end)
+
+updateTelemetryBar()
+if plugin:GetSetting("McpAutoConnect") ~= false then
+	task.defer(function()
+		if not running then
+			setConnected(true)
+			updateTelemetryBar()
+		end
+	end)
+end
 
 plugin.Unloading:Connect(function()
 	running = false
 	loopToken += 1
 	promptToken += 1
+	pcall(function()
+		postJson("/disconnect", { placeId = game.PlaceId })
+	end)
 	if logConn then
 		logConn:Disconnect()
+	end
+	if themeChangedConn then
+		themeChangedConn:Disconnect()
+	end
+	if selChangedConn then
+		selChangedConn:Disconnect()
+	end
+	if promptEnabledConn then
+		promptEnabledConn:Disconnect()
 	end
 end)

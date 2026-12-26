@@ -2,6 +2,8 @@
 'use strict';
 
 const path = require('path');
+const fs = require('fs');
+const { spawn } = require('child_process');
 const pkg = require('./package.json');
 const { McpServer } = require('./lib/mcp-protocol');
 const { StudioBridge, DEFAULT_BRIDGE_PORT } = require('./lib/studio-bridge');
@@ -17,12 +19,15 @@ function parseCliFlags(argv) {
     doctor: false,
     listHarnesses: false,
     servePrompt: false,
+    gui: false,
+    noOpen: false,
     listAgents: false,
     promptText: null,
     agent: 'auto',
     model: null,
     dryRun: false,
     readonly: process.env.ROBLOX_READONLY === '1' || process.env.ROBLOX_READONLY === 'true',
+    noGui: process.env.ROBLOX_NO_GUI === '1' || process.env.ROBLOX_NO_GUI === 'true',
     autoInstallPlugin: false,
     workspace: process.env.ROBLOX_WORKSPACE || process.cwd(),
     bridgePort: process.env.ROBLOX_BRIDGE_PORT !== undefined
@@ -39,12 +44,15 @@ function parseCliFlags(argv) {
     else if (arg === '--list-harnesses') flags.listHarnesses = true;
     else if (arg === '--doctor') flags.doctor = true;
     else if (arg === '--serve-prompt' || arg === '--bridge') flags.servePrompt = true;
+    else if (arg === '--gui' || arg === '--open-gui') flags.gui = true;
+    else if (arg === '--no-open') flags.noOpen = true;
     else if (arg === '--agents') flags.listAgents = true;
     else if (arg === '--dry-run') flags.dryRun = true;
     else if (arg === '--prompt' && argv[i + 1]) flags.promptText = argv[++i];
     else if (arg === '--agent' && argv[i + 1]) flags.agent = argv[++i];
     else if (arg === '--model' && argv[i + 1]) flags.model = argv[++i];
     else if (arg === '--readonly') flags.readonly = true;
+    else if (arg === '--no-gui') flags.noGui = true;
     else if (arg === '--auto-install-plugin') flags.autoInstallPlugin = true;
     else if (arg === '--no-bridge') flags.bridgeDisabled = true;
     else if (arg === '--workspace' && argv[i + 1]) flags.workspace = path.resolve(argv[++i]);
@@ -62,12 +70,15 @@ async function createRuntime({
   bridgeDisabled = false,
   readonly = false,
   enableRelay = true,
+  guiEnabled = true,
 } = {}) {
   const bridge = new StudioBridge({
     host: '127.0.0.1',
     port: Number.isFinite(bridgePort) ? bridgePort : DEFAULT_BRIDGE_PORT,
     disabled: bridgeDisabled,
     enableRelay,
+    workspaceRoot,
+    guiEnabled,
   });
 
   const promptManager = new PromptJobManager({
@@ -97,6 +108,36 @@ async function createRuntime({
   return { server, bridge, promptManager, workspaceRoot, readonly };
 }
 
+function openGuiWindow(url) {
+  try {
+    if (process.platform === 'darwin') {
+      const chromePath = '/Applications/Google Chrome.app';
+      if (fs.existsSync(chromePath)) {
+        const child = spawn('open', ['-na', 'Google Chrome', '--args', `--app=${url}`, '--window-size=1360,860'], {
+          shell: false,
+          detached: true,
+          stdio: 'ignore',
+        });
+        if (typeof child.unref === 'function') child.unref();
+        return 'chrome-app';
+      }
+      const child = spawn('open', [url], { shell: false, detached: true, stdio: 'ignore' });
+      if (typeof child.unref === 'function') child.unref();
+      return 'open';
+    }
+    if (process.platform === 'win32') {
+      const child = spawn('cmd', ['/c', 'start', '', url], { shell: false, detached: true, stdio: 'ignore' });
+      if (typeof child.unref === 'function') child.unref();
+      return 'cmd-start';
+    }
+    const child = spawn('xdg-open', [url], { shell: false, detached: true, stdio: 'ignore' });
+    if (typeof child.unref === 'function') child.unref();
+    return 'xdg-open';
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
   const flags = parseCliFlags(process.argv.slice(2));
 
@@ -113,6 +154,8 @@ async function main() {
         'Usage:',
         '  node index.js [options]                                   Start MCP stdio server + shared Primary/Relay Studio bridge',
         '  node index.js --serve-prompt                              Run persistent bridge daemon for Studio AI Prompt Window',
+        '  node index.js --gui [--no-open]                           (Optional) Launch Desktop Prompt & Asset Studio GUI',
+        '  node index.js --no-gui                                    Disable the /ui Desktop GUI endpoint completely (headless only)',
         '  node index.js --prompt "<text>" [--agent <id>] [--dry-run]  Dispatch a prompt via installed Agent CLI',
         '  node index.js --agents                                    List installed Agent CLIs (claude, agy, cursor, codex, gemini, opencode, omk, pi)',
         '  node index.js --readonly                                  Start Read-Only Inspector Edition (safe browse/audit)',
@@ -124,6 +167,7 @@ async function main() {
         '  --workspace <dir>                                         Local workspace folder for .luau files (env: ROBLOX_WORKSPACE)',
         `  --port <num>                                              Local Studio bridge port (default: ${DEFAULT_BRIDGE_PORT}, env: ROBLOX_BRIDGE_PORT)`,
         '  --readonly                                                Expose read-only inspection/validation/planning tools only (env: ROBLOX_READONLY=1)',
+        '  --no-gui                                                  Disable the optional /ui web GUI endpoint (env: ROBLOX_NO_GUI=1)',
         '  --auto-install-plugin                                     Auto-install/update plugin/RobloxStudioMCP.lua on server start',
         '  --no-bridge                                               Run offline Luau tools only without opening localhost HTTP port',
         '  --write <id|detected|all>                                 Write MCP config for chosen agent harness(es)',
@@ -173,6 +217,7 @@ async function main() {
       port: Number.isFinite(flags.bridgePort) ? flags.bridgePort : DEFAULT_BRIDGE_PORT,
       disabled: flags.bridgeDisabled,
       enableRelay: true,
+      workspaceRoot: flags.workspace,
     });
     const promptManager = new PromptJobManager({
       workspaceRoot: flags.workspace,
@@ -236,6 +281,41 @@ async function main() {
     }
   }
 
+  if (flags.gui) {
+    const { bridge } = await createRuntime({
+      workspaceRoot: flags.workspace,
+      bridgePort: flags.bridgePort,
+      bridgeDisabled: false,
+      readonly: flags.readonly,
+      enableRelay: true,
+      guiEnabled: true,
+    });
+    const status = bridge.getStatus();
+    const url = `http://127.0.0.1:${status.port}/ui`;
+    if (status.bridgeState === 'relay') {
+      process.stdout.write(`[roblox-studio-mcp] Reusing active bridge on ${url}\n`);
+      if (!flags.noOpen) openGuiWindow(url);
+      await bridge.close();
+      return;
+    }
+    if (status.bridgeState !== 'listening') {
+      process.stderr.write(`[roblox-studio-mcp] GUI daemon failed to bind ${status.port} (state=${status.bridgeState}: ${status.startError || ''})\n`);
+      process.exitCode = 1;
+      return;
+    }
+    const launcher = flags.noOpen ? 'disabled' : (openGuiWindow(url) || 'manual');
+    process.stdout.write(
+      `[roblox-studio-mcp] GUI Runtime v${pkg.version} listening on ${url} | launcher=${launcher} | workspace=${flags.workspace}\n`
+    );
+    const stopGui = async () => {
+      await bridge.close();
+      process.exit(0);
+    };
+    process.once('SIGINT', stopGui);
+    process.once('SIGTERM', stopGui);
+    return;
+  }
+
   if (flags.servePrompt) {
     const { bridge } = await createRuntime({
       workspaceRoot: flags.workspace,
@@ -243,6 +323,7 @@ async function main() {
       bridgeDisabled: false,
       readonly: flags.readonly,
       enableRelay: false,
+      guiEnabled: !flags.noGui,
     });
     const status = bridge.getStatus();
     if (status.bridgeState !== 'listening') {
@@ -267,6 +348,7 @@ async function main() {
     bridgePort: flags.bridgePort,
     bridgeDisabled: flags.bridgeDisabled,
     readonly: flags.readonly,
+    guiEnabled: !flags.noGui,
   });
   const status = bridge.getStatus();
   process.stderr.write(

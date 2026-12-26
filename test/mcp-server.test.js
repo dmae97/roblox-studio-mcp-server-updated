@@ -120,8 +120,10 @@ test('real spawned MCP server over stdio handles initialize, tools, resources, p
     assert.deepEqual(ping.result, {});
 
     const toolList = await srv.call('tools/list');
-    assert.equal(toolList.result.tools.length, 52);
+    assert.equal(toolList.result.tools.length, 54);
     const names = new Set(toolList.result.tools.map((t) => t.name));
+    assert.ok(names.has('asset_build_blueprint'));
+    assert.ok(names.has('studio_asset_apply'));
     assert.ok(names.has('luau_generate_script'));
     assert.ok(names.has('luau_validate_script'));
     assert.ok(names.has('adaptorch_plan_roblox_dag'));
