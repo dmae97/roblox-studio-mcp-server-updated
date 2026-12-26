@@ -120,8 +120,13 @@ test('real spawned MCP server over stdio handles initialize, tools, resources, p
     assert.deepEqual(ping.result, {});
 
     const toolList = await srv.call('tools/list');
-    assert.equal(toolList.result.tools.length, 54);
+    assert.equal(toolList.result.tools.length, 59);
     const names = new Set(toolList.result.tools.map((t) => t.name));
+    assert.ok(names.has('release_audit_project'));
+    assert.ok(names.has('release_prepare_package'));
+    assert.ok(names.has('opencloud_publish_place'));
+    assert.ok(names.has('opencloud_luau_execute'));
+    assert.ok(names.has('opencloud_liveops'));
     assert.ok(names.has('asset_build_blueprint'));
     assert.ok(names.has('studio_asset_apply'));
     assert.ok(names.has('luau_generate_script'));
@@ -170,7 +175,9 @@ test('real spawned MCP server over stdio handles initialize, tools, resources, p
 
     // Check resources/list + resources/read (including universal harnesses matrix, v3 guides & blender guide)
     const resList = await srv.call('resources/list');
-    assert.equal(resList.result.resources.length, 10);
+    assert.equal(resList.result.resources.length, 11);
+    const releaseGuide = await srv.call('resources/read', { uri: 'roblox://guides/game-release-publishing' });
+    assert.match(releaseGuide.result.contents[0].text, /release_audit_project/);
     const blenderGuide = await srv.call('resources/read', { uri: 'roblox://guides/blender-3d-assets' });
     assert.match(blenderGuide.result.contents[0].text, /rust-blender-mcp/);
     const pluginRes = await srv.call('resources/read', { uri: 'roblox://plugin/source' });
@@ -188,7 +195,7 @@ test('real spawned MCP server over stdio handles initialize, tools, resources, p
     assert.deepEqual(compRes.result.completion.values, []);
     // Check prompts/list + prompts/get
     const promptList = await srv.call('prompts/list');
-    assert.equal(promptList.result.prompts.length, 7);
+    assert.equal(promptList.result.prompts.length, 8);
     const promptGet = await srv.call('prompts/get', {
       name: 'create-roblox-script',
       arguments: { feature: 'daily reward system', scriptType: 'Script' },

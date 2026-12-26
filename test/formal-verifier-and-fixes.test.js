@@ -24,9 +24,9 @@ const {
   verifyBundleCertificate,
 } = require('../lib/formal-verifier');
 
-test('all 18 built-in Luau templates pass analyzer with 0 errors and 0 warnings, and 17 API topics exist', () => {
+test('all 23 built-in Luau templates pass analyzer with 0 errors and 0 warnings, and 23 API topics exist', () => {
   const templates = listTemplates();
-  assert.equal(templates.length, 18);
+  assert.equal(templates.length, 23);
   for (const meta of templates) {
     const gen = generateLuauScript({ template: meta.template });
     const res = analyzeLuau(gen.source, { scriptType: gen.scriptType, strictNoPlaceholders: true });
@@ -34,8 +34,10 @@ test('all 18 built-in Luau templates pass analyzer with 0 errors and 0 warnings,
     assert.equal(res.counts.warnings, 0, `${meta.template} warnings: ${JSON.stringify(res.issues)}`);
   }
   const refs = lookupApiReference('');
-  assert.equal(refs.topics.length, 17);
+  assert.equal(refs.topics.length, 23);
   assert.ok(refs.topics.some((t) => t.topic === 'blender-3d-assets'));
+  assert.ok(refs.topics.some((t) => t.topic === 'open-cloud'));
+  assert.ok(refs.topics.some((t) => t.topic === 'monetization'));
 });
 
 test('upgraded Luau lexer fixes nested inline if, field keywords, comments, interpolation, scoped loops/remotes/pcall', () => {
