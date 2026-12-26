@@ -2,6 +2,8 @@
 
 # Roblox Studio MCP Server v3.1
 
+[English](./README.en.md) | **한국어**
+
 **100% 무료 · 외부 의존성 0개 · API 키 불필요 · 게임 · 리깅 · 애니메이션 · 선택형 GUI & 3D 에셋 스튜디오 · Rust Blender MCP 연동**
 
 [![Version](https://img.shields.io/badge/version-3.1.0-0969DA?style=flat-square)](./package.json)
