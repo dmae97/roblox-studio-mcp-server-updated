@@ -5,6 +5,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const http = require('http');
+const { execFileSync } = require('child_process');
 const { analyzeLuau } = require('./lib/luau-analyzer');
 const { createRuntime } = require('./index');
 const {
@@ -16,6 +17,8 @@ const {
   installHarnessConfig,
   renderAdaptOrchSnippet,
   installAdaptOrchConfig,
+  renderBlenderSnippet,
+  installBlenderConfig,
   mergeJsonConfig,
 } = require('./lib/harnesses');
 
@@ -169,6 +172,39 @@ async function runDoctor() {
     advisory: true,
   });
 
+  const { detectInstalledAgents, findBinaryInDirs, defaultExtraBinDirs } = require('./lib/agent-prompt-runner');
+  const detectedAgents = detectInstalledAgents().filter((a) => a.mode === 'cli' && a.available).map((a) => a.id);
+  checks.push({
+    name: 'Agent CLIs for Studio AI Prompt',
+    ok: detectedAgents.length > 0,
+    detail: detectedAgents.length > 0
+      ? `ready: ${detectedAgents.join(', ')} (+ mcp-inbox)`
+      : 'none detected on PATH (mcp-inbox still works with active IDE MCP clients)',
+    advisory: true,
+  });
+
+  const sep = process.platform === 'win32' ? ';' : ':';
+  const binDirs = Array.from(new Set([
+    ...String(process.env.PATH || '').split(sep).filter(Boolean),
+    ...defaultExtraBinDirs(),
+  ]));
+  const blenderMcpBin = findBinaryInDirs('rust-blender-mcp', binDirs);
+  let blenderMcpDetail = 'Not installed yet (recommended for 3D assets: npm install -g @el4cteo/rust-blender-mcp)';
+  if (blenderMcpBin) {
+    try {
+      const ver = execFileSync(blenderMcpBin, ['--version'], { encoding: 'utf8', timeout: 5000 }).trim();
+      blenderMcpDetail = `${ver} (${blenderMcpBin})`;
+    } catch {
+      blenderMcpDetail = `found at ${blenderMcpBin}`;
+    }
+  }
+  checks.push({
+    name: 'Rust Blender MCP (3D Asset Companion)',
+    ok: Boolean(blenderMcpBin),
+    detail: blenderMcpDetail,
+    advisory: true,
+  });
+
   const hardPass = checks.filter((c) => !c.advisory).every((c) => c.ok);
   return { ok: hardPass, checks };
 }
@@ -181,8 +217,11 @@ function parseSetupArgs(argv) {
     bridgeDisabled: argv.includes('--no-bridge'),
     readonly: argv.includes('--readonly'),
     withAdaptOrch: argv.includes('--with-adaptorch'),
+    withBlender: argv.includes('--with-blender'),
     adaptorchCommand: null,
     adaptorchArgs: null,
+    blenderCommand: null,
+    blenderArgs: null,
     workspace: process.cwd(),
     customPluginDir: null,
     port: 38890,
@@ -198,7 +237,10 @@ function parseSetupArgs(argv) {
     const arg = argv[i];
     if (arg === '--workspace' && argv[i + 1]) opts.workspace = argv[++i];
     else if (arg === '--plugin-dir' && argv[i + 1]) opts.customPluginDir = argv[++i];
-    else if (arg === '--port' && argv[i + 1]) opts.port = Number(argv[++i]) || 38890;
+    else if (arg === '--port' && argv[i + 1]) {
+      const p = Number(argv[++i]);
+      if (Number.isFinite(p) && p >= 0) opts.port = Math.floor(p);
+    }
     else if (arg === '--scope' && argv[i + 1]) opts.scope = argv[++i];
     else if (arg === '--harness' && argv[i + 1]) opts.harnessPreview = argv[++i];
     else if (arg === '--adaptorch-cmd' && argv[i + 1]) {
@@ -206,6 +248,12 @@ function parseSetupArgs(argv) {
       if (parts.length > 0) {
         opts.adaptorchCommand = parts[0];
         opts.adaptorchArgs = parts.slice(1);
+      }
+    } else if (arg === '--blender-cmd' && argv[i + 1]) {
+      const parts = argv[++i].trim().split(/\s+/).filter(Boolean);
+      if (parts.length > 0) {
+        opts.blenderCommand = parts[0];
+        opts.blenderArgs = parts.slice(1);
       }
     } else if (arg === '--write' && argv[i + 1]) {
       const raw = argv[++i];
@@ -228,6 +276,8 @@ async function runCli(argv = process.argv.slice(2)) {
     scope: opts.scope,
     adaptorchCommand: opts.adaptorchCommand,
     adaptorchArgs: opts.adaptorchArgs,
+    blenderCommand: opts.blenderCommand,
+    blenderArgs: opts.blenderArgs,
   };
 
   if (opts.doctor) {
@@ -273,6 +323,12 @@ async function runCli(argv = process.argv.slice(2)) {
         if (ao.cliCommand) process.stdout.write(`CLI:  ${ao.cliCommand}\n`);
         process.stdout.write(`${ao.snippet}\n`);
       }
+      if (opts.withBlender) {
+        const bl = renderBlenderSnippet(id, harnessOpts);
+        process.stdout.write(`# Companion Rust Blender MCP (${bl.targetPath})\n`);
+        if (bl.cliCommand) process.stdout.write(`CLI:  ${bl.cliCommand}\n`);
+        process.stdout.write(`${bl.snippet}\n`);
+      }
       process.stdout.write('\n');
     }
     return 0;
@@ -315,6 +371,10 @@ async function runCli(argv = process.argv.slice(2)) {
           const aoRes = installAdaptOrchConfig(id, harnessOpts);
           process.stdout.write(`[OK] Configured AdaptOrch MCP companion (${aoRes.id}, ${aoRes.format}): ${aoRes.path}\n`);
         }
+        if (opts.withBlender) {
+          const blRes = installBlenderConfig(id, harnessOpts);
+          process.stdout.write(`[OK] Configured Rust Blender MCP companion (${blRes.id}, ${blRes.format}): ${blRes.path}\n`);
+        }
       }
       process.stdout.write('\n');
     }
@@ -324,7 +384,9 @@ async function runCli(argv = process.argv.slice(2)) {
   process.stdout.write(`Detected agent harnesses on this machine (${detected.length}/${HARNESSES.length}): `);
   process.stdout.write((detected.length > 0 ? detected.map((h) => h.id).join(', ') : 'none') + '\n');
   process.stdout.write('  Auto-write all detected:             node setup.js --write detected\n');
+  process.stdout.write('  Auto-write + Rust Blender MCP:       npm run setup:blender\n');
   process.stdout.write('  Auto-write + AdaptOrch companion:    node setup.js --write detected --with-adaptorch\n');
+  process.stdout.write('  Auto-write ALL companions:           npm run setup:full\n');
   process.stdout.write('  Write specific harness:              node setup.js --write claude-code,codex,gemini,opencode,cursor,vscode\n');
   process.stdout.write('  List all 19 harnesses:               node setup.js --list-harnesses\n');
   process.stdout.write('  Preview any config (+ AdaptOrch):    node setup.js --harness codex --with-adaptorch\n\n');
@@ -363,4 +425,6 @@ module.exports = {
   installHarnessConfig,
   renderAdaptOrchSnippet,
   installAdaptOrchConfig,
+  renderBlenderSnippet,
+  installBlenderConfig,
 };

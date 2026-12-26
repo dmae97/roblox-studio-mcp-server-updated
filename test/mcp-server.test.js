@@ -120,17 +120,41 @@ test('real spawned MCP server over stdio handles initialize, tools, resources, p
     assert.deepEqual(ping.result, {});
 
     const toolList = await srv.call('tools/list');
-    assert.equal(toolList.result.tools.length, 33);
+    assert.equal(toolList.result.tools.length, 52);
     const names = new Set(toolList.result.tools.map((t) => t.name));
     assert.ok(names.has('luau_generate_script'));
     assert.ok(names.has('luau_validate_script'));
     assert.ok(names.has('adaptorch_plan_roblox_dag'));
+    assert.ok(names.has('rig_build_blueprint'));
+    assert.ok(names.has('rig_verify'));
+    assert.ok(names.has('rig_solve_ik'));
+    assert.ok(names.has('anim_generate'));
+    assert.ok(names.has('anim_verify'));
+    assert.ok(names.has('anim_retarget'));
+    assert.ok(names.has('certify_artifact'));
+    assert.ok(names.has('studio_rig_inspect'));
+    assert.ok(names.has('studio_rig_apply'));
+    assert.ok(names.has('studio_animation_apply'));
+    assert.ok(names.has('studio_animation_preview'));
+    assert.ok(names.has('studio_environment'));
+    assert.ok(names.has('studio_physics_constraints'));
+    assert.ok(names.has('studio_vfx_audio'));
+    assert.ok(names.has('studio_ui_build'));
+    assert.ok(names.has('studio_list_agents'));
+    assert.ok(names.has('studio_prompt_run'));
+    assert.ok(names.has('studio_prompt_inbox'));
+    assert.ok(names.has('studio_prompt_reply'));
     assert.ok(names.has('studio_write_script'));
     assert.ok(names.has('studio_console_output'));
     assert.ok(names.has('studio_playtest'));
     assert.ok(names.has('studio_insert_model'));
     assert.ok(names.has('studio_bulk_create'));
     assert.ok(names.has('studio_sync_scripts'));
+
+    // Argument schema validation rejects missing required fields cleanly
+    const badRigCall = await srv.call('tools/call', { name: 'rig_verify', arguments: {} });
+    assert.equal(badRigCall.result.isError, true);
+    assert.match(badRigCall.result.content[0].text, /Missing required argument/);
     // Generate & save a Luau script offline
     const genRes = await srv.call('tools/call', {
       name: 'luau_generate_script',
@@ -142,9 +166,11 @@ test('real spawned MCP server over stdio handles initialize, tools, resources, p
     assert.equal(genPayload.validation.valid, true);
     assert.equal(fs.existsSync(path.join(tmp, 'src/server/Stats.server.luau')), true);
 
-    // Check resources/list + resources/read (including universal harnesses matrix)
+    // Check resources/list + resources/read (including universal harnesses matrix, v3 guides & blender guide)
     const resList = await srv.call('resources/list');
-    assert.equal(resList.result.resources.length, 6);
+    assert.equal(resList.result.resources.length, 10);
+    const blenderGuide = await srv.call('resources/read', { uri: 'roblox://guides/blender-3d-assets' });
+    assert.match(blenderGuide.result.contents[0].text, /rust-blender-mcp/);
     const pluginRes = await srv.call('resources/read', { uri: 'roblox://plugin/source' });
     assert.match(pluginRes.result.contents[0].text, /Roblox Studio MCP Local Bridge Plugin/);
     const harnessRes = await srv.call('resources/read', { uri: 'roblox://setup/harnesses' });
@@ -160,7 +186,7 @@ test('real spawned MCP server over stdio handles initialize, tools, resources, p
     assert.deepEqual(compRes.result.completion.values, []);
     // Check prompts/list + prompts/get
     const promptList = await srv.call('prompts/list');
-    assert.equal(promptList.result.prompts.length, 4);
+    assert.equal(promptList.result.prompts.length, 7);
     const promptGet = await srv.call('prompts/get', {
       name: 'create-roblox-script',
       arguments: { feature: 'daily reward system', scriptType: 'Script' },
